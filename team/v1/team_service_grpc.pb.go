@@ -21,8 +21,6 @@ const _ = grpc.SupportPackageIsVersion9
 const (
 	TeamService_CreateTeam_FullMethodName          = "/team.TeamService/CreateTeam"
 	TeamService_UpdateTeam_FullMethodName          = "/team.TeamService/UpdateTeam"
-	TeamService_SetCaptain_FullMethodName          = "/team.TeamService/SetCaptain"
-	TeamService_SetViceCaptain_FullMethodName      = "/team.TeamService/SetViceCaptain"
 	TeamService_ListTeam_FullMethodName            = "/team.TeamService/ListTeam"
 	TeamService_GetTeam_FullMethodName             = "/team.TeamService/GetTeam"
 	TeamService_AddLogo_FullMethodName             = "/team.TeamService/AddLogo"
@@ -36,8 +34,6 @@ const (
 type TeamServiceClient interface {
 	CreateTeam(ctx context.Context, in *CreateTeamReq, opts ...grpc.CallOption) (*CreateTeamRes, error)
 	UpdateTeam(ctx context.Context, in *UpdateTeamReq, opts ...grpc.CallOption) (*UpdateTeamRes, error)
-	SetCaptain(ctx context.Context, in *SetCaptainReq, opts ...grpc.CallOption) (*SetCaptainRes, error)
-	SetViceCaptain(ctx context.Context, in *SetViceCaptainReq, opts ...grpc.CallOption) (*SetViceCaptainRes, error)
 	ListTeam(ctx context.Context, in *ListTeamReq, opts ...grpc.CallOption) (*ListTeamRes, error)
 	GetTeam(ctx context.Context, in *GetTeamReq, opts ...grpc.CallOption) (*GetTeamRes, error)
 	AddLogo(ctx context.Context, opts ...grpc.CallOption) (grpc.ClientStreamingClient[AddLogoReq, AddLogoRes], error)
@@ -67,26 +63,6 @@ func (c *teamServiceClient) UpdateTeam(ctx context.Context, in *UpdateTeamReq, o
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(UpdateTeamRes)
 	err := c.cc.Invoke(ctx, TeamService_UpdateTeam_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *teamServiceClient) SetCaptain(ctx context.Context, in *SetCaptainReq, opts ...grpc.CallOption) (*SetCaptainRes, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(SetCaptainRes)
-	err := c.cc.Invoke(ctx, TeamService_SetCaptain_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *teamServiceClient) SetViceCaptain(ctx context.Context, in *SetViceCaptainReq, opts ...grpc.CallOption) (*SetViceCaptainRes, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(SetViceCaptainRes)
-	err := c.cc.Invoke(ctx, TeamService_SetViceCaptain_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -152,8 +128,6 @@ func (c *teamServiceClient) GetLogoPresignedUrl(ctx context.Context, in *GetPres
 type TeamServiceServer interface {
 	CreateTeam(context.Context, *CreateTeamReq) (*CreateTeamRes, error)
 	UpdateTeam(context.Context, *UpdateTeamReq) (*UpdateTeamRes, error)
-	SetCaptain(context.Context, *SetCaptainReq) (*SetCaptainRes, error)
-	SetViceCaptain(context.Context, *SetViceCaptainReq) (*SetViceCaptainRes, error)
 	ListTeam(context.Context, *ListTeamReq) (*ListTeamRes, error)
 	GetTeam(context.Context, *GetTeamReq) (*GetTeamRes, error)
 	AddLogo(grpc.ClientStreamingServer[AddLogoReq, AddLogoRes]) error
@@ -174,12 +148,6 @@ func (UnimplementedTeamServiceServer) CreateTeam(context.Context, *CreateTeamReq
 }
 func (UnimplementedTeamServiceServer) UpdateTeam(context.Context, *UpdateTeamReq) (*UpdateTeamRes, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method UpdateTeam not implemented")
-}
-func (UnimplementedTeamServiceServer) SetCaptain(context.Context, *SetCaptainReq) (*SetCaptainRes, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method SetCaptain not implemented")
-}
-func (UnimplementedTeamServiceServer) SetViceCaptain(context.Context, *SetViceCaptainReq) (*SetViceCaptainRes, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method SetViceCaptain not implemented")
 }
 func (UnimplementedTeamServiceServer) ListTeam(context.Context, *ListTeamReq) (*ListTeamRes, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method ListTeam not implemented")
@@ -249,42 +217,6 @@ func _TeamService_UpdateTeam_Handler(srv interface{}, ctx context.Context, dec f
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(TeamServiceServer).UpdateTeam(ctx, req.(*UpdateTeamReq))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _TeamService_SetCaptain_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(SetCaptainReq)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(TeamServiceServer).SetCaptain(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: TeamService_SetCaptain_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(TeamServiceServer).SetCaptain(ctx, req.(*SetCaptainReq))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _TeamService_SetViceCaptain_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(SetViceCaptainReq)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(TeamServiceServer).SetViceCaptain(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: TeamService_SetViceCaptain_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(TeamServiceServer).SetViceCaptain(ctx, req.(*SetViceCaptainReq))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -382,14 +314,6 @@ var TeamService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "UpdateTeam",
 			Handler:    _TeamService_UpdateTeam_Handler,
-		},
-		{
-			MethodName: "SetCaptain",
-			Handler:    _TeamService_SetCaptain_Handler,
-		},
-		{
-			MethodName: "SetViceCaptain",
-			Handler:    _TeamService_SetViceCaptain_Handler,
 		},
 		{
 			MethodName: "ListTeam",
@@ -815,6 +739,8 @@ const (
 	TeamPlayerService_GetTeamPlayer_FullMethodName  = "/team.TeamPlayerService/GetTeamPlayer"
 	TeamPlayerService_ReleasePlayer_FullMethodName  = "/team.TeamPlayerService/ReleasePlayer"
 	TeamPlayerService_ListTeamPlayer_FullMethodName = "/team.TeamPlayerService/ListTeamPlayer"
+	TeamPlayerService_SetCaptain_FullMethodName     = "/team.TeamPlayerService/SetCaptain"
+	TeamPlayerService_SetViceCaptain_FullMethodName = "/team.TeamPlayerService/SetViceCaptain"
 )
 
 // TeamPlayerServiceClient is the client API for TeamPlayerService service.
@@ -824,6 +750,8 @@ type TeamPlayerServiceClient interface {
 	GetTeamPlayer(ctx context.Context, in *GetTeamPlayerReq, opts ...grpc.CallOption) (*GetTeamPlayerRes, error)
 	ReleasePlayer(ctx context.Context, in *ReleasePlayerReq, opts ...grpc.CallOption) (*ReleasePlayerRes, error)
 	ListTeamPlayer(ctx context.Context, in *ListTeamPlayerReq, opts ...grpc.CallOption) (*ListTeamPlayerRes, error)
+	SetCaptain(ctx context.Context, in *SetCaptainReq, opts ...grpc.CallOption) (*SetCaptainRes, error)
+	SetViceCaptain(ctx context.Context, in *SetViceCaptainReq, opts ...grpc.CallOption) (*SetViceCaptainRes, error)
 }
 
 type teamPlayerServiceClient struct {
@@ -864,6 +792,26 @@ func (c *teamPlayerServiceClient) ListTeamPlayer(ctx context.Context, in *ListTe
 	return out, nil
 }
 
+func (c *teamPlayerServiceClient) SetCaptain(ctx context.Context, in *SetCaptainReq, opts ...grpc.CallOption) (*SetCaptainRes, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(SetCaptainRes)
+	err := c.cc.Invoke(ctx, TeamPlayerService_SetCaptain_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *teamPlayerServiceClient) SetViceCaptain(ctx context.Context, in *SetViceCaptainReq, opts ...grpc.CallOption) (*SetViceCaptainRes, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(SetViceCaptainRes)
+	err := c.cc.Invoke(ctx, TeamPlayerService_SetViceCaptain_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // TeamPlayerServiceServer is the server API for TeamPlayerService service.
 // All implementations must embed UnimplementedTeamPlayerServiceServer
 // for forward compatibility.
@@ -871,6 +819,8 @@ type TeamPlayerServiceServer interface {
 	GetTeamPlayer(context.Context, *GetTeamPlayerReq) (*GetTeamPlayerRes, error)
 	ReleasePlayer(context.Context, *ReleasePlayerReq) (*ReleasePlayerRes, error)
 	ListTeamPlayer(context.Context, *ListTeamPlayerReq) (*ListTeamPlayerRes, error)
+	SetCaptain(context.Context, *SetCaptainReq) (*SetCaptainRes, error)
+	SetViceCaptain(context.Context, *SetViceCaptainReq) (*SetViceCaptainRes, error)
 	mustEmbedUnimplementedTeamPlayerServiceServer()
 }
 
@@ -889,6 +839,12 @@ func (UnimplementedTeamPlayerServiceServer) ReleasePlayer(context.Context, *Rele
 }
 func (UnimplementedTeamPlayerServiceServer) ListTeamPlayer(context.Context, *ListTeamPlayerReq) (*ListTeamPlayerRes, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method ListTeamPlayer not implemented")
+}
+func (UnimplementedTeamPlayerServiceServer) SetCaptain(context.Context, *SetCaptainReq) (*SetCaptainRes, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method SetCaptain not implemented")
+}
+func (UnimplementedTeamPlayerServiceServer) SetViceCaptain(context.Context, *SetViceCaptainReq) (*SetViceCaptainRes, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method SetViceCaptain not implemented")
 }
 func (UnimplementedTeamPlayerServiceServer) mustEmbedUnimplementedTeamPlayerServiceServer() {}
 func (UnimplementedTeamPlayerServiceServer) testEmbeddedByValue()                           {}
@@ -965,6 +921,42 @@ func _TeamPlayerService_ListTeamPlayer_Handler(srv interface{}, ctx context.Cont
 	return interceptor(ctx, in, info, handler)
 }
 
+func _TeamPlayerService_SetCaptain_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(SetCaptainReq)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(TeamPlayerServiceServer).SetCaptain(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: TeamPlayerService_SetCaptain_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(TeamPlayerServiceServer).SetCaptain(ctx, req.(*SetCaptainReq))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _TeamPlayerService_SetViceCaptain_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(SetViceCaptainReq)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(TeamPlayerServiceServer).SetViceCaptain(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: TeamPlayerService_SetViceCaptain_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(TeamPlayerServiceServer).SetViceCaptain(ctx, req.(*SetViceCaptainReq))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // TeamPlayerService_ServiceDesc is the grpc.ServiceDesc for TeamPlayerService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -983,6 +975,14 @@ var TeamPlayerService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "ListTeamPlayer",
 			Handler:    _TeamPlayerService_ListTeamPlayer_Handler,
+		},
+		{
+			MethodName: "SetCaptain",
+			Handler:    _TeamPlayerService_SetCaptain_Handler,
+		},
+		{
+			MethodName: "SetViceCaptain",
+			Handler:    _TeamPlayerService_SetViceCaptain_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

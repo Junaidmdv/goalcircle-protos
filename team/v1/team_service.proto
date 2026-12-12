@@ -88,25 +88,7 @@ message UpdateTeamRes{
 
 
 
-message SetCaptainRes{ 
-  string player_id=2;
-} 
-
-message SetCaptainReq{
-   string user_id=1; 
-   string team_id=2; 
-   string player_id=3; 
-}
-
-message SetViceCaptainRes{
-   string player_id=1;
-}
-
-message SetViceCaptainReq{
-   string user_id=1; 
-   string team_id=2; 
-   string player_id=3;
-}  
+ 
 
 
 enum TeamStatus {
@@ -221,14 +203,20 @@ message GetPresignedUrlRes{
 service TeamService {
    rpc CreateTeam(CreateTeamReq)returns (CreateTeamRes); 
    rpc UpdateTeam(UpdateTeamReq)returns(UpdateTeamRes);  
-   rpc SetCaptain(SetCaptainReq)returns(SetCaptainRes); 
-   rpc SetViceCaptain(SetViceCaptainReq)returns(SetViceCaptainRes); 
    rpc ListTeam(ListTeamReq)returns(ListTeamRes); 
    rpc GetTeam(GetTeamReq)returns(GetTeamRes); 
    rpc AddLogo(stream AddLogoReq)returns(AddLogoRes); 
    rpc RemoveLogo(RemoveLgoReq)returns(RemoveLogoRes); 
    rpc GetLogoPresignedUrl(GetPresignedUrlReq)returns(GetPresignedUrlRes);
-}
+}  
+
+
+
+
+
+
+
+
 
 enum PlayerStatus {
   PLAYER_STATUS_UNSPECIFIED = 0;
@@ -515,6 +503,25 @@ message ListTeamPlayerReq{
    optional  string search=6;
 }
 
+message SetCaptainRes{ 
+  string player_id=2;
+} 
+
+message SetCaptainReq{
+   string user_id=1; 
+   string team_id=2; 
+   string player_id=3; 
+}
+
+message SetViceCaptainRes{
+   string player_id=1;
+}
+
+message SetViceCaptainReq{
+   string user_id=1; 
+   string team_id=2; 
+   string player_id=3;
+} 
 
 
 
@@ -524,6 +531,8 @@ service  TeamPlayerService {
   rpc GetTeamPlayer(GetTeamPlayerReq)returns(GetTeamPlayerRes);
   rpc ReleasePlayer(ReleasePlayerReq)returns(ReleasePlayerRes);  
   rpc ListTeamPlayer(ListTeamPlayerReq)returns(ListTeamPlayerRes); 
+  rpc SetCaptain(SetCaptainReq)returns(SetCaptainRes); 
+  rpc SetViceCaptain(SetViceCaptainReq)returns(SetViceCaptainRes); 
 
 }
 
