@@ -994,7 +994,7 @@ const (
 	PlayerInviteService_TeamInviteList_FullMethodName       = "/team.PlayerInviteService/TeamInviteList"
 	PlayerInviteService_AcceptPlayerInvite_FullMethodName   = "/team.PlayerInviteService/AcceptPlayerInvite"
 	PlayerInviteService_RejectPlayerInvite_FullMethodName   = "/team.PlayerInviteService/RejectPlayerInvite"
-	PlayerInviteService_PlayerInvites_FullMethodName        = "/team.PlayerInviteService/PlayerInvites"
+	PlayerInviteService_PlayerTeamInvites_FullMethodName    = "/team.PlayerInviteService/PlayerTeamInvites"
 	PlayerInviteService_CancelTeamInvites_FullMethodName    = "/team.PlayerInviteService/CancelTeamInvites"
 )
 
@@ -1006,7 +1006,7 @@ type PlayerInviteServiceClient interface {
 	TeamInviteList(ctx context.Context, in *TeamInviteListReq, opts ...grpc.CallOption) (*TeamInviteListRes, error)
 	AcceptPlayerInvite(ctx context.Context, in *AcceptPlayerInviteReq, opts ...grpc.CallOption) (*AcceptPlayerInviteRes, error)
 	RejectPlayerInvite(ctx context.Context, in *RejectPlayerInviteReq, opts ...grpc.CallOption) (*RejectPlayerInviteRes, error)
-	PlayerInvites(ctx context.Context, in *PlayerInvitesReq, opts ...grpc.CallOption) (*PlayerInvitesRes, error)
+	PlayerTeamInvites(ctx context.Context, in *PlayerTeamInvitesReq, opts ...grpc.CallOption) (*PlayerTeamInvitesRes, error)
 	CancelTeamInvites(ctx context.Context, in *CancelTeamInviteReq, opts ...grpc.CallOption) (*CancelTeamInviteRes, error)
 }
 
@@ -1058,10 +1058,10 @@ func (c *playerInviteServiceClient) RejectPlayerInvite(ctx context.Context, in *
 	return out, nil
 }
 
-func (c *playerInviteServiceClient) PlayerInvites(ctx context.Context, in *PlayerInvitesReq, opts ...grpc.CallOption) (*PlayerInvitesRes, error) {
+func (c *playerInviteServiceClient) PlayerTeamInvites(ctx context.Context, in *PlayerTeamInvitesReq, opts ...grpc.CallOption) (*PlayerTeamInvitesRes, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(PlayerInvitesRes)
-	err := c.cc.Invoke(ctx, PlayerInviteService_PlayerInvites_FullMethodName, in, out, cOpts...)
+	out := new(PlayerTeamInvitesRes)
+	err := c.cc.Invoke(ctx, PlayerInviteService_PlayerTeamInvites_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -1086,7 +1086,7 @@ type PlayerInviteServiceServer interface {
 	TeamInviteList(context.Context, *TeamInviteListReq) (*TeamInviteListRes, error)
 	AcceptPlayerInvite(context.Context, *AcceptPlayerInviteReq) (*AcceptPlayerInviteRes, error)
 	RejectPlayerInvite(context.Context, *RejectPlayerInviteReq) (*RejectPlayerInviteRes, error)
-	PlayerInvites(context.Context, *PlayerInvitesReq) (*PlayerInvitesRes, error)
+	PlayerTeamInvites(context.Context, *PlayerTeamInvitesReq) (*PlayerTeamInvitesRes, error)
 	CancelTeamInvites(context.Context, *CancelTeamInviteReq) (*CancelTeamInviteRes, error)
 	mustEmbedUnimplementedPlayerInviteServiceServer()
 }
@@ -1110,8 +1110,8 @@ func (UnimplementedPlayerInviteServiceServer) AcceptPlayerInvite(context.Context
 func (UnimplementedPlayerInviteServiceServer) RejectPlayerInvite(context.Context, *RejectPlayerInviteReq) (*RejectPlayerInviteRes, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method RejectPlayerInvite not implemented")
 }
-func (UnimplementedPlayerInviteServiceServer) PlayerInvites(context.Context, *PlayerInvitesReq) (*PlayerInvitesRes, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method PlayerInvites not implemented")
+func (UnimplementedPlayerInviteServiceServer) PlayerTeamInvites(context.Context, *PlayerTeamInvitesReq) (*PlayerTeamInvitesRes, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method PlayerTeamInvites not implemented")
 }
 func (UnimplementedPlayerInviteServiceServer) CancelTeamInvites(context.Context, *CancelTeamInviteReq) (*CancelTeamInviteRes, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method CancelTeamInvites not implemented")
@@ -1209,20 +1209,20 @@ func _PlayerInviteService_RejectPlayerInvite_Handler(srv interface{}, ctx contex
 	return interceptor(ctx, in, info, handler)
 }
 
-func _PlayerInviteService_PlayerInvites_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(PlayerInvitesReq)
+func _PlayerInviteService_PlayerTeamInvites_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(PlayerTeamInvitesReq)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
 	if interceptor == nil {
-		return srv.(PlayerInviteServiceServer).PlayerInvites(ctx, in)
+		return srv.(PlayerInviteServiceServer).PlayerTeamInvites(ctx, in)
 	}
 	info := &grpc.UnaryServerInfo{
 		Server:     srv,
-		FullMethod: PlayerInviteService_PlayerInvites_FullMethodName,
+		FullMethod: PlayerInviteService_PlayerTeamInvites_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(PlayerInviteServiceServer).PlayerInvites(ctx, req.(*PlayerInvitesReq))
+		return srv.(PlayerInviteServiceServer).PlayerTeamInvites(ctx, req.(*PlayerTeamInvitesReq))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -1269,8 +1269,8 @@ var PlayerInviteService_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _PlayerInviteService_RejectPlayerInvite_Handler,
 		},
 		{
-			MethodName: "PlayerInvites",
-			Handler:    _PlayerInviteService_PlayerInvites_Handler,
+			MethodName: "PlayerTeamInvites",
+			Handler:    _PlayerInviteService_PlayerTeamInvites_Handler,
 		},
 		{
 			MethodName: "CancelTeamInvites",

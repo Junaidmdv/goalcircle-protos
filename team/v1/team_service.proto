@@ -637,11 +637,11 @@ message RejectPlayerInviteRes{
     google.protobuf.Timestamp responded_at=2;
 }
 
-message PlayerInvitesReq{
+message PlayerTeamInvitesReq{
    string user_id=1;
 } 
 
-message PlayerInvitesRes{  
+message PlayerTeamInvitesRes{  
    message  InviteDetails {
      string invite_id=1;  
      string invited_by_user=2;  
@@ -651,7 +651,7 @@ message PlayerInvitesRes{
      google.protobuf.Timestamp created_at = 6;
    }
    string user_id=1;  
-   repeated PlayerInvitesRes.InviteDetails invite_details=2;
+   repeated PlayerTeamInvitesRes.InviteDetails invite_details=2;
 
 
 }
@@ -673,7 +673,7 @@ service PlayerInviteService{
   rpc TeamInviteList(TeamInviteListReq)returns(TeamInviteListRes);  
   rpc AcceptPlayerInvite(AcceptPlayerInviteReq)returns(AcceptPlayerInviteRes); 
   rpc RejectPlayerInvite(RejectPlayerInviteReq)returns(RejectPlayerInviteRes);   
-  rpc PlayerInvites(PlayerInvitesReq)returns(PlayerInvitesRes); 
+  rpc PlayerTeamInvites(PlayerTeamInvitesReq)returns(PlayerTeamInvitesRes); 
   rpc CancelTeamInvites(CancelTeamInviteReq)returns(CancelTeamInviteRes);
 
 }
