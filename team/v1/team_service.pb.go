@@ -2565,6 +2565,7 @@ type GetPlayerRes struct {
 	PresignedUrl  string                 `protobuf:"bytes,12,opt,name=presigned_url,json=presignedUrl,proto3" json:"presigned_url,omitempty"`
 	City          string                 `protobuf:"bytes,13,opt,name=city,proto3" json:"city,omitempty"`
 	State         string                 `protobuf:"bytes,14,opt,name=state,proto3" json:"state,omitempty"`
+	Age           int32                  `protobuf:"varint,15,opt,name=age,proto3" json:"age,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -2688,6 +2689,13 @@ func (x *GetPlayerRes) GetState() string {
 		return x.State
 	}
 	return ""
+}
+
+func (x *GetPlayerRes) GetAge() int32 {
+	if x != nil {
+		return x.Age
+	}
+	return 0
 }
 
 type UpdatePlayerImageMeta struct {
@@ -3232,6 +3240,7 @@ type PlayerProfileRes struct {
 	PresignedUrl  string                 `protobuf:"bytes,12,opt,name=presigned_url,json=presignedUrl,proto3" json:"presigned_url,omitempty"`
 	City          string                 `protobuf:"bytes,13,opt,name=city,proto3" json:"city,omitempty"`
 	State         string                 `protobuf:"bytes,14,opt,name=state,proto3" json:"state,omitempty"`
+	Age           int32                  `protobuf:"varint,15,opt,name=age,proto3" json:"age,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -3362,6 +3371,13 @@ func (x *PlayerProfileRes) GetState() string {
 		return x.State
 	}
 	return ""
+}
+
+func (x *PlayerProfileRes) GetAge() int32 {
+	if x != nil {
+		return x.Age
+	}
+	return 0
 }
 
 type GetMyTeamsReq struct {
@@ -7688,7 +7704,7 @@ const file_team_v1_team_service_proto_rawDesc = "" +
 	"total_item\x18\x04 \x01(\x03R\ttotalItem\"D\n" +
 	"\fGetPlayerReq\x12\x1b\n" +
 	"\tplayer_id\x18\x01 \x01(\tR\bplayerId\x12\x17\n" +
-	"\ateam_id\x18\x02 \x01(\tR\x06teamId\"\xbb\x03\n" +
+	"\ateam_id\x18\x02 \x01(\tR\x06teamId\"\xcd\x03\n" +
 	"\fGetPlayerRes\x12\x1b\n" +
 	"\tplayer_id\x18\x01 \x01(\tR\bplayerId\x12\x1b\n" +
 	"\tfull_name\x18\x02 \x01(\tR\bfullName\x12>\n" +
@@ -7704,7 +7720,8 @@ const file_team_v1_team_service_proto_rawDesc = "" +
 	"\x04code\x18\v \x01(\tR\x04code\x12#\n" +
 	"\rpresigned_url\x18\f \x01(\tR\fpresignedUrl\x12\x12\n" +
 	"\x04city\x18\r \x01(\tR\x04city\x12\x14\n" +
-	"\x05state\x18\x0e \x01(\tR\x05state\"0\n" +
+	"\x05state\x18\x0e \x01(\tR\x05state\x12\x10\n" +
+	"\x03age\x18\x0f \x01(\x05R\x03age\"0\n" +
 	"\x15UpdatePlayerImageMeta\x12\x17\n" +
 	"\auser_id\x18\x01 \x01(\tR\x06userId\"k\n" +
 	"\x14UpdatePlayerImageReq\x121\n" +
@@ -7743,7 +7760,7 @@ const file_team_v1_team_service_proto_rawDesc = "" +
 	"\tfull_name\x18\a \x01(\tR\bfullName\x12\x10\n" +
 	"\x03age\x18\b \x01(\x05R\x03age\"+\n" +
 	"\x10PlayerProfileReq\x12\x17\n" +
-	"\auser_id\x18\x01 \x01(\tR\x06userId\"\xd8\x03\n" +
+	"\auser_id\x18\x01 \x01(\tR\x06userId\"\xea\x03\n" +
 	"\x10PlayerProfileRes\x12\x1b\n" +
 	"\tplayer_id\x18\x01 \x01(\tR\bplayerId\x12\x17\n" +
 	"\auser_id\x18\x02 \x01(\tR\x06userId\x12\x1b\n" +
@@ -7760,7 +7777,8 @@ const file_team_v1_team_service_proto_rawDesc = "" +
 	"\x04code\x18\v \x01(\tR\x04code\x12#\n" +
 	"\rpresigned_url\x18\f \x01(\tR\fpresignedUrl\x12\x12\n" +
 	"\x04city\x18\r \x01(\tR\x04city\x12\x14\n" +
-	"\x05state\x18\x0e \x01(\tR\x05state\"(\n" +
+	"\x05state\x18\x0e \x01(\tR\x05state\x12\x10\n" +
+	"\x03age\x18\x0f \x01(\x05R\x03age\"(\n" +
 	"\rGetMyTeamsReq\x12\x17\n" +
 	"\auser_id\x18\x01 \x01(\tR\x06userId\"{\n" +
 	"\rGetMyTeamsRes\x12\x17\n" +

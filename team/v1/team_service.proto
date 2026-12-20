@@ -347,7 +347,8 @@ message  GetPlayerRes {
   string code=11; 
   string presigned_url=12; 
   string city=13; 
-  string state=14; 
+  string state=14;  
+  int32 age=15;
 }
 
 
@@ -431,7 +432,8 @@ message PlayerProfileRes{
    string code=11; 
    string presigned_url=12; 
    string city=13; 
-   string state=14; 
+   string state=14;  
+   int32 age=15;
 }
 
 message GetMyTeamsReq{
