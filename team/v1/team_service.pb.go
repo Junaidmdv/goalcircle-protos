@@ -2381,6 +2381,7 @@ type PlayerList struct {
 	JerseyNumber  int32                  `protobuf:"varint,4,opt,name=jersey_number,json=jerseyNumber,proto3" json:"jersey_number,omitempty"`
 	Position      string                 `protobuf:"bytes,5,opt,name=position,proto3" json:"position,omitempty"`
 	ImageUrl      string                 `protobuf:"bytes,6,opt,name=image_url,json=imageUrl,proto3" json:"image_url,omitempty"`
+	Age           int32                  `protobuf:"varint,7,opt,name=age,proto3" json:"age,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -2455,6 +2456,13 @@ func (x *PlayerList) GetImageUrl() string {
 		return x.ImageUrl
 	}
 	return ""
+}
+
+func (x *PlayerList) GetAge() int32 {
+	if x != nil {
+		return x.Age
+	}
+	return 0
 }
 
 type PaginationDetails struct {
@@ -7683,7 +7691,7 @@ const file_team_service_proto_rawDesc = "" +
 	"\x04code\x18\n" +
 	" \x01(\tR\x04code\x12\x1b\n" +
 	"\tplayer_id\x18\v \x01(\tR\bplayerId\x12\x10\n" +
-	"\x03age\x18\f \x01(\x05R\x03age\"\xca\x01\n" +
+	"\x03age\x18\f \x01(\x05R\x03age\"\xdc\x01\n" +
 	"\n" +
 	"PlayerList\x12\x1b\n" +
 	"\tplayer_id\x18\x01 \x01(\tR\bplayerId\x12$\n" +
@@ -7691,7 +7699,8 @@ const file_team_service_proto_rawDesc = "" +
 	"\tfull_name\x18\x03 \x01(\tR\bfullName\x12#\n" +
 	"\rjersey_number\x18\x04 \x01(\x05R\fjerseyNumber\x12\x1a\n" +
 	"\bposition\x18\x05 \x01(\tR\bposition\x12\x1b\n" +
-	"\timage_url\x18\x06 \x01(\tR\bimageUrl\"{\n" +
+	"\timage_url\x18\x06 \x01(\tR\bimageUrl\x12\x10\n" +
+	"\x03age\x18\a \x01(\x05R\x03age\"{\n" +
 	"\x11PaginationDetails\x12\x1d\n" +
 	"\n" +
 	"total_page\x18\x01 \x01(\x05R\ttotalPage\x12\x12\n" +
