@@ -3383,6 +3383,8 @@ func (x *PlayerProfileRes) GetAge() int32 {
 type GetMyTeamsReq struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	UserId        string                 `protobuf:"bytes,1,opt,name=user_id,json=userId,proto3" json:"user_id,omitempty"`
+	Limit         int32                  `protobuf:"varint,2,opt,name=limit,proto3" json:"limit,omitempty"`
+	Page          int32                  `protobuf:"varint,3,opt,name=page,proto3" json:"page,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -3422,6 +3424,20 @@ func (x *GetMyTeamsReq) GetUserId() string {
 		return x.UserId
 	}
 	return ""
+}
+
+func (x *GetMyTeamsReq) GetLimit() int32 {
+	if x != nil {
+		return x.Limit
+	}
+	return 0
+}
+
+func (x *GetMyTeamsReq) GetPage() int32 {
+	if x != nil {
+		return x.Page
+	}
+	return 0
 }
 
 type GetMyTeamsRes struct {
@@ -7778,9 +7794,11 @@ const file_team_v1_team_service_proto_rawDesc = "" +
 	"\rpresigned_url\x18\f \x01(\tR\fpresignedUrl\x12\x12\n" +
 	"\x04city\x18\r \x01(\tR\x04city\x12\x14\n" +
 	"\x05state\x18\x0e \x01(\tR\x05state\x12\x10\n" +
-	"\x03age\x18\x0f \x01(\x05R\x03age\"(\n" +
+	"\x03age\x18\x0f \x01(\x05R\x03age\"R\n" +
 	"\rGetMyTeamsReq\x12\x17\n" +
-	"\auser_id\x18\x01 \x01(\tR\x06userId\"{\n" +
+	"\auser_id\x18\x01 \x01(\tR\x06userId\x12\x14\n" +
+	"\x05limit\x18\x02 \x01(\x05R\x05limit\x12\x12\n" +
+	"\x04page\x18\x03 \x01(\x05R\x04page\"{\n" +
 	"\rGetMyTeamsRes\x12\x17\n" +
 	"\auser_id\x18\x01 \x01(\tR\x06userId\x12B\n" +
 	"\fteam_details\x18\x02 \x01(\v2\x1f.team.GetMyTeamsRes.TeamDetailsR\vteamDetails\x1a\r\n" +
