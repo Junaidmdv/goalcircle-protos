@@ -211,7 +211,7 @@ const file_common_v1_common_proto_rawDesc = "" +
 	"\vtotal_items\x18\x03 \x01(\x03R\n" +
 	"totalItems\x12\x1f\n" +
 	"\vtotal_pages\x18\x04 \x01(\x05R\n" +
-	"totalPagesB:Z8github.com/Junaidmdv/goalcircle-proto/common/v1;commonv1b\x06proto3"
+	"totalPagesB;Z9github.com/Junaidmdv/goalcircle-protos/common/v1;commonv1b\x06proto3"
 
 var (
 	file_common_v1_common_proto_rawDescOnce sync.Once

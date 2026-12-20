@@ -7,7 +7,7 @@
 package teamv1
 
 import (
-	v1 "github.com/Junaidmdv/goalcircle-proto/common/v1"
+	v1 "github.com/Junaidmdv/goalcircle-protos/common/v1"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	timestamppb "google.golang.org/protobuf/types/known/timestamppb"
