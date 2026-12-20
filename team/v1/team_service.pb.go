@@ -6566,7 +6566,7 @@ type ListPlayerRes_PlayerDetails struct {
 	ProfileImageUrl string                 `protobuf:"bytes,5,opt,name=profile_image_url,json=profileImageUrl,proto3" json:"profile_image_url,omitempty"`
 	Code            string                 `protobuf:"bytes,6,opt,name=code,proto3" json:"code,omitempty"`
 	FullName        string                 `protobuf:"bytes,7,opt,name=full_name,json=fullName,proto3" json:"full_name,omitempty"`
-	Age             string                 `protobuf:"bytes,8,opt,name=age,proto3" json:"age,omitempty"`
+	Age             int32                  `protobuf:"varint,8,opt,name=age,proto3" json:"age,omitempty"`
 	unknownFields   protoimpl.UnknownFields
 	sizeCache       protoimpl.SizeCache
 }
@@ -6650,11 +6650,11 @@ func (x *ListPlayerRes_PlayerDetails) GetFullName() string {
 	return ""
 }
 
-func (x *ListPlayerRes_PlayerDetails) GetAge() string {
+func (x *ListPlayerRes_PlayerDetails) GetAge() int32 {
 	if x != nil {
 		return x.Age
 	}
-	return ""
+	return 0
 }
 
 type GetMyTeamsRes_TeamDetails struct {
@@ -7768,7 +7768,7 @@ const file_team_service_proto_rawDesc = "" +
 	"\x11profile_image_url\x18\x05 \x01(\tR\x0fprofileImageUrl\x12\x12\n" +
 	"\x04code\x18\x06 \x01(\tR\x04code\x12\x1b\n" +
 	"\tfull_name\x18\a \x01(\tR\bfullName\x12\x10\n" +
-	"\x03age\x18\b \x01(\tR\x03age\"+\n" +
+	"\x03age\x18\b \x01(\x05R\x03age\"+\n" +
 	"\x10PlayerProfileReq\x12\x17\n" +
 	"\auser_id\x18\x01 \x01(\tR\x06userId\"\xae\x03\n" +
 	"\x10PlayerProfileRes\x12\x1b\n" +

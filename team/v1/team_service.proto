@@ -404,7 +404,7 @@ message ListPlayerRes{
       string profile_image_url=5; 
       string code=6;  
       string full_name=7; 
-      string age=8;
+      int32 age=8;
    }
 
 
