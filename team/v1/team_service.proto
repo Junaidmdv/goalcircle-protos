@@ -277,7 +277,9 @@ message AddPlayerRes{
     string presigned_url=7;  
     float height=8; 
     float weight=9; 
-    string code=10;
+    string code=10; 
+    string city=12; 
+    string state=13;
    } 
    message UserDetails{
       string session_id=1; 
@@ -301,7 +303,9 @@ message UpdatePlayerRequest {
   optional string nationality=5;
   optional PreferredFoot preferred_foot = 6; 
   optional float height=8;
-  optional float weight=9; 
+  optional float weight=9;  
+  optional string city=10; 
+  optional string state=11; 
 }
 
 message UpdatePlayersResponse {
@@ -315,7 +319,9 @@ message UpdatePlayersResponse {
    float weight=9;  
    string code=10; 
    string player_id=11; 
-   int32 age=12;
+   int32 age=12; 
+   string city=13; 
+   string state=14; 
 }
 
 
@@ -346,7 +352,9 @@ message  GetPlayerRes {
   float Height =9;
   google.protobuf.Timestamp created_at = 10; 
   string code=11; 
-  string presigned_url=12;
+  string presigned_url=12; 
+  string city=13; 
+  string state=14; 
 }
 
 
@@ -428,7 +436,9 @@ message PlayerProfileRes{
    float weight=9;  
    google.protobuf.Timestamp created_at = 10; 
    string code=11; 
-   string presigned_url=12;
+   string presigned_url=12; 
+   string city=13; 
+   string state=14; 
 }
 
 message GetMyTeamsReq{
