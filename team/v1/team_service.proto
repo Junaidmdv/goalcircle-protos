@@ -2,6 +2,9 @@ syntax ='proto3';
 
 package team; 
 
+import "common/v1/common.proto";
+
+
 option go_package = "github.com/Junaidmdv/goalcircle-protos/team/v1;teamv1";  
 
 import "google/protobuf/timestamp.proto";
@@ -265,23 +268,10 @@ message AddPlayerReq{
       PlayerDetails player_details=1; 
       bytes player_image_chunks=2;
    }
-} 
+}  
+
 
 message AddPlayerRes{ 
-   message PlayerDetails{
-    string player_id=1; 
-    string full_name=2; 
-    google.protobuf.Timestamp dob=3; 
-    string nationality=4;  
-    string position=5; 
-    string prefered_foot=6;
-    string presigned_url=7;  
-    float height=8; 
-    float weight=9; 
-    string code=10; 
-    string city=12; 
-    string state=13;
-   } 
    message UserDetails{
       string session_id=1; 
       string user_id=2;  
@@ -292,8 +282,10 @@ message AddPlayerRes{
       google.protobuf.Timestamp refresh_token_expiry=7;
    }
 
-   PlayerDetails player_details = 1; 
-   UserDetails user_details = 2;
+   string player_id=1;  
+   string profile_image=2;
+   UserDetails user_details = 3;
+   repeated common.v1.Warning warnings=4; 
 }
 
 message UpdatePlayerRequest {

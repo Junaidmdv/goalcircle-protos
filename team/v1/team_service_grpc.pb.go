@@ -2,7 +2,7 @@
 // versions:
 // - protoc-gen-go-grpc v1.5.1
 // - protoc             v3.21.12
-// source: team_service.proto
+// source: team/v1/team_service.proto
 
 package teamv1
 
@@ -339,7 +339,7 @@ var TeamService_ServiceDesc = grpc.ServiceDesc{
 			ClientStreams: true,
 		},
 	},
-	Metadata: "team_service.proto",
+	Metadata: "team/v1/team_service.proto",
 }
 
 const (
@@ -732,7 +732,7 @@ var PlayerService_ServiceDesc = grpc.ServiceDesc{
 			ClientStreams: true,
 		},
 	},
-	Metadata: "team_service.proto",
+	Metadata: "team/v1/team_service.proto",
 }
 
 const (
@@ -986,7 +986,7 @@ var TeamPlayerService_ServiceDesc = grpc.ServiceDesc{
 		},
 	},
 	Streams:  []grpc.StreamDesc{},
-	Metadata: "team_service.proto",
+	Metadata: "team/v1/team_service.proto",
 }
 
 const (
@@ -1278,7 +1278,7 @@ var PlayerInviteService_ServiceDesc = grpc.ServiceDesc{
 		},
 	},
 	Streams:  []grpc.StreamDesc{},
-	Metadata: "team_service.proto",
+	Metadata: "team/v1/team_service.proto",
 }
 
 const (
@@ -1754,5 +1754,5 @@ var StaffService_ServiceDesc = grpc.ServiceDesc{
 			ClientStreams: true,
 		},
 	},
-	Metadata: "team_service.proto",
+	Metadata: "team/v1/team_service.proto",
 }
