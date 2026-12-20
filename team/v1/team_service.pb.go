@@ -3380,29 +3380,29 @@ func (x *PlayerProfileRes) GetAge() int32 {
 	return 0
 }
 
-type GetMyTeamsReq struct {
+type GetMyTeamsRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	UserId        string                 `protobuf:"bytes,1,opt,name=user_id,json=userId,proto3" json:"user_id,omitempty"`
-	Limit         int32                  `protobuf:"varint,2,opt,name=limit,proto3" json:"limit,omitempty"`
-	Page          int32                  `protobuf:"varint,3,opt,name=page,proto3" json:"page,omitempty"`
+	Page          int32                  `protobuf:"varint,2,opt,name=page,proto3" json:"page,omitempty"`
+	PageSize      int32                  `protobuf:"varint,3,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *GetMyTeamsReq) Reset() {
-	*x = GetMyTeamsReq{}
+func (x *GetMyTeamsRequest) Reset() {
+	*x = GetMyTeamsRequest{}
 	mi := &file_team_v1_team_service_proto_msgTypes[40]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *GetMyTeamsReq) String() string {
+func (x *GetMyTeamsRequest) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*GetMyTeamsReq) ProtoMessage() {}
+func (*GetMyTeamsRequest) ProtoMessage() {}
 
-func (x *GetMyTeamsReq) ProtoReflect() protoreflect.Message {
+func (x *GetMyTeamsRequest) ProtoReflect() protoreflect.Message {
 	mi := &file_team_v1_team_service_proto_msgTypes[40]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
@@ -3414,54 +3414,62 @@ func (x *GetMyTeamsReq) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use GetMyTeamsReq.ProtoReflect.Descriptor instead.
-func (*GetMyTeamsReq) Descriptor() ([]byte, []int) {
+// Deprecated: Use GetMyTeamsRequest.ProtoReflect.Descriptor instead.
+func (*GetMyTeamsRequest) Descriptor() ([]byte, []int) {
 	return file_team_v1_team_service_proto_rawDescGZIP(), []int{40}
 }
 
-func (x *GetMyTeamsReq) GetUserId() string {
+func (x *GetMyTeamsRequest) GetUserId() string {
 	if x != nil {
 		return x.UserId
 	}
 	return ""
 }
 
-func (x *GetMyTeamsReq) GetLimit() int32 {
-	if x != nil {
-		return x.Limit
-	}
-	return 0
-}
-
-func (x *GetMyTeamsReq) GetPage() int32 {
+func (x *GetMyTeamsRequest) GetPage() int32 {
 	if x != nil {
 		return x.Page
 	}
 	return 0
 }
 
-type GetMyTeamsRes struct {
-	state         protoimpl.MessageState     `protogen:"open.v1"`
-	UserId        string                     `protobuf:"bytes,1,opt,name=user_id,json=userId,proto3" json:"user_id,omitempty"`
-	TeamDetails   *GetMyTeamsRes_TeamDetails `protobuf:"bytes,2,opt,name=team_details,json=teamDetails,proto3" json:"team_details,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+func (x *GetMyTeamsRequest) GetPageSize() int32 {
+	if x != nil {
+		return x.PageSize
+	}
+	return 0
 }
 
-func (x *GetMyTeamsRes) Reset() {
-	*x = GetMyTeamsRes{}
+type MyTeam struct {
+	state            protoimpl.MessageState `protogen:"open.v1"`
+	TeamId           string                 `protobuf:"bytes,1,opt,name=team_id,json=teamId,proto3" json:"team_id,omitempty"`
+	TeamName         string                 `protobuf:"bytes,2,opt,name=team_name,json=teamName,proto3" json:"team_name,omitempty"`
+	ShortName        string                 `protobuf:"bytes,3,opt,name=short_name,json=shortName,proto3" json:"short_name,omitempty"`
+	City             string                 `protobuf:"bytes,4,opt,name=city,proto3" json:"city,omitempty"`
+	LogoUrl          *string                `protobuf:"bytes,5,opt,name=logo_url,json=logoUrl,proto3,oneof" json:"logo_url,omitempty"`
+	ManagerName      string                 `protobuf:"bytes,6,opt,name=manager_name,json=managerName,proto3" json:"manager_name,omitempty"`
+	MembershipStatus string                 `protobuf:"bytes,7,opt,name=membership_status,json=membershipStatus,proto3" json:"membership_status,omitempty"`
+	JoinedAt         *timestamppb.Timestamp `protobuf:"bytes,8,opt,name=joined_at,json=joinedAt,proto3" json:"joined_at,omitempty"`
+	IsCaptain        bool                   `protobuf:"varint,9,opt,name=is_captain,json=isCaptain,proto3" json:"is_captain,omitempty"`
+	IsViceCaptain    bool                   `protobuf:"varint,10,opt,name=is_vice_captain,json=isViceCaptain,proto3" json:"is_vice_captain,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
+}
+
+func (x *MyTeam) Reset() {
+	*x = MyTeam{}
 	mi := &file_team_v1_team_service_proto_msgTypes[41]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *GetMyTeamsRes) String() string {
+func (x *MyTeam) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*GetMyTeamsRes) ProtoMessage() {}
+func (*MyTeam) ProtoMessage() {}
 
-func (x *GetMyTeamsRes) ProtoReflect() protoreflect.Message {
+func (x *MyTeam) ProtoReflect() protoreflect.Message {
 	mi := &file_team_v1_team_service_proto_msgTypes[41]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
@@ -3473,21 +3481,129 @@ func (x *GetMyTeamsRes) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use GetMyTeamsRes.ProtoReflect.Descriptor instead.
-func (*GetMyTeamsRes) Descriptor() ([]byte, []int) {
+// Deprecated: Use MyTeam.ProtoReflect.Descriptor instead.
+func (*MyTeam) Descriptor() ([]byte, []int) {
 	return file_team_v1_team_service_proto_rawDescGZIP(), []int{41}
 }
 
-func (x *GetMyTeamsRes) GetUserId() string {
+func (x *MyTeam) GetTeamId() string {
 	if x != nil {
-		return x.UserId
+		return x.TeamId
 	}
 	return ""
 }
 
-func (x *GetMyTeamsRes) GetTeamDetails() *GetMyTeamsRes_TeamDetails {
+func (x *MyTeam) GetTeamName() string {
 	if x != nil {
-		return x.TeamDetails
+		return x.TeamName
+	}
+	return ""
+}
+
+func (x *MyTeam) GetShortName() string {
+	if x != nil {
+		return x.ShortName
+	}
+	return ""
+}
+
+func (x *MyTeam) GetCity() string {
+	if x != nil {
+		return x.City
+	}
+	return ""
+}
+
+func (x *MyTeam) GetLogoUrl() string {
+	if x != nil && x.LogoUrl != nil {
+		return *x.LogoUrl
+	}
+	return ""
+}
+
+func (x *MyTeam) GetManagerName() string {
+	if x != nil {
+		return x.ManagerName
+	}
+	return ""
+}
+
+func (x *MyTeam) GetMembershipStatus() string {
+	if x != nil {
+		return x.MembershipStatus
+	}
+	return ""
+}
+
+func (x *MyTeam) GetJoinedAt() *timestamppb.Timestamp {
+	if x != nil {
+		return x.JoinedAt
+	}
+	return nil
+}
+
+func (x *MyTeam) GetIsCaptain() bool {
+	if x != nil {
+		return x.IsCaptain
+	}
+	return false
+}
+
+func (x *MyTeam) GetIsViceCaptain() bool {
+	if x != nil {
+		return x.IsViceCaptain
+	}
+	return false
+}
+
+type GetMyTeamsResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Teams         []*MyTeam              `protobuf:"bytes,1,rep,name=teams,proto3" json:"teams,omitempty"`
+	Pagination    *v1.PaginationMetadata `protobuf:"bytes,2,opt,name=pagination,proto3" json:"pagination,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetMyTeamsResponse) Reset() {
+	*x = GetMyTeamsResponse{}
+	mi := &file_team_v1_team_service_proto_msgTypes[42]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetMyTeamsResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetMyTeamsResponse) ProtoMessage() {}
+
+func (x *GetMyTeamsResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_team_v1_team_service_proto_msgTypes[42]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetMyTeamsResponse.ProtoReflect.Descriptor instead.
+func (*GetMyTeamsResponse) Descriptor() ([]byte, []int) {
+	return file_team_v1_team_service_proto_rawDescGZIP(), []int{42}
+}
+
+func (x *GetMyTeamsResponse) GetTeams() []*MyTeam {
+	if x != nil {
+		return x.Teams
+	}
+	return nil
+}
+
+func (x *GetMyTeamsResponse) GetPagination() *v1.PaginationMetadata {
+	if x != nil {
+		return x.Pagination
 	}
 	return nil
 }
@@ -3502,7 +3618,7 @@ type GetTeamPlayerReq struct {
 
 func (x *GetTeamPlayerReq) Reset() {
 	*x = GetTeamPlayerReq{}
-	mi := &file_team_v1_team_service_proto_msgTypes[42]
+	mi := &file_team_v1_team_service_proto_msgTypes[43]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3514,7 +3630,7 @@ func (x *GetTeamPlayerReq) String() string {
 func (*GetTeamPlayerReq) ProtoMessage() {}
 
 func (x *GetTeamPlayerReq) ProtoReflect() protoreflect.Message {
-	mi := &file_team_v1_team_service_proto_msgTypes[42]
+	mi := &file_team_v1_team_service_proto_msgTypes[43]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3527,7 +3643,7 @@ func (x *GetTeamPlayerReq) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetTeamPlayerReq.ProtoReflect.Descriptor instead.
 func (*GetTeamPlayerReq) Descriptor() ([]byte, []int) {
-	return file_team_v1_team_service_proto_rawDescGZIP(), []int{42}
+	return file_team_v1_team_service_proto_rawDescGZIP(), []int{43}
 }
 
 func (x *GetTeamPlayerReq) GetTeamId() string {
@@ -3552,7 +3668,7 @@ type GetTeamPlayerRes struct {
 
 func (x *GetTeamPlayerRes) Reset() {
 	*x = GetTeamPlayerRes{}
-	mi := &file_team_v1_team_service_proto_msgTypes[43]
+	mi := &file_team_v1_team_service_proto_msgTypes[44]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3564,7 +3680,7 @@ func (x *GetTeamPlayerRes) String() string {
 func (*GetTeamPlayerRes) ProtoMessage() {}
 
 func (x *GetTeamPlayerRes) ProtoReflect() protoreflect.Message {
-	mi := &file_team_v1_team_service_proto_msgTypes[43]
+	mi := &file_team_v1_team_service_proto_msgTypes[44]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3577,7 +3693,7 @@ func (x *GetTeamPlayerRes) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetTeamPlayerRes.ProtoReflect.Descriptor instead.
 func (*GetTeamPlayerRes) Descriptor() ([]byte, []int) {
-	return file_team_v1_team_service_proto_rawDescGZIP(), []int{43}
+	return file_team_v1_team_service_proto_rawDescGZIP(), []int{44}
 }
 
 type ReleasePlayerReq struct {
@@ -3591,7 +3707,7 @@ type ReleasePlayerReq struct {
 
 func (x *ReleasePlayerReq) Reset() {
 	*x = ReleasePlayerReq{}
-	mi := &file_team_v1_team_service_proto_msgTypes[44]
+	mi := &file_team_v1_team_service_proto_msgTypes[45]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3603,7 +3719,7 @@ func (x *ReleasePlayerReq) String() string {
 func (*ReleasePlayerReq) ProtoMessage() {}
 
 func (x *ReleasePlayerReq) ProtoReflect() protoreflect.Message {
-	mi := &file_team_v1_team_service_proto_msgTypes[44]
+	mi := &file_team_v1_team_service_proto_msgTypes[45]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3616,7 +3732,7 @@ func (x *ReleasePlayerReq) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReleasePlayerReq.ProtoReflect.Descriptor instead.
 func (*ReleasePlayerReq) Descriptor() ([]byte, []int) {
-	return file_team_v1_team_service_proto_rawDescGZIP(), []int{44}
+	return file_team_v1_team_service_proto_rawDescGZIP(), []int{45}
 }
 
 func (x *ReleasePlayerReq) GetPlayerId() string {
@@ -3656,7 +3772,7 @@ type ReleasePlayerRes struct {
 
 func (x *ReleasePlayerRes) Reset() {
 	*x = ReleasePlayerRes{}
-	mi := &file_team_v1_team_service_proto_msgTypes[45]
+	mi := &file_team_v1_team_service_proto_msgTypes[46]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3668,7 +3784,7 @@ func (x *ReleasePlayerRes) String() string {
 func (*ReleasePlayerRes) ProtoMessage() {}
 
 func (x *ReleasePlayerRes) ProtoReflect() protoreflect.Message {
-	mi := &file_team_v1_team_service_proto_msgTypes[45]
+	mi := &file_team_v1_team_service_proto_msgTypes[46]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3681,7 +3797,7 @@ func (x *ReleasePlayerRes) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReleasePlayerRes.ProtoReflect.Descriptor instead.
 func (*ReleasePlayerRes) Descriptor() ([]byte, []int) {
-	return file_team_v1_team_service_proto_rawDescGZIP(), []int{45}
+	return file_team_v1_team_service_proto_rawDescGZIP(), []int{46}
 }
 
 func (x *ReleasePlayerRes) GetPlayerId() string {
@@ -3750,7 +3866,7 @@ type ListTeamPlayerRes struct {
 
 func (x *ListTeamPlayerRes) Reset() {
 	*x = ListTeamPlayerRes{}
-	mi := &file_team_v1_team_service_proto_msgTypes[46]
+	mi := &file_team_v1_team_service_proto_msgTypes[47]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3762,7 +3878,7 @@ func (x *ListTeamPlayerRes) String() string {
 func (*ListTeamPlayerRes) ProtoMessage() {}
 
 func (x *ListTeamPlayerRes) ProtoReflect() protoreflect.Message {
-	mi := &file_team_v1_team_service_proto_msgTypes[46]
+	mi := &file_team_v1_team_service_proto_msgTypes[47]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3775,7 +3891,7 @@ func (x *ListTeamPlayerRes) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListTeamPlayerRes.ProtoReflect.Descriptor instead.
 func (*ListTeamPlayerRes) Descriptor() ([]byte, []int) {
-	return file_team_v1_team_service_proto_rawDescGZIP(), []int{46}
+	return file_team_v1_team_service_proto_rawDescGZIP(), []int{47}
 }
 
 func (x *ListTeamPlayerRes) GetPaginate() *PaginationDetails {
@@ -3806,7 +3922,7 @@ type ListTeamPlayerReq struct {
 
 func (x *ListTeamPlayerReq) Reset() {
 	*x = ListTeamPlayerReq{}
-	mi := &file_team_v1_team_service_proto_msgTypes[47]
+	mi := &file_team_v1_team_service_proto_msgTypes[48]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3818,7 +3934,7 @@ func (x *ListTeamPlayerReq) String() string {
 func (*ListTeamPlayerReq) ProtoMessage() {}
 
 func (x *ListTeamPlayerReq) ProtoReflect() protoreflect.Message {
-	mi := &file_team_v1_team_service_proto_msgTypes[47]
+	mi := &file_team_v1_team_service_proto_msgTypes[48]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3831,7 +3947,7 @@ func (x *ListTeamPlayerReq) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListTeamPlayerReq.ProtoReflect.Descriptor instead.
 func (*ListTeamPlayerReq) Descriptor() ([]byte, []int) {
-	return file_team_v1_team_service_proto_rawDescGZIP(), []int{47}
+	return file_team_v1_team_service_proto_rawDescGZIP(), []int{48}
 }
 
 func (x *ListTeamPlayerReq) GetTeamId() string {
@@ -3885,7 +4001,7 @@ type SetCaptainRes struct {
 
 func (x *SetCaptainRes) Reset() {
 	*x = SetCaptainRes{}
-	mi := &file_team_v1_team_service_proto_msgTypes[48]
+	mi := &file_team_v1_team_service_proto_msgTypes[49]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3897,7 +4013,7 @@ func (x *SetCaptainRes) String() string {
 func (*SetCaptainRes) ProtoMessage() {}
 
 func (x *SetCaptainRes) ProtoReflect() protoreflect.Message {
-	mi := &file_team_v1_team_service_proto_msgTypes[48]
+	mi := &file_team_v1_team_service_proto_msgTypes[49]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3910,7 +4026,7 @@ func (x *SetCaptainRes) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetCaptainRes.ProtoReflect.Descriptor instead.
 func (*SetCaptainRes) Descriptor() ([]byte, []int) {
-	return file_team_v1_team_service_proto_rawDescGZIP(), []int{48}
+	return file_team_v1_team_service_proto_rawDescGZIP(), []int{49}
 }
 
 func (x *SetCaptainRes) GetPlayerId() string {
@@ -3931,7 +4047,7 @@ type SetCaptainReq struct {
 
 func (x *SetCaptainReq) Reset() {
 	*x = SetCaptainReq{}
-	mi := &file_team_v1_team_service_proto_msgTypes[49]
+	mi := &file_team_v1_team_service_proto_msgTypes[50]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3943,7 +4059,7 @@ func (x *SetCaptainReq) String() string {
 func (*SetCaptainReq) ProtoMessage() {}
 
 func (x *SetCaptainReq) ProtoReflect() protoreflect.Message {
-	mi := &file_team_v1_team_service_proto_msgTypes[49]
+	mi := &file_team_v1_team_service_proto_msgTypes[50]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3956,7 +4072,7 @@ func (x *SetCaptainReq) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetCaptainReq.ProtoReflect.Descriptor instead.
 func (*SetCaptainReq) Descriptor() ([]byte, []int) {
-	return file_team_v1_team_service_proto_rawDescGZIP(), []int{49}
+	return file_team_v1_team_service_proto_rawDescGZIP(), []int{50}
 }
 
 func (x *SetCaptainReq) GetUserId() string {
@@ -3989,7 +4105,7 @@ type SetViceCaptainRes struct {
 
 func (x *SetViceCaptainRes) Reset() {
 	*x = SetViceCaptainRes{}
-	mi := &file_team_v1_team_service_proto_msgTypes[50]
+	mi := &file_team_v1_team_service_proto_msgTypes[51]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4001,7 +4117,7 @@ func (x *SetViceCaptainRes) String() string {
 func (*SetViceCaptainRes) ProtoMessage() {}
 
 func (x *SetViceCaptainRes) ProtoReflect() protoreflect.Message {
-	mi := &file_team_v1_team_service_proto_msgTypes[50]
+	mi := &file_team_v1_team_service_proto_msgTypes[51]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4014,7 +4130,7 @@ func (x *SetViceCaptainRes) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetViceCaptainRes.ProtoReflect.Descriptor instead.
 func (*SetViceCaptainRes) Descriptor() ([]byte, []int) {
-	return file_team_v1_team_service_proto_rawDescGZIP(), []int{50}
+	return file_team_v1_team_service_proto_rawDescGZIP(), []int{51}
 }
 
 func (x *SetViceCaptainRes) GetPlayerId() string {
@@ -4035,7 +4151,7 @@ type SetViceCaptainReq struct {
 
 func (x *SetViceCaptainReq) Reset() {
 	*x = SetViceCaptainReq{}
-	mi := &file_team_v1_team_service_proto_msgTypes[51]
+	mi := &file_team_v1_team_service_proto_msgTypes[52]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4047,7 +4163,7 @@ func (x *SetViceCaptainReq) String() string {
 func (*SetViceCaptainReq) ProtoMessage() {}
 
 func (x *SetViceCaptainReq) ProtoReflect() protoreflect.Message {
-	mi := &file_team_v1_team_service_proto_msgTypes[51]
+	mi := &file_team_v1_team_service_proto_msgTypes[52]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4060,7 +4176,7 @@ func (x *SetViceCaptainReq) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetViceCaptainReq.ProtoReflect.Descriptor instead.
 func (*SetViceCaptainReq) Descriptor() ([]byte, []int) {
-	return file_team_v1_team_service_proto_rawDescGZIP(), []int{51}
+	return file_team_v1_team_service_proto_rawDescGZIP(), []int{52}
 }
 
 func (x *SetViceCaptainReq) GetUserId() string {
@@ -4097,7 +4213,7 @@ type SendPlayerInviteReq struct {
 
 func (x *SendPlayerInviteReq) Reset() {
 	*x = SendPlayerInviteReq{}
-	mi := &file_team_v1_team_service_proto_msgTypes[52]
+	mi := &file_team_v1_team_service_proto_msgTypes[53]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4109,7 +4225,7 @@ func (x *SendPlayerInviteReq) String() string {
 func (*SendPlayerInviteReq) ProtoMessage() {}
 
 func (x *SendPlayerInviteReq) ProtoReflect() protoreflect.Message {
-	mi := &file_team_v1_team_service_proto_msgTypes[52]
+	mi := &file_team_v1_team_service_proto_msgTypes[53]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4122,7 +4238,7 @@ func (x *SendPlayerInviteReq) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SendPlayerInviteReq.ProtoReflect.Descriptor instead.
 func (*SendPlayerInviteReq) Descriptor() ([]byte, []int) {
-	return file_team_v1_team_service_proto_rawDescGZIP(), []int{52}
+	return file_team_v1_team_service_proto_rawDescGZIP(), []int{53}
 }
 
 func (x *SendPlayerInviteReq) GetSenderUserId() string {
@@ -4172,7 +4288,7 @@ type SendPlayerInviteRes struct {
 
 func (x *SendPlayerInviteRes) Reset() {
 	*x = SendPlayerInviteRes{}
-	mi := &file_team_v1_team_service_proto_msgTypes[53]
+	mi := &file_team_v1_team_service_proto_msgTypes[54]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4184,7 +4300,7 @@ func (x *SendPlayerInviteRes) String() string {
 func (*SendPlayerInviteRes) ProtoMessage() {}
 
 func (x *SendPlayerInviteRes) ProtoReflect() protoreflect.Message {
-	mi := &file_team_v1_team_service_proto_msgTypes[53]
+	mi := &file_team_v1_team_service_proto_msgTypes[54]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4197,7 +4313,7 @@ func (x *SendPlayerInviteRes) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SendPlayerInviteRes.ProtoReflect.Descriptor instead.
 func (*SendPlayerInviteRes) Descriptor() ([]byte, []int) {
-	return file_team_v1_team_service_proto_rawDescGZIP(), []int{53}
+	return file_team_v1_team_service_proto_rawDescGZIP(), []int{54}
 }
 
 func (x *SendPlayerInviteRes) GetInviteId() string {
@@ -4241,7 +4357,7 @@ type TeamInviteListReq struct {
 
 func (x *TeamInviteListReq) Reset() {
 	*x = TeamInviteListReq{}
-	mi := &file_team_v1_team_service_proto_msgTypes[54]
+	mi := &file_team_v1_team_service_proto_msgTypes[55]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4253,7 +4369,7 @@ func (x *TeamInviteListReq) String() string {
 func (*TeamInviteListReq) ProtoMessage() {}
 
 func (x *TeamInviteListReq) ProtoReflect() protoreflect.Message {
-	mi := &file_team_v1_team_service_proto_msgTypes[54]
+	mi := &file_team_v1_team_service_proto_msgTypes[55]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4266,7 +4382,7 @@ func (x *TeamInviteListReq) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TeamInviteListReq.ProtoReflect.Descriptor instead.
 func (*TeamInviteListReq) Descriptor() ([]byte, []int) {
-	return file_team_v1_team_service_proto_rawDescGZIP(), []int{54}
+	return file_team_v1_team_service_proto_rawDescGZIP(), []int{55}
 }
 
 func (x *TeamInviteListReq) GetTeamId() string {
@@ -4314,7 +4430,7 @@ type TeamInviteListRes struct {
 
 func (x *TeamInviteListRes) Reset() {
 	*x = TeamInviteListRes{}
-	mi := &file_team_v1_team_service_proto_msgTypes[55]
+	mi := &file_team_v1_team_service_proto_msgTypes[56]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4326,7 +4442,7 @@ func (x *TeamInviteListRes) String() string {
 func (*TeamInviteListRes) ProtoMessage() {}
 
 func (x *TeamInviteListRes) ProtoReflect() protoreflect.Message {
-	mi := &file_team_v1_team_service_proto_msgTypes[55]
+	mi := &file_team_v1_team_service_proto_msgTypes[56]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4339,7 +4455,7 @@ func (x *TeamInviteListRes) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TeamInviteListRes.ProtoReflect.Descriptor instead.
 func (*TeamInviteListRes) Descriptor() ([]byte, []int) {
-	return file_team_v1_team_service_proto_rawDescGZIP(), []int{55}
+	return file_team_v1_team_service_proto_rawDescGZIP(), []int{56}
 }
 
 func (x *TeamInviteListRes) GetPaginate() *TeamInviteListRes_Paginate {
@@ -4366,7 +4482,7 @@ type AcceptPlayerInviteReq struct {
 
 func (x *AcceptPlayerInviteReq) Reset() {
 	*x = AcceptPlayerInviteReq{}
-	mi := &file_team_v1_team_service_proto_msgTypes[56]
+	mi := &file_team_v1_team_service_proto_msgTypes[57]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4378,7 +4494,7 @@ func (x *AcceptPlayerInviteReq) String() string {
 func (*AcceptPlayerInviteReq) ProtoMessage() {}
 
 func (x *AcceptPlayerInviteReq) ProtoReflect() protoreflect.Message {
-	mi := &file_team_v1_team_service_proto_msgTypes[56]
+	mi := &file_team_v1_team_service_proto_msgTypes[57]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4391,7 +4507,7 @@ func (x *AcceptPlayerInviteReq) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AcceptPlayerInviteReq.ProtoReflect.Descriptor instead.
 func (*AcceptPlayerInviteReq) Descriptor() ([]byte, []int) {
-	return file_team_v1_team_service_proto_rawDescGZIP(), []int{56}
+	return file_team_v1_team_service_proto_rawDescGZIP(), []int{57}
 }
 
 func (x *AcceptPlayerInviteReq) GetInviteId() string {
@@ -4420,7 +4536,7 @@ type AcceptPlayerInviteRes struct {
 
 func (x *AcceptPlayerInviteRes) Reset() {
 	*x = AcceptPlayerInviteRes{}
-	mi := &file_team_v1_team_service_proto_msgTypes[57]
+	mi := &file_team_v1_team_service_proto_msgTypes[58]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4432,7 +4548,7 @@ func (x *AcceptPlayerInviteRes) String() string {
 func (*AcceptPlayerInviteRes) ProtoMessage() {}
 
 func (x *AcceptPlayerInviteRes) ProtoReflect() protoreflect.Message {
-	mi := &file_team_v1_team_service_proto_msgTypes[57]
+	mi := &file_team_v1_team_service_proto_msgTypes[58]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4445,7 +4561,7 @@ func (x *AcceptPlayerInviteRes) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AcceptPlayerInviteRes.ProtoReflect.Descriptor instead.
 func (*AcceptPlayerInviteRes) Descriptor() ([]byte, []int) {
-	return file_team_v1_team_service_proto_rawDescGZIP(), []int{57}
+	return file_team_v1_team_service_proto_rawDescGZIP(), []int{58}
 }
 
 func (x *AcceptPlayerInviteRes) GetInviteId() string {
@@ -4487,7 +4603,7 @@ type RejectPlayerInviteReq struct {
 
 func (x *RejectPlayerInviteReq) Reset() {
 	*x = RejectPlayerInviteReq{}
-	mi := &file_team_v1_team_service_proto_msgTypes[58]
+	mi := &file_team_v1_team_service_proto_msgTypes[59]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4499,7 +4615,7 @@ func (x *RejectPlayerInviteReq) String() string {
 func (*RejectPlayerInviteReq) ProtoMessage() {}
 
 func (x *RejectPlayerInviteReq) ProtoReflect() protoreflect.Message {
-	mi := &file_team_v1_team_service_proto_msgTypes[58]
+	mi := &file_team_v1_team_service_proto_msgTypes[59]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4512,7 +4628,7 @@ func (x *RejectPlayerInviteReq) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RejectPlayerInviteReq.ProtoReflect.Descriptor instead.
 func (*RejectPlayerInviteReq) Descriptor() ([]byte, []int) {
-	return file_team_v1_team_service_proto_rawDescGZIP(), []int{58}
+	return file_team_v1_team_service_proto_rawDescGZIP(), []int{59}
 }
 
 func (x *RejectPlayerInviteReq) GetInviteId() string {
@@ -4546,7 +4662,7 @@ type RejectPlayerInviteRes struct {
 
 func (x *RejectPlayerInviteRes) Reset() {
 	*x = RejectPlayerInviteRes{}
-	mi := &file_team_v1_team_service_proto_msgTypes[59]
+	mi := &file_team_v1_team_service_proto_msgTypes[60]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4558,7 +4674,7 @@ func (x *RejectPlayerInviteRes) String() string {
 func (*RejectPlayerInviteRes) ProtoMessage() {}
 
 func (x *RejectPlayerInviteRes) ProtoReflect() protoreflect.Message {
-	mi := &file_team_v1_team_service_proto_msgTypes[59]
+	mi := &file_team_v1_team_service_proto_msgTypes[60]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4571,7 +4687,7 @@ func (x *RejectPlayerInviteRes) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RejectPlayerInviteRes.ProtoReflect.Descriptor instead.
 func (*RejectPlayerInviteRes) Descriptor() ([]byte, []int) {
-	return file_team_v1_team_service_proto_rawDescGZIP(), []int{59}
+	return file_team_v1_team_service_proto_rawDescGZIP(), []int{60}
 }
 
 func (x *RejectPlayerInviteRes) GetInvitedId() string {
@@ -4597,7 +4713,7 @@ type PlayerTeamInvitesReq struct {
 
 func (x *PlayerTeamInvitesReq) Reset() {
 	*x = PlayerTeamInvitesReq{}
-	mi := &file_team_v1_team_service_proto_msgTypes[60]
+	mi := &file_team_v1_team_service_proto_msgTypes[61]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4609,7 +4725,7 @@ func (x *PlayerTeamInvitesReq) String() string {
 func (*PlayerTeamInvitesReq) ProtoMessage() {}
 
 func (x *PlayerTeamInvitesReq) ProtoReflect() protoreflect.Message {
-	mi := &file_team_v1_team_service_proto_msgTypes[60]
+	mi := &file_team_v1_team_service_proto_msgTypes[61]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4622,7 +4738,7 @@ func (x *PlayerTeamInvitesReq) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PlayerTeamInvitesReq.ProtoReflect.Descriptor instead.
 func (*PlayerTeamInvitesReq) Descriptor() ([]byte, []int) {
-	return file_team_v1_team_service_proto_rawDescGZIP(), []int{60}
+	return file_team_v1_team_service_proto_rawDescGZIP(), []int{61}
 }
 
 func (x *PlayerTeamInvitesReq) GetUserId() string {
@@ -4642,7 +4758,7 @@ type PlayerTeamInvitesRes struct {
 
 func (x *PlayerTeamInvitesRes) Reset() {
 	*x = PlayerTeamInvitesRes{}
-	mi := &file_team_v1_team_service_proto_msgTypes[61]
+	mi := &file_team_v1_team_service_proto_msgTypes[62]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4654,7 +4770,7 @@ func (x *PlayerTeamInvitesRes) String() string {
 func (*PlayerTeamInvitesRes) ProtoMessage() {}
 
 func (x *PlayerTeamInvitesRes) ProtoReflect() protoreflect.Message {
-	mi := &file_team_v1_team_service_proto_msgTypes[61]
+	mi := &file_team_v1_team_service_proto_msgTypes[62]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4667,7 +4783,7 @@ func (x *PlayerTeamInvitesRes) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PlayerTeamInvitesRes.ProtoReflect.Descriptor instead.
 func (*PlayerTeamInvitesRes) Descriptor() ([]byte, []int) {
-	return file_team_v1_team_service_proto_rawDescGZIP(), []int{61}
+	return file_team_v1_team_service_proto_rawDescGZIP(), []int{62}
 }
 
 func (x *PlayerTeamInvitesRes) GetUserId() string {
@@ -4695,7 +4811,7 @@ type CancelTeamInviteReq struct {
 
 func (x *CancelTeamInviteReq) Reset() {
 	*x = CancelTeamInviteReq{}
-	mi := &file_team_v1_team_service_proto_msgTypes[62]
+	mi := &file_team_v1_team_service_proto_msgTypes[63]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4707,7 +4823,7 @@ func (x *CancelTeamInviteReq) String() string {
 func (*CancelTeamInviteReq) ProtoMessage() {}
 
 func (x *CancelTeamInviteReq) ProtoReflect() protoreflect.Message {
-	mi := &file_team_v1_team_service_proto_msgTypes[62]
+	mi := &file_team_v1_team_service_proto_msgTypes[63]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4720,7 +4836,7 @@ func (x *CancelTeamInviteReq) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CancelTeamInviteReq.ProtoReflect.Descriptor instead.
 func (*CancelTeamInviteReq) Descriptor() ([]byte, []int) {
-	return file_team_v1_team_service_proto_rawDescGZIP(), []int{62}
+	return file_team_v1_team_service_proto_rawDescGZIP(), []int{63}
 }
 
 func (x *CancelTeamInviteReq) GetInviteId() string {
@@ -4754,7 +4870,7 @@ type CancelTeamInviteRes struct {
 
 func (x *CancelTeamInviteRes) Reset() {
 	*x = CancelTeamInviteRes{}
-	mi := &file_team_v1_team_service_proto_msgTypes[63]
+	mi := &file_team_v1_team_service_proto_msgTypes[64]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4766,7 +4882,7 @@ func (x *CancelTeamInviteRes) String() string {
 func (*CancelTeamInviteRes) ProtoMessage() {}
 
 func (x *CancelTeamInviteRes) ProtoReflect() protoreflect.Message {
-	mi := &file_team_v1_team_service_proto_msgTypes[63]
+	mi := &file_team_v1_team_service_proto_msgTypes[64]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4779,7 +4895,7 @@ func (x *CancelTeamInviteRes) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CancelTeamInviteRes.ProtoReflect.Descriptor instead.
 func (*CancelTeamInviteRes) Descriptor() ([]byte, []int) {
-	return file_team_v1_team_service_proto_rawDescGZIP(), []int{63}
+	return file_team_v1_team_service_proto_rawDescGZIP(), []int{64}
 }
 
 func (x *CancelTeamInviteRes) GetInviteId() string {
@@ -4810,7 +4926,7 @@ type AddStaffReq struct {
 
 func (x *AddStaffReq) Reset() {
 	*x = AddStaffReq{}
-	mi := &file_team_v1_team_service_proto_msgTypes[64]
+	mi := &file_team_v1_team_service_proto_msgTypes[65]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4822,7 +4938,7 @@ func (x *AddStaffReq) String() string {
 func (*AddStaffReq) ProtoMessage() {}
 
 func (x *AddStaffReq) ProtoReflect() protoreflect.Message {
-	mi := &file_team_v1_team_service_proto_msgTypes[64]
+	mi := &file_team_v1_team_service_proto_msgTypes[65]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4835,7 +4951,7 @@ func (x *AddStaffReq) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AddStaffReq.ProtoReflect.Descriptor instead.
 func (*AddStaffReq) Descriptor() ([]byte, []int) {
-	return file_team_v1_team_service_proto_rawDescGZIP(), []int{64}
+	return file_team_v1_team_service_proto_rawDescGZIP(), []int{65}
 }
 
 func (x *AddStaffReq) GetTeamId() string {
@@ -4892,7 +5008,7 @@ type AddStaffRes struct {
 
 func (x *AddStaffRes) Reset() {
 	*x = AddStaffRes{}
-	mi := &file_team_v1_team_service_proto_msgTypes[65]
+	mi := &file_team_v1_team_service_proto_msgTypes[66]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4904,7 +5020,7 @@ func (x *AddStaffRes) String() string {
 func (*AddStaffRes) ProtoMessage() {}
 
 func (x *AddStaffRes) ProtoReflect() protoreflect.Message {
-	mi := &file_team_v1_team_service_proto_msgTypes[65]
+	mi := &file_team_v1_team_service_proto_msgTypes[66]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4917,7 +5033,7 @@ func (x *AddStaffRes) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AddStaffRes.ProtoReflect.Descriptor instead.
 func (*AddStaffRes) Descriptor() ([]byte, []int) {
-	return file_team_v1_team_service_proto_rawDescGZIP(), []int{65}
+	return file_team_v1_team_service_proto_rawDescGZIP(), []int{66}
 }
 
 func (x *AddStaffRes) GetCode() string {
@@ -4959,7 +5075,7 @@ type StaffImageMeta struct {
 
 func (x *StaffImageMeta) Reset() {
 	*x = StaffImageMeta{}
-	mi := &file_team_v1_team_service_proto_msgTypes[66]
+	mi := &file_team_v1_team_service_proto_msgTypes[67]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4971,7 +5087,7 @@ func (x *StaffImageMeta) String() string {
 func (*StaffImageMeta) ProtoMessage() {}
 
 func (x *StaffImageMeta) ProtoReflect() protoreflect.Message {
-	mi := &file_team_v1_team_service_proto_msgTypes[66]
+	mi := &file_team_v1_team_service_proto_msgTypes[67]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4984,7 +5100,7 @@ func (x *StaffImageMeta) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StaffImageMeta.ProtoReflect.Descriptor instead.
 func (*StaffImageMeta) Descriptor() ([]byte, []int) {
-	return file_team_v1_team_service_proto_rawDescGZIP(), []int{66}
+	return file_team_v1_team_service_proto_rawDescGZIP(), []int{67}
 }
 
 func (x *StaffImageMeta) GetTeamId() string {
@@ -5021,7 +5137,7 @@ type UpdateStaffImageReq struct {
 
 func (x *UpdateStaffImageReq) Reset() {
 	*x = UpdateStaffImageReq{}
-	mi := &file_team_v1_team_service_proto_msgTypes[67]
+	mi := &file_team_v1_team_service_proto_msgTypes[68]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5033,7 +5149,7 @@ func (x *UpdateStaffImageReq) String() string {
 func (*UpdateStaffImageReq) ProtoMessage() {}
 
 func (x *UpdateStaffImageReq) ProtoReflect() protoreflect.Message {
-	mi := &file_team_v1_team_service_proto_msgTypes[67]
+	mi := &file_team_v1_team_service_proto_msgTypes[68]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5046,7 +5162,7 @@ func (x *UpdateStaffImageReq) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateStaffImageReq.ProtoReflect.Descriptor instead.
 func (*UpdateStaffImageReq) Descriptor() ([]byte, []int) {
-	return file_team_v1_team_service_proto_rawDescGZIP(), []int{67}
+	return file_team_v1_team_service_proto_rawDescGZIP(), []int{68}
 }
 
 func (x *UpdateStaffImageReq) GetData() isUpdateStaffImageReq_Data {
@@ -5100,7 +5216,7 @@ type UpdateStaffImageRes struct {
 
 func (x *UpdateStaffImageRes) Reset() {
 	*x = UpdateStaffImageRes{}
-	mi := &file_team_v1_team_service_proto_msgTypes[68]
+	mi := &file_team_v1_team_service_proto_msgTypes[69]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5112,7 +5228,7 @@ func (x *UpdateStaffImageRes) String() string {
 func (*UpdateStaffImageRes) ProtoMessage() {}
 
 func (x *UpdateStaffImageRes) ProtoReflect() protoreflect.Message {
-	mi := &file_team_v1_team_service_proto_msgTypes[68]
+	mi := &file_team_v1_team_service_proto_msgTypes[69]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5125,7 +5241,7 @@ func (x *UpdateStaffImageRes) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateStaffImageRes.ProtoReflect.Descriptor instead.
 func (*UpdateStaffImageRes) Descriptor() ([]byte, []int) {
-	return file_team_v1_team_service_proto_rawDescGZIP(), []int{68}
+	return file_team_v1_team_service_proto_rawDescGZIP(), []int{69}
 }
 
 func (x *UpdateStaffImageRes) GetStaffId() string {
@@ -5152,7 +5268,7 @@ type GetStaffImageUrlReq struct {
 
 func (x *GetStaffImageUrlReq) Reset() {
 	*x = GetStaffImageUrlReq{}
-	mi := &file_team_v1_team_service_proto_msgTypes[69]
+	mi := &file_team_v1_team_service_proto_msgTypes[70]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5164,7 +5280,7 @@ func (x *GetStaffImageUrlReq) String() string {
 func (*GetStaffImageUrlReq) ProtoMessage() {}
 
 func (x *GetStaffImageUrlReq) ProtoReflect() protoreflect.Message {
-	mi := &file_team_v1_team_service_proto_msgTypes[69]
+	mi := &file_team_v1_team_service_proto_msgTypes[70]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5177,7 +5293,7 @@ func (x *GetStaffImageUrlReq) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetStaffImageUrlReq.ProtoReflect.Descriptor instead.
 func (*GetStaffImageUrlReq) Descriptor() ([]byte, []int) {
-	return file_team_v1_team_service_proto_rawDescGZIP(), []int{69}
+	return file_team_v1_team_service_proto_rawDescGZIP(), []int{70}
 }
 
 func (x *GetStaffImageUrlReq) GetStaffId() string {
@@ -5204,7 +5320,7 @@ type GetStaffImageUrlRes struct {
 
 func (x *GetStaffImageUrlRes) Reset() {
 	*x = GetStaffImageUrlRes{}
-	mi := &file_team_v1_team_service_proto_msgTypes[70]
+	mi := &file_team_v1_team_service_proto_msgTypes[71]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5216,7 +5332,7 @@ func (x *GetStaffImageUrlRes) String() string {
 func (*GetStaffImageUrlRes) ProtoMessage() {}
 
 func (x *GetStaffImageUrlRes) ProtoReflect() protoreflect.Message {
-	mi := &file_team_v1_team_service_proto_msgTypes[70]
+	mi := &file_team_v1_team_service_proto_msgTypes[71]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5229,7 +5345,7 @@ func (x *GetStaffImageUrlRes) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetStaffImageUrlRes.ProtoReflect.Descriptor instead.
 func (*GetStaffImageUrlRes) Descriptor() ([]byte, []int) {
-	return file_team_v1_team_service_proto_rawDescGZIP(), []int{70}
+	return file_team_v1_team_service_proto_rawDescGZIP(), []int{71}
 }
 
 func (x *GetStaffImageUrlRes) GetStaffId() string {
@@ -5257,7 +5373,7 @@ type RemoveStaffImageReq struct {
 
 func (x *RemoveStaffImageReq) Reset() {
 	*x = RemoveStaffImageReq{}
-	mi := &file_team_v1_team_service_proto_msgTypes[71]
+	mi := &file_team_v1_team_service_proto_msgTypes[72]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5269,7 +5385,7 @@ func (x *RemoveStaffImageReq) String() string {
 func (*RemoveStaffImageReq) ProtoMessage() {}
 
 func (x *RemoveStaffImageReq) ProtoReflect() protoreflect.Message {
-	mi := &file_team_v1_team_service_proto_msgTypes[71]
+	mi := &file_team_v1_team_service_proto_msgTypes[72]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5282,7 +5398,7 @@ func (x *RemoveStaffImageReq) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RemoveStaffImageReq.ProtoReflect.Descriptor instead.
 func (*RemoveStaffImageReq) Descriptor() ([]byte, []int) {
-	return file_team_v1_team_service_proto_rawDescGZIP(), []int{71}
+	return file_team_v1_team_service_proto_rawDescGZIP(), []int{72}
 }
 
 func (x *RemoveStaffImageReq) GetUserId() string {
@@ -5315,7 +5431,7 @@ type RemoveStaffImageRes struct {
 
 func (x *RemoveStaffImageRes) Reset() {
 	*x = RemoveStaffImageRes{}
-	mi := &file_team_v1_team_service_proto_msgTypes[72]
+	mi := &file_team_v1_team_service_proto_msgTypes[73]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5327,7 +5443,7 @@ func (x *RemoveStaffImageRes) String() string {
 func (*RemoveStaffImageRes) ProtoMessage() {}
 
 func (x *RemoveStaffImageRes) ProtoReflect() protoreflect.Message {
-	mi := &file_team_v1_team_service_proto_msgTypes[72]
+	mi := &file_team_v1_team_service_proto_msgTypes[73]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5340,7 +5456,7 @@ func (x *RemoveStaffImageRes) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RemoveStaffImageRes.ProtoReflect.Descriptor instead.
 func (*RemoveStaffImageRes) Descriptor() ([]byte, []int) {
-	return file_team_v1_team_service_proto_rawDescGZIP(), []int{72}
+	return file_team_v1_team_service_proto_rawDescGZIP(), []int{73}
 }
 
 func (x *RemoveStaffImageRes) GetSuccess() bool {
@@ -5365,7 +5481,7 @@ type UpdateStaffReq struct {
 
 func (x *UpdateStaffReq) Reset() {
 	*x = UpdateStaffReq{}
-	mi := &file_team_v1_team_service_proto_msgTypes[73]
+	mi := &file_team_v1_team_service_proto_msgTypes[74]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5377,7 +5493,7 @@ func (x *UpdateStaffReq) String() string {
 func (*UpdateStaffReq) ProtoMessage() {}
 
 func (x *UpdateStaffReq) ProtoReflect() protoreflect.Message {
-	mi := &file_team_v1_team_service_proto_msgTypes[73]
+	mi := &file_team_v1_team_service_proto_msgTypes[74]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5390,7 +5506,7 @@ func (x *UpdateStaffReq) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateStaffReq.ProtoReflect.Descriptor instead.
 func (*UpdateStaffReq) Descriptor() ([]byte, []int) {
-	return file_team_v1_team_service_proto_rawDescGZIP(), []int{73}
+	return file_team_v1_team_service_proto_rawDescGZIP(), []int{74}
 }
 
 func (x *UpdateStaffReq) GetUserId() string {
@@ -5460,7 +5576,7 @@ type UpdateStaffRes struct {
 
 func (x *UpdateStaffRes) Reset() {
 	*x = UpdateStaffRes{}
-	mi := &file_team_v1_team_service_proto_msgTypes[74]
+	mi := &file_team_v1_team_service_proto_msgTypes[75]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5472,7 +5588,7 @@ func (x *UpdateStaffRes) String() string {
 func (*UpdateStaffRes) ProtoMessage() {}
 
 func (x *UpdateStaffRes) ProtoReflect() protoreflect.Message {
-	mi := &file_team_v1_team_service_proto_msgTypes[74]
+	mi := &file_team_v1_team_service_proto_msgTypes[75]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5485,7 +5601,7 @@ func (x *UpdateStaffRes) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateStaffRes.ProtoReflect.Descriptor instead.
 func (*UpdateStaffRes) Descriptor() ([]byte, []int) {
-	return file_team_v1_team_service_proto_rawDescGZIP(), []int{74}
+	return file_team_v1_team_service_proto_rawDescGZIP(), []int{75}
 }
 
 func (x *UpdateStaffRes) GetStaffId() string {
@@ -5568,7 +5684,7 @@ type GetStaffReq struct {
 
 func (x *GetStaffReq) Reset() {
 	*x = GetStaffReq{}
-	mi := &file_team_v1_team_service_proto_msgTypes[75]
+	mi := &file_team_v1_team_service_proto_msgTypes[76]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5580,7 +5696,7 @@ func (x *GetStaffReq) String() string {
 func (*GetStaffReq) ProtoMessage() {}
 
 func (x *GetStaffReq) ProtoReflect() protoreflect.Message {
-	mi := &file_team_v1_team_service_proto_msgTypes[75]
+	mi := &file_team_v1_team_service_proto_msgTypes[76]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5593,7 +5709,7 @@ func (x *GetStaffReq) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetStaffReq.ProtoReflect.Descriptor instead.
 func (*GetStaffReq) Descriptor() ([]byte, []int) {
-	return file_team_v1_team_service_proto_rawDescGZIP(), []int{75}
+	return file_team_v1_team_service_proto_rawDescGZIP(), []int{76}
 }
 
 func (x *GetStaffReq) GetStaffId() string {
@@ -5629,7 +5745,7 @@ type GetStaffRes struct {
 
 func (x *GetStaffRes) Reset() {
 	*x = GetStaffRes{}
-	mi := &file_team_v1_team_service_proto_msgTypes[76]
+	mi := &file_team_v1_team_service_proto_msgTypes[77]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5641,7 +5757,7 @@ func (x *GetStaffRes) String() string {
 func (*GetStaffRes) ProtoMessage() {}
 
 func (x *GetStaffRes) ProtoReflect() protoreflect.Message {
-	mi := &file_team_v1_team_service_proto_msgTypes[76]
+	mi := &file_team_v1_team_service_proto_msgTypes[77]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5654,7 +5770,7 @@ func (x *GetStaffRes) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetStaffRes.ProtoReflect.Descriptor instead.
 func (*GetStaffRes) Descriptor() ([]byte, []int) {
-	return file_team_v1_team_service_proto_rawDescGZIP(), []int{76}
+	return file_team_v1_team_service_proto_rawDescGZIP(), []int{77}
 }
 
 func (x *GetStaffRes) GetId() string {
@@ -5748,7 +5864,7 @@ type ListTeamStaffReq struct {
 
 func (x *ListTeamStaffReq) Reset() {
 	*x = ListTeamStaffReq{}
-	mi := &file_team_v1_team_service_proto_msgTypes[77]
+	mi := &file_team_v1_team_service_proto_msgTypes[78]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5760,7 +5876,7 @@ func (x *ListTeamStaffReq) String() string {
 func (*ListTeamStaffReq) ProtoMessage() {}
 
 func (x *ListTeamStaffReq) ProtoReflect() protoreflect.Message {
-	mi := &file_team_v1_team_service_proto_msgTypes[77]
+	mi := &file_team_v1_team_service_proto_msgTypes[78]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5773,7 +5889,7 @@ func (x *ListTeamStaffReq) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListTeamStaffReq.ProtoReflect.Descriptor instead.
 func (*ListTeamStaffReq) Descriptor() ([]byte, []int) {
-	return file_team_v1_team_service_proto_rawDescGZIP(), []int{77}
+	return file_team_v1_team_service_proto_rawDescGZIP(), []int{78}
 }
 
 func (x *ListTeamStaffReq) GetTeamId() string {
@@ -5833,7 +5949,7 @@ type StaffDetailResponse struct {
 
 func (x *StaffDetailResponse) Reset() {
 	*x = StaffDetailResponse{}
-	mi := &file_team_v1_team_service_proto_msgTypes[78]
+	mi := &file_team_v1_team_service_proto_msgTypes[79]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5845,7 +5961,7 @@ func (x *StaffDetailResponse) String() string {
 func (*StaffDetailResponse) ProtoMessage() {}
 
 func (x *StaffDetailResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_team_v1_team_service_proto_msgTypes[78]
+	mi := &file_team_v1_team_service_proto_msgTypes[79]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5858,7 +5974,7 @@ func (x *StaffDetailResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StaffDetailResponse.ProtoReflect.Descriptor instead.
 func (*StaffDetailResponse) Descriptor() ([]byte, []int) {
-	return file_team_v1_team_service_proto_rawDescGZIP(), []int{78}
+	return file_team_v1_team_service_proto_rawDescGZIP(), []int{79}
 }
 
 func (x *StaffDetailResponse) GetStaffId() string {
@@ -5922,7 +6038,7 @@ type StaffPaginationDetails struct {
 
 func (x *StaffPaginationDetails) Reset() {
 	*x = StaffPaginationDetails{}
-	mi := &file_team_v1_team_service_proto_msgTypes[79]
+	mi := &file_team_v1_team_service_proto_msgTypes[80]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5934,7 +6050,7 @@ func (x *StaffPaginationDetails) String() string {
 func (*StaffPaginationDetails) ProtoMessage() {}
 
 func (x *StaffPaginationDetails) ProtoReflect() protoreflect.Message {
-	mi := &file_team_v1_team_service_proto_msgTypes[79]
+	mi := &file_team_v1_team_service_proto_msgTypes[80]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5947,7 +6063,7 @@ func (x *StaffPaginationDetails) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StaffPaginationDetails.ProtoReflect.Descriptor instead.
 func (*StaffPaginationDetails) Descriptor() ([]byte, []int) {
-	return file_team_v1_team_service_proto_rawDescGZIP(), []int{79}
+	return file_team_v1_team_service_proto_rawDescGZIP(), []int{80}
 }
 
 func (x *StaffPaginationDetails) GetTotalPage() int32 {
@@ -5988,7 +6104,7 @@ type ListTeamStaffRes struct {
 
 func (x *ListTeamStaffRes) Reset() {
 	*x = ListTeamStaffRes{}
-	mi := &file_team_v1_team_service_proto_msgTypes[80]
+	mi := &file_team_v1_team_service_proto_msgTypes[81]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6000,7 +6116,7 @@ func (x *ListTeamStaffRes) String() string {
 func (*ListTeamStaffRes) ProtoMessage() {}
 
 func (x *ListTeamStaffRes) ProtoReflect() protoreflect.Message {
-	mi := &file_team_v1_team_service_proto_msgTypes[80]
+	mi := &file_team_v1_team_service_proto_msgTypes[81]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6013,7 +6129,7 @@ func (x *ListTeamStaffRes) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListTeamStaffRes.ProtoReflect.Descriptor instead.
 func (*ListTeamStaffRes) Descriptor() ([]byte, []int) {
-	return file_team_v1_team_service_proto_rawDescGZIP(), []int{80}
+	return file_team_v1_team_service_proto_rawDescGZIP(), []int{81}
 }
 
 func (x *ListTeamStaffRes) GetStaffDetail() []*StaffDetailResponse {
@@ -6041,7 +6157,7 @@ type ReleaseStaffReq struct {
 
 func (x *ReleaseStaffReq) Reset() {
 	*x = ReleaseStaffReq{}
-	mi := &file_team_v1_team_service_proto_msgTypes[81]
+	mi := &file_team_v1_team_service_proto_msgTypes[82]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6053,7 +6169,7 @@ func (x *ReleaseStaffReq) String() string {
 func (*ReleaseStaffReq) ProtoMessage() {}
 
 func (x *ReleaseStaffReq) ProtoReflect() protoreflect.Message {
-	mi := &file_team_v1_team_service_proto_msgTypes[81]
+	mi := &file_team_v1_team_service_proto_msgTypes[82]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6066,7 +6182,7 @@ func (x *ReleaseStaffReq) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReleaseStaffReq.ProtoReflect.Descriptor instead.
 func (*ReleaseStaffReq) Descriptor() ([]byte, []int) {
-	return file_team_v1_team_service_proto_rawDescGZIP(), []int{81}
+	return file_team_v1_team_service_proto_rawDescGZIP(), []int{82}
 }
 
 func (x *ReleaseStaffReq) GetUserId() string {
@@ -6106,7 +6222,7 @@ type ReleaseStaffRes struct {
 
 func (x *ReleaseStaffRes) Reset() {
 	*x = ReleaseStaffRes{}
-	mi := &file_team_v1_team_service_proto_msgTypes[82]
+	mi := &file_team_v1_team_service_proto_msgTypes[83]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6118,7 +6234,7 @@ func (x *ReleaseStaffRes) String() string {
 func (*ReleaseStaffRes) ProtoMessage() {}
 
 func (x *ReleaseStaffRes) ProtoReflect() protoreflect.Message {
-	mi := &file_team_v1_team_service_proto_msgTypes[82]
+	mi := &file_team_v1_team_service_proto_msgTypes[83]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6131,7 +6247,7 @@ func (x *ReleaseStaffRes) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReleaseStaffRes.ProtoReflect.Descriptor instead.
 func (*ReleaseStaffRes) Descriptor() ([]byte, []int) {
-	return file_team_v1_team_service_proto_rawDescGZIP(), []int{82}
+	return file_team_v1_team_service_proto_rawDescGZIP(), []int{83}
 }
 
 func (x *ReleaseStaffRes) GetStaffId() string {
@@ -6198,7 +6314,7 @@ type TransferOwnershipReq struct {
 
 func (x *TransferOwnershipReq) Reset() {
 	*x = TransferOwnershipReq{}
-	mi := &file_team_v1_team_service_proto_msgTypes[83]
+	mi := &file_team_v1_team_service_proto_msgTypes[84]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6210,7 +6326,7 @@ func (x *TransferOwnershipReq) String() string {
 func (*TransferOwnershipReq) ProtoMessage() {}
 
 func (x *TransferOwnershipReq) ProtoReflect() protoreflect.Message {
-	mi := &file_team_v1_team_service_proto_msgTypes[83]
+	mi := &file_team_v1_team_service_proto_msgTypes[84]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6223,7 +6339,7 @@ func (x *TransferOwnershipReq) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TransferOwnershipReq.ProtoReflect.Descriptor instead.
 func (*TransferOwnershipReq) Descriptor() ([]byte, []int) {
-	return file_team_v1_team_service_proto_rawDescGZIP(), []int{83}
+	return file_team_v1_team_service_proto_rawDescGZIP(), []int{84}
 }
 
 type TransferOwnershipRes struct {
@@ -6234,7 +6350,7 @@ type TransferOwnershipRes struct {
 
 func (x *TransferOwnershipRes) Reset() {
 	*x = TransferOwnershipRes{}
-	mi := &file_team_v1_team_service_proto_msgTypes[84]
+	mi := &file_team_v1_team_service_proto_msgTypes[85]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6246,7 +6362,7 @@ func (x *TransferOwnershipRes) String() string {
 func (*TransferOwnershipRes) ProtoMessage() {}
 
 func (x *TransferOwnershipRes) ProtoReflect() protoreflect.Message {
-	mi := &file_team_v1_team_service_proto_msgTypes[84]
+	mi := &file_team_v1_team_service_proto_msgTypes[85]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6259,7 +6375,7 @@ func (x *TransferOwnershipRes) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TransferOwnershipRes.ProtoReflect.Descriptor instead.
 func (*TransferOwnershipRes) Descriptor() ([]byte, []int) {
-	return file_team_v1_team_service_proto_rawDescGZIP(), []int{84}
+	return file_team_v1_team_service_proto_rawDescGZIP(), []int{85}
 }
 
 type GetStaffProfileReq struct {
@@ -6271,7 +6387,7 @@ type GetStaffProfileReq struct {
 
 func (x *GetStaffProfileReq) Reset() {
 	*x = GetStaffProfileReq{}
-	mi := &file_team_v1_team_service_proto_msgTypes[85]
+	mi := &file_team_v1_team_service_proto_msgTypes[86]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6283,7 +6399,7 @@ func (x *GetStaffProfileReq) String() string {
 func (*GetStaffProfileReq) ProtoMessage() {}
 
 func (x *GetStaffProfileReq) ProtoReflect() protoreflect.Message {
-	mi := &file_team_v1_team_service_proto_msgTypes[85]
+	mi := &file_team_v1_team_service_proto_msgTypes[86]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6296,7 +6412,7 @@ func (x *GetStaffProfileReq) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetStaffProfileReq.ProtoReflect.Descriptor instead.
 func (*GetStaffProfileReq) Descriptor() ([]byte, []int) {
-	return file_team_v1_team_service_proto_rawDescGZIP(), []int{85}
+	return file_team_v1_team_service_proto_rawDescGZIP(), []int{86}
 }
 
 func (x *GetStaffProfileReq) GetUserId() string {
@@ -6316,7 +6432,7 @@ type GetStaffProfileRes struct {
 
 func (x *GetStaffProfileRes) Reset() {
 	*x = GetStaffProfileRes{}
-	mi := &file_team_v1_team_service_proto_msgTypes[86]
+	mi := &file_team_v1_team_service_proto_msgTypes[87]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6328,7 +6444,7 @@ func (x *GetStaffProfileRes) String() string {
 func (*GetStaffProfileRes) ProtoMessage() {}
 
 func (x *GetStaffProfileRes) ProtoReflect() protoreflect.Message {
-	mi := &file_team_v1_team_service_proto_msgTypes[86]
+	mi := &file_team_v1_team_service_proto_msgTypes[87]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6341,7 +6457,7 @@ func (x *GetStaffProfileRes) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetStaffProfileRes.ProtoReflect.Descriptor instead.
 func (*GetStaffProfileRes) Descriptor() ([]byte, []int) {
-	return file_team_v1_team_service_proto_rawDescGZIP(), []int{86}
+	return file_team_v1_team_service_proto_rawDescGZIP(), []int{87}
 }
 
 func (x *GetStaffProfileRes) GetTeam() *GetStaffProfileRes_TeamDetails {
@@ -6369,7 +6485,7 @@ type JoinStaffReq struct {
 
 func (x *JoinStaffReq) Reset() {
 	*x = JoinStaffReq{}
-	mi := &file_team_v1_team_service_proto_msgTypes[87]
+	mi := &file_team_v1_team_service_proto_msgTypes[88]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6381,7 +6497,7 @@ func (x *JoinStaffReq) String() string {
 func (*JoinStaffReq) ProtoMessage() {}
 
 func (x *JoinStaffReq) ProtoReflect() protoreflect.Message {
-	mi := &file_team_v1_team_service_proto_msgTypes[87]
+	mi := &file_team_v1_team_service_proto_msgTypes[88]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6394,7 +6510,7 @@ func (x *JoinStaffReq) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use JoinStaffReq.ProtoReflect.Descriptor instead.
 func (*JoinStaffReq) Descriptor() ([]byte, []int) {
-	return file_team_v1_team_service_proto_rawDescGZIP(), []int{87}
+	return file_team_v1_team_service_proto_rawDescGZIP(), []int{88}
 }
 
 func (x *JoinStaffReq) GetUserId() string {
@@ -6428,7 +6544,7 @@ type JoinStaffRes struct {
 
 func (x *JoinStaffRes) Reset() {
 	*x = JoinStaffRes{}
-	mi := &file_team_v1_team_service_proto_msgTypes[88]
+	mi := &file_team_v1_team_service_proto_msgTypes[89]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6440,7 +6556,7 @@ func (x *JoinStaffRes) String() string {
 func (*JoinStaffRes) ProtoMessage() {}
 
 func (x *JoinStaffRes) ProtoReflect() protoreflect.Message {
-	mi := &file_team_v1_team_service_proto_msgTypes[88]
+	mi := &file_team_v1_team_service_proto_msgTypes[89]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6453,7 +6569,7 @@ func (x *JoinStaffRes) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use JoinStaffRes.ProtoReflect.Descriptor instead.
 func (*JoinStaffRes) Descriptor() ([]byte, []int) {
-	return file_team_v1_team_service_proto_rawDescGZIP(), []int{88}
+	return file_team_v1_team_service_proto_rawDescGZIP(), []int{89}
 }
 
 func (x *JoinStaffRes) GetStaff() *JoinStaffRes_StaffDetails {
@@ -6485,7 +6601,7 @@ type AddPlayerRes_UserDetails struct {
 
 func (x *AddPlayerRes_UserDetails) Reset() {
 	*x = AddPlayerRes_UserDetails{}
-	mi := &file_team_v1_team_service_proto_msgTypes[89]
+	mi := &file_team_v1_team_service_proto_msgTypes[90]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6497,7 +6613,7 @@ func (x *AddPlayerRes_UserDetails) String() string {
 func (*AddPlayerRes_UserDetails) ProtoMessage() {}
 
 func (x *AddPlayerRes_UserDetails) ProtoReflect() protoreflect.Message {
-	mi := &file_team_v1_team_service_proto_msgTypes[89]
+	mi := &file_team_v1_team_service_proto_msgTypes[90]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6578,7 +6694,7 @@ type ListPlayerRes_PlayerDetails struct {
 
 func (x *ListPlayerRes_PlayerDetails) Reset() {
 	*x = ListPlayerRes_PlayerDetails{}
-	mi := &file_team_v1_team_service_proto_msgTypes[90]
+	mi := &file_team_v1_team_service_proto_msgTypes[91]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6590,7 +6706,7 @@ func (x *ListPlayerRes_PlayerDetails) String() string {
 func (*ListPlayerRes_PlayerDetails) ProtoMessage() {}
 
 func (x *ListPlayerRes_PlayerDetails) ProtoReflect() protoreflect.Message {
-	mi := &file_team_v1_team_service_proto_msgTypes[90]
+	mi := &file_team_v1_team_service_proto_msgTypes[91]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6662,42 +6778,6 @@ func (x *ListPlayerRes_PlayerDetails) GetAge() int32 {
 	return 0
 }
 
-type GetMyTeamsRes_TeamDetails struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *GetMyTeamsRes_TeamDetails) Reset() {
-	*x = GetMyTeamsRes_TeamDetails{}
-	mi := &file_team_v1_team_service_proto_msgTypes[91]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *GetMyTeamsRes_TeamDetails) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*GetMyTeamsRes_TeamDetails) ProtoMessage() {}
-
-func (x *GetMyTeamsRes_TeamDetails) ProtoReflect() protoreflect.Message {
-	mi := &file_team_v1_team_service_proto_msgTypes[91]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use GetMyTeamsRes_TeamDetails.ProtoReflect.Descriptor instead.
-func (*GetMyTeamsRes_TeamDetails) Descriptor() ([]byte, []int) {
-	return file_team_v1_team_service_proto_rawDescGZIP(), []int{41, 0}
-}
-
 type ListTeamPlayerRes_PlayerList struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	PlayerId      string                 `protobuf:"bytes,1,opt,name=player_id,json=playerId,proto3" json:"player_id,omitempty"`
@@ -6738,7 +6818,7 @@ func (x *ListTeamPlayerRes_PlayerList) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListTeamPlayerRes_PlayerList.ProtoReflect.Descriptor instead.
 func (*ListTeamPlayerRes_PlayerList) Descriptor() ([]byte, []int) {
-	return file_team_v1_team_service_proto_rawDescGZIP(), []int{46, 0}
+	return file_team_v1_team_service_proto_rawDescGZIP(), []int{47, 0}
 }
 
 func (x *ListTeamPlayerRes_PlayerList) GetPlayerId() string {
@@ -6827,7 +6907,7 @@ func (x *TeamInviteListRes_Paginate) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TeamInviteListRes_Paginate.ProtoReflect.Descriptor instead.
 func (*TeamInviteListRes_Paginate) Descriptor() ([]byte, []int) {
-	return file_team_v1_team_service_proto_rawDescGZIP(), []int{55, 0}
+	return file_team_v1_team_service_proto_rawDescGZIP(), []int{56, 0}
 }
 
 func (x *TeamInviteListRes_Paginate) GetTotalPage() int32 {
@@ -6896,7 +6976,7 @@ func (x *TeamInviteListRes_PlayerDetail) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TeamInviteListRes_PlayerDetail.ProtoReflect.Descriptor instead.
 func (*TeamInviteListRes_PlayerDetail) Descriptor() ([]byte, []int) {
-	return file_team_v1_team_service_proto_rawDescGZIP(), []int{55, 1}
+	return file_team_v1_team_service_proto_rawDescGZIP(), []int{56, 1}
 }
 
 func (x *TeamInviteListRes_PlayerDetail) GetPlayerId() string {
@@ -6977,7 +7057,7 @@ func (x *TeamInviteListRes_InvitationDetails) ProtoReflect() protoreflect.Messag
 
 // Deprecated: Use TeamInviteListRes_InvitationDetails.ProtoReflect.Descriptor instead.
 func (*TeamInviteListRes_InvitationDetails) Descriptor() ([]byte, []int) {
-	return file_team_v1_team_service_proto_rawDescGZIP(), []int{55, 2}
+	return file_team_v1_team_service_proto_rawDescGZIP(), []int{56, 2}
 }
 
 func (x *TeamInviteListRes_InvitationDetails) GetInviteID() string {
@@ -7089,7 +7169,7 @@ func (x *PlayerTeamInvitesRes_InviteDetails) ProtoReflect() protoreflect.Message
 
 // Deprecated: Use PlayerTeamInvitesRes_InviteDetails.ProtoReflect.Descriptor instead.
 func (*PlayerTeamInvitesRes_InviteDetails) Descriptor() ([]byte, []int) {
-	return file_team_v1_team_service_proto_rawDescGZIP(), []int{61, 0}
+	return file_team_v1_team_service_proto_rawDescGZIP(), []int{62, 0}
 }
 
 func (x *PlayerTeamInvitesRes_InviteDetails) GetInviteId() string {
@@ -7172,7 +7252,7 @@ func (x *GetStaffProfileRes_TeamDetails) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetStaffProfileRes_TeamDetails.ProtoReflect.Descriptor instead.
 func (*GetStaffProfileRes_TeamDetails) Descriptor() ([]byte, []int) {
-	return file_team_v1_team_service_proto_rawDescGZIP(), []int{86, 0}
+	return file_team_v1_team_service_proto_rawDescGZIP(), []int{87, 0}
 }
 
 func (x *GetStaffProfileRes_TeamDetails) GetTeamId() string {
@@ -7251,7 +7331,7 @@ func (x *GetStaffProfileRes_StaffDetails) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetStaffProfileRes_StaffDetails.ProtoReflect.Descriptor instead.
 func (*GetStaffProfileRes_StaffDetails) Descriptor() ([]byte, []int) {
-	return file_team_v1_team_service_proto_rawDescGZIP(), []int{86, 1}
+	return file_team_v1_team_service_proto_rawDescGZIP(), []int{87, 1}
 }
 
 func (x *GetStaffProfileRes_StaffDetails) GetStaffId() string {
@@ -7351,7 +7431,7 @@ func (x *JoinStaffRes_StaffDetails) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use JoinStaffRes_StaffDetails.ProtoReflect.Descriptor instead.
 func (*JoinStaffRes_StaffDetails) Descriptor() ([]byte, []int) {
-	return file_team_v1_team_service_proto_rawDescGZIP(), []int{88, 0}
+	return file_team_v1_team_service_proto_rawDescGZIP(), []int{89, 0}
 }
 
 func (x *JoinStaffRes_StaffDetails) GetStaffId() string {
@@ -7450,7 +7530,7 @@ func (x *JoinStaffRes_UserResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use JoinStaffRes_UserResponse.ProtoReflect.Descriptor instead.
 func (*JoinStaffRes_UserResponse) Descriptor() ([]byte, []int) {
-	return file_team_v1_team_service_proto_rawDescGZIP(), []int{88, 1}
+	return file_team_v1_team_service_proto_rawDescGZIP(), []int{89, 1}
 }
 
 func (x *JoinStaffRes_UserResponse) GetSessionId() string {
@@ -7794,15 +7874,31 @@ const file_team_v1_team_service_proto_rawDesc = "" +
 	"\rpresigned_url\x18\f \x01(\tR\fpresignedUrl\x12\x12\n" +
 	"\x04city\x18\r \x01(\tR\x04city\x12\x14\n" +
 	"\x05state\x18\x0e \x01(\tR\x05state\x12\x10\n" +
-	"\x03age\x18\x0f \x01(\x05R\x03age\"R\n" +
-	"\rGetMyTeamsReq\x12\x17\n" +
-	"\auser_id\x18\x01 \x01(\tR\x06userId\x12\x14\n" +
-	"\x05limit\x18\x02 \x01(\x05R\x05limit\x12\x12\n" +
-	"\x04page\x18\x03 \x01(\x05R\x04page\"{\n" +
-	"\rGetMyTeamsRes\x12\x17\n" +
-	"\auser_id\x18\x01 \x01(\tR\x06userId\x12B\n" +
-	"\fteam_details\x18\x02 \x01(\v2\x1f.team.GetMyTeamsRes.TeamDetailsR\vteamDetails\x1a\r\n" +
-	"\vTeamDetails\"H\n" +
+	"\x03age\x18\x0f \x01(\x05R\x03age\"]\n" +
+	"\x11GetMyTeamsRequest\x12\x17\n" +
+	"\auser_id\x18\x01 \x01(\tR\x06userId\x12\x12\n" +
+	"\x04page\x18\x02 \x01(\x05R\x04page\x12\x1b\n" +
+	"\tpage_size\x18\x03 \x01(\x05R\bpageSize\"\xee\x02\n" +
+	"\x06MyTeam\x12\x17\n" +
+	"\ateam_id\x18\x01 \x01(\tR\x06teamId\x12\x1b\n" +
+	"\tteam_name\x18\x02 \x01(\tR\bteamName\x12\x1d\n" +
+	"\n" +
+	"short_name\x18\x03 \x01(\tR\tshortName\x12\x12\n" +
+	"\x04city\x18\x04 \x01(\tR\x04city\x12\x1e\n" +
+	"\blogo_url\x18\x05 \x01(\tH\x00R\alogoUrl\x88\x01\x01\x12!\n" +
+	"\fmanager_name\x18\x06 \x01(\tR\vmanagerName\x12+\n" +
+	"\x11membership_status\x18\a \x01(\tR\x10membershipStatus\x127\n" +
+	"\tjoined_at\x18\b \x01(\v2\x1a.google.protobuf.TimestampR\bjoinedAt\x12\x1d\n" +
+	"\n" +
+	"is_captain\x18\t \x01(\bR\tisCaptain\x12&\n" +
+	"\x0fis_vice_captain\x18\n" +
+	" \x01(\bR\risViceCaptainB\v\n" +
+	"\t_logo_url\"w\n" +
+	"\x12GetMyTeamsResponse\x12\"\n" +
+	"\x05teams\x18\x01 \x03(\v2\f.team.MyTeamR\x05teams\x12=\n" +
+	"\n" +
+	"pagination\x18\x02 \x01(\v2\x1d.common.v1.PaginationMetadataR\n" +
+	"pagination\"H\n" +
 	"\x10GetTeamPlayerReq\x12\x17\n" +
 	"\ateam_id\x18\x01 \x01(\tR\x06teamId\x12\x1b\n" +
 	"\tplayer_id\x18\x02 \x01(\tR\bplayerId\"\x12\n" +
@@ -8179,7 +8275,7 @@ const file_team_v1_team_service_proto_rawDesc = "" +
 	"\aAddLogo\x12\x10.team.AddLogoReq\x1a\x10.team.AddLogoRes(\x01\x125\n" +
 	"\n" +
 	"RemoveLogo\x12\x12.team.RemoveLgoReq\x1a\x13.team.RemoveLogoRes\x12I\n" +
-	"\x13GetLogoPresignedUrl\x12\x18.team.GetPresignedUrlReq\x1a\x18.team.GetPresignedUrlRes2\xf5\x04\n" +
+	"\x13GetLogoPresignedUrl\x12\x18.team.GetPresignedUrlReq\x1a\x18.team.GetPresignedUrlRes2\xfe\x04\n" +
 	"\rPlayerService\x128\n" +
 	"\fAddNewPlayer\x12\x12.team.AddPlayerReq\x1a\x12.team.AddPlayerRes(\x01\x12M\n" +
 	"\x13UpdatePlayerDetails\x12\x19.team.UpdatePlayerRequest\x1a\x1b.team.UpdatePlayersResponse\x128\n" +
@@ -8188,9 +8284,9 @@ const file_team_v1_team_service_proto_rawDesc = "" +
 	"\x11UpdatePlayerImage\x12\x1a.team.UpdatePlayerImageReq\x1a\x1a.team.UpdatePlayerImageRes(\x01\x12W\n" +
 	"\x15GetPlayerPresignedUrl\x12\x1e.team.GetPlayerPresignedUrlReq\x1a\x1e.team.GetPlayerPresignedUrlRes\x12K\n" +
 	"\x11RemovePlayerImage\x12\x1a.team.RemovePlayerImageReq\x1a\x1a.team.RemovePlayerImageRes\x12?\n" +
-	"\rPlayerProfile\x12\x16.team.PlayerProfileReq\x1a\x16.team.PlayerProfileRes\x126\n" +
+	"\rPlayerProfile\x12\x16.team.PlayerProfileReq\x1a\x16.team.PlayerProfileRes\x12?\n" +
 	"\n" +
-	"GetMyTeams\x12\x13.team.GetMyTeamsReq\x1a\x13.team.GetMyTeamsRes2\xd5\x02\n" +
+	"GetMyTeams\x12\x17.team.GetMyTeamsRequest\x1a\x18.team.GetMyTeamsResponse2\xd5\x02\n" +
 	"\x11TeamPlayerService\x12?\n" +
 	"\rGetTeamPlayer\x12\x16.team.GetTeamPlayerReq\x1a\x16.team.GetTeamPlayerRes\x12?\n" +
 	"\rReleasePlayer\x12\x16.team.ReleasePlayerReq\x1a\x16.team.ReleasePlayerRes\x12B\n" +
@@ -8280,58 +8376,58 @@ var file_team_v1_team_service_proto_goTypes = []any{
 	(*ListPlayerRes)(nil),                       // 44: team.ListPlayerRes
 	(*PlayerProfileReq)(nil),                    // 45: team.PlayerProfileReq
 	(*PlayerProfileRes)(nil),                    // 46: team.PlayerProfileRes
-	(*GetMyTeamsReq)(nil),                       // 47: team.GetMyTeamsReq
-	(*GetMyTeamsRes)(nil),                       // 48: team.GetMyTeamsRes
-	(*GetTeamPlayerReq)(nil),                    // 49: team.GetTeamPlayerReq
-	(*GetTeamPlayerRes)(nil),                    // 50: team.GetTeamPlayerRes
-	(*ReleasePlayerReq)(nil),                    // 51: team.ReleasePlayerReq
-	(*ReleasePlayerRes)(nil),                    // 52: team.ReleasePlayerRes
-	(*ListTeamPlayerRes)(nil),                   // 53: team.ListTeamPlayerRes
-	(*ListTeamPlayerReq)(nil),                   // 54: team.ListTeamPlayerReq
-	(*SetCaptainRes)(nil),                       // 55: team.SetCaptainRes
-	(*SetCaptainReq)(nil),                       // 56: team.SetCaptainReq
-	(*SetViceCaptainRes)(nil),                   // 57: team.SetViceCaptainRes
-	(*SetViceCaptainReq)(nil),                   // 58: team.SetViceCaptainReq
-	(*SendPlayerInviteReq)(nil),                 // 59: team.SendPlayerInviteReq
-	(*SendPlayerInviteRes)(nil),                 // 60: team.SendPlayerInviteRes
-	(*TeamInviteListReq)(nil),                   // 61: team.TeamInviteListReq
-	(*TeamInviteListRes)(nil),                   // 62: team.TeamInviteListRes
-	(*AcceptPlayerInviteReq)(nil),               // 63: team.AcceptPlayerInviteReq
-	(*AcceptPlayerInviteRes)(nil),               // 64: team.AcceptPlayerInviteRes
-	(*RejectPlayerInviteReq)(nil),               // 65: team.RejectPlayerInviteReq
-	(*RejectPlayerInviteRes)(nil),               // 66: team.RejectPlayerInviteRes
-	(*PlayerTeamInvitesReq)(nil),                // 67: team.PlayerTeamInvitesReq
-	(*PlayerTeamInvitesRes)(nil),                // 68: team.PlayerTeamInvitesRes
-	(*CancelTeamInviteReq)(nil),                 // 69: team.CancelTeamInviteReq
-	(*CancelTeamInviteRes)(nil),                 // 70: team.CancelTeamInviteRes
-	(*AddStaffReq)(nil),                         // 71: team.AddStaffReq
-	(*AddStaffRes)(nil),                         // 72: team.AddStaffRes
-	(*StaffImageMeta)(nil),                      // 73: team.StaffImageMeta
-	(*UpdateStaffImageReq)(nil),                 // 74: team.UpdateStaffImageReq
-	(*UpdateStaffImageRes)(nil),                 // 75: team.UpdateStaffImageRes
-	(*GetStaffImageUrlReq)(nil),                 // 76: team.GetStaffImageUrlReq
-	(*GetStaffImageUrlRes)(nil),                 // 77: team.GetStaffImageUrlRes
-	(*RemoveStaffImageReq)(nil),                 // 78: team.RemoveStaffImageReq
-	(*RemoveStaffImageRes)(nil),                 // 79: team.RemoveStaffImageRes
-	(*UpdateStaffReq)(nil),                      // 80: team.UpdateStaffReq
-	(*UpdateStaffRes)(nil),                      // 81: team.UpdateStaffRes
-	(*GetStaffReq)(nil),                         // 82: team.GetStaffReq
-	(*GetStaffRes)(nil),                         // 83: team.GetStaffRes
-	(*ListTeamStaffReq)(nil),                    // 84: team.ListTeamStaffReq
-	(*StaffDetailResponse)(nil),                 // 85: team.StaffDetailResponse
-	(*StaffPaginationDetails)(nil),              // 86: team.StaffPaginationDetails
-	(*ListTeamStaffRes)(nil),                    // 87: team.ListTeamStaffRes
-	(*ReleaseStaffReq)(nil),                     // 88: team.ReleaseStaffReq
-	(*ReleaseStaffRes)(nil),                     // 89: team.ReleaseStaffRes
-	(*TransferOwnershipReq)(nil),                // 90: team.TransferOwnershipReq
-	(*TransferOwnershipRes)(nil),                // 91: team.TransferOwnershipRes
-	(*GetStaffProfileReq)(nil),                  // 92: team.GetStaffProfileReq
-	(*GetStaffProfileRes)(nil),                  // 93: team.GetStaffProfileRes
-	(*JoinStaffReq)(nil),                        // 94: team.JoinStaffReq
-	(*JoinStaffRes)(nil),                        // 95: team.JoinStaffRes
-	(*AddPlayerRes_UserDetails)(nil),            // 96: team.AddPlayerRes.UserDetails
-	(*ListPlayerRes_PlayerDetails)(nil),         // 97: team.ListPlayerRes.PlayerDetails
-	(*GetMyTeamsRes_TeamDetails)(nil),           // 98: team.GetMyTeamsRes.TeamDetails
+	(*GetMyTeamsRequest)(nil),                   // 47: team.GetMyTeamsRequest
+	(*MyTeam)(nil),                              // 48: team.MyTeam
+	(*GetMyTeamsResponse)(nil),                  // 49: team.GetMyTeamsResponse
+	(*GetTeamPlayerReq)(nil),                    // 50: team.GetTeamPlayerReq
+	(*GetTeamPlayerRes)(nil),                    // 51: team.GetTeamPlayerRes
+	(*ReleasePlayerReq)(nil),                    // 52: team.ReleasePlayerReq
+	(*ReleasePlayerRes)(nil),                    // 53: team.ReleasePlayerRes
+	(*ListTeamPlayerRes)(nil),                   // 54: team.ListTeamPlayerRes
+	(*ListTeamPlayerReq)(nil),                   // 55: team.ListTeamPlayerReq
+	(*SetCaptainRes)(nil),                       // 56: team.SetCaptainRes
+	(*SetCaptainReq)(nil),                       // 57: team.SetCaptainReq
+	(*SetViceCaptainRes)(nil),                   // 58: team.SetViceCaptainRes
+	(*SetViceCaptainReq)(nil),                   // 59: team.SetViceCaptainReq
+	(*SendPlayerInviteReq)(nil),                 // 60: team.SendPlayerInviteReq
+	(*SendPlayerInviteRes)(nil),                 // 61: team.SendPlayerInviteRes
+	(*TeamInviteListReq)(nil),                   // 62: team.TeamInviteListReq
+	(*TeamInviteListRes)(nil),                   // 63: team.TeamInviteListRes
+	(*AcceptPlayerInviteReq)(nil),               // 64: team.AcceptPlayerInviteReq
+	(*AcceptPlayerInviteRes)(nil),               // 65: team.AcceptPlayerInviteRes
+	(*RejectPlayerInviteReq)(nil),               // 66: team.RejectPlayerInviteReq
+	(*RejectPlayerInviteRes)(nil),               // 67: team.RejectPlayerInviteRes
+	(*PlayerTeamInvitesReq)(nil),                // 68: team.PlayerTeamInvitesReq
+	(*PlayerTeamInvitesRes)(nil),                // 69: team.PlayerTeamInvitesRes
+	(*CancelTeamInviteReq)(nil),                 // 70: team.CancelTeamInviteReq
+	(*CancelTeamInviteRes)(nil),                 // 71: team.CancelTeamInviteRes
+	(*AddStaffReq)(nil),                         // 72: team.AddStaffReq
+	(*AddStaffRes)(nil),                         // 73: team.AddStaffRes
+	(*StaffImageMeta)(nil),                      // 74: team.StaffImageMeta
+	(*UpdateStaffImageReq)(nil),                 // 75: team.UpdateStaffImageReq
+	(*UpdateStaffImageRes)(nil),                 // 76: team.UpdateStaffImageRes
+	(*GetStaffImageUrlReq)(nil),                 // 77: team.GetStaffImageUrlReq
+	(*GetStaffImageUrlRes)(nil),                 // 78: team.GetStaffImageUrlRes
+	(*RemoveStaffImageReq)(nil),                 // 79: team.RemoveStaffImageReq
+	(*RemoveStaffImageRes)(nil),                 // 80: team.RemoveStaffImageRes
+	(*UpdateStaffReq)(nil),                      // 81: team.UpdateStaffReq
+	(*UpdateStaffRes)(nil),                      // 82: team.UpdateStaffRes
+	(*GetStaffReq)(nil),                         // 83: team.GetStaffReq
+	(*GetStaffRes)(nil),                         // 84: team.GetStaffRes
+	(*ListTeamStaffReq)(nil),                    // 85: team.ListTeamStaffReq
+	(*StaffDetailResponse)(nil),                 // 86: team.StaffDetailResponse
+	(*StaffPaginationDetails)(nil),              // 87: team.StaffPaginationDetails
+	(*ListTeamStaffRes)(nil),                    // 88: team.ListTeamStaffRes
+	(*ReleaseStaffReq)(nil),                     // 89: team.ReleaseStaffReq
+	(*ReleaseStaffRes)(nil),                     // 90: team.ReleaseStaffRes
+	(*TransferOwnershipReq)(nil),                // 91: team.TransferOwnershipReq
+	(*TransferOwnershipRes)(nil),                // 92: team.TransferOwnershipRes
+	(*GetStaffProfileReq)(nil),                  // 93: team.GetStaffProfileReq
+	(*GetStaffProfileRes)(nil),                  // 94: team.GetStaffProfileRes
+	(*JoinStaffReq)(nil),                        // 95: team.JoinStaffReq
+	(*JoinStaffRes)(nil),                        // 96: team.JoinStaffRes
+	(*AddPlayerRes_UserDetails)(nil),            // 97: team.AddPlayerRes.UserDetails
+	(*ListPlayerRes_PlayerDetails)(nil),         // 98: team.ListPlayerRes.PlayerDetails
 	(*ListTeamPlayerRes_PlayerList)(nil),        // 99: team.ListTeamPlayerRes.PlayerList
 	(*TeamInviteListRes_Paginate)(nil),          // 100: team.TeamInviteListRes.Paginate
 	(*TeamInviteListRes_PlayerDetail)(nil),      // 101: team.TeamInviteListRes.PlayerDetail
@@ -8343,6 +8439,7 @@ var file_team_v1_team_service_proto_goTypes = []any{
 	(*JoinStaffRes_UserResponse)(nil),           // 107: team.JoinStaffRes.UserResponse
 	(*timestamppb.Timestamp)(nil),               // 108: google.protobuf.Timestamp
 	(*v1.Warning)(nil),                          // 109: common.v1.Warning
+	(*v1.PaginationMetadata)(nil),               // 110: common.v1.PaginationMetadata
 }
 var file_team_v1_team_service_proto_depIdxs = []int32{
 	108, // 0: team.UserRes.access_token_expiry:type_name -> google.protobuf.Timestamp
@@ -8360,7 +8457,7 @@ var file_team_v1_team_service_proto_depIdxs = []int32{
 	2,   // 12: team.PlayerDetails.position:type_name -> team.PlayerPosition
 	3,   // 13: team.PlayerDetails.prefered_foot:type_name -> team.PreferredFoot
 	28,  // 14: team.AddPlayerReq.player_details:type_name -> team.PlayerDetails
-	96,  // 15: team.AddPlayerRes.user_details:type_name -> team.AddPlayerRes.UserDetails
+	97,  // 15: team.AddPlayerRes.user_details:type_name -> team.AddPlayerRes.UserDetails
 	109, // 16: team.AddPlayerRes.warnings:type_name -> common.v1.Warning
 	108, // 17: team.UpdatePlayerRequest.date_of_birth:type_name -> google.protobuf.Timestamp
 	2,   // 18: team.UpdatePlayerRequest.position:type_name -> team.PlayerPosition
@@ -8371,134 +8468,136 @@ var file_team_v1_team_service_proto_depIdxs = []int32{
 	36,  // 23: team.UpdatePlayerImageReq.meta:type_name -> team.UpdatePlayerImageMeta
 	2,   // 24: team.ListPlayersReq.position:type_name -> team.PlayerPosition
 	33,  // 25: team.ListPlayerRes.pagination_details:type_name -> team.PaginationDetails
-	97,  // 26: team.ListPlayerRes.player_details:type_name -> team.ListPlayerRes.PlayerDetails
+	98,  // 26: team.ListPlayerRes.player_details:type_name -> team.ListPlayerRes.PlayerDetails
 	108, // 27: team.PlayerProfileRes.date_of_birth:type_name -> google.protobuf.Timestamp
 	108, // 28: team.PlayerProfileRes.created_at:type_name -> google.protobuf.Timestamp
-	98,  // 29: team.GetMyTeamsRes.team_details:type_name -> team.GetMyTeamsRes.TeamDetails
-	108, // 30: team.ReleasePlayerRes.released_at:type_name -> google.protobuf.Timestamp
-	108, // 31: team.ReleasePlayerRes.joined_at:type_name -> google.protobuf.Timestamp
-	33,  // 32: team.ListTeamPlayerRes.paginate:type_name -> team.PaginationDetails
-	99,  // 33: team.ListTeamPlayerRes.players:type_name -> team.ListTeamPlayerRes.PlayerList
-	2,   // 34: team.ListTeamPlayerReq.position:type_name -> team.PlayerPosition
-	1,   // 35: team.ListTeamPlayerReq.player_status:type_name -> team.PlayerStatus
-	108, // 36: team.SendPlayerInviteRes.created_at:type_name -> google.protobuf.Timestamp
-	108, // 37: team.SendPlayerInviteRes.expirest_at:type_name -> google.protobuf.Timestamp
-	4,   // 38: team.TeamInviteListReq.status:type_name -> team.PlayerInvitationStatus
-	100, // 39: team.TeamInviteListRes.paginate:type_name -> team.TeamInviteListRes.Paginate
-	102, // 40: team.TeamInviteListRes.invitation_details:type_name -> team.TeamInviteListRes.InvitationDetails
-	108, // 41: team.AcceptPlayerInviteRes.responded_at:type_name -> google.protobuf.Timestamp
-	108, // 42: team.RejectPlayerInviteRes.responded_at:type_name -> google.protobuf.Timestamp
-	103, // 43: team.PlayerTeamInvitesRes.invite_details:type_name -> team.PlayerTeamInvitesRes.InviteDetails
-	108, // 44: team.CancelTeamInviteRes.responded_at:type_name -> google.protobuf.Timestamp
-	6,   // 45: team.AddStaffReq.role:type_name -> team.StaffRole
-	5,   // 46: team.AddStaffReq.designation:type_name -> team.StaffDesignation
-	73,  // 47: team.UpdateStaffImageReq.meta:type_name -> team.StaffImageMeta
-	6,   // 48: team.UpdateStaffReq.role:type_name -> team.StaffRole
-	5,   // 49: team.UpdateStaffReq.designation:type_name -> team.StaffDesignation
-	108, // 50: team.UpdateStaffRes.date_of_birth:type_name -> google.protobuf.Timestamp
-	108, // 51: team.UpdateStaffRes.created_at:type_name -> google.protobuf.Timestamp
-	108, // 52: team.UpdateStaffRes.updated_at:type_name -> google.protobuf.Timestamp
-	108, // 53: team.GetStaffRes.created_at:type_name -> google.protobuf.Timestamp
-	6,   // 54: team.ListTeamStaffReq.role:type_name -> team.StaffRole
-	5,   // 55: team.ListTeamStaffReq.designation:type_name -> team.StaffDesignation
-	85,  // 56: team.ListTeamStaffRes.staff_detail:type_name -> team.StaffDetailResponse
-	86,  // 57: team.ListTeamStaffRes.pagination:type_name -> team.StaffPaginationDetails
-	104, // 58: team.GetStaffProfileRes.team:type_name -> team.GetStaffProfileRes.TeamDetails
-	105, // 59: team.GetStaffProfileRes.staff:type_name -> team.GetStaffProfileRes.StaffDetails
-	106, // 60: team.JoinStaffRes.staff:type_name -> team.JoinStaffRes.StaffDetails
-	107, // 61: team.JoinStaffRes.user:type_name -> team.JoinStaffRes.UserResponse
-	108, // 62: team.AddPlayerRes.UserDetails.access_token_expiry:type_name -> google.protobuf.Timestamp
-	108, // 63: team.AddPlayerRes.UserDetails.refresh_token_expiry:type_name -> google.protobuf.Timestamp
-	101, // 64: team.TeamInviteListRes.InvitationDetails.player:type_name -> team.TeamInviteListRes.PlayerDetail
-	108, // 65: team.TeamInviteListRes.InvitationDetails.created_at:type_name -> google.protobuf.Timestamp
-	108, // 66: team.TeamInviteListRes.InvitationDetails.expires_at:type_name -> google.protobuf.Timestamp
-	108, // 67: team.TeamInviteListRes.InvitationDetails.responded_at:type_name -> google.protobuf.Timestamp
-	108, // 68: team.PlayerTeamInvitesRes.InviteDetails.created_at:type_name -> google.protobuf.Timestamp
-	108, // 69: team.GetStaffProfileRes.StaffDetails.created_at:type_name -> google.protobuf.Timestamp
-	108, // 70: team.JoinStaffRes.StaffDetails.created_at:type_name -> google.protobuf.Timestamp
-	108, // 71: team.JoinStaffRes.UserResponse.access_token_expiry:type_name -> google.protobuf.Timestamp
-	108, // 72: team.JoinStaffRes.UserResponse.refresh_token_expiry:type_name -> google.protobuf.Timestamp
-	8,   // 73: team.TeamService.CreateTeam:input_type -> team.CreateTeamReq
-	13,  // 74: team.TeamService.UpdateTeam:input_type -> team.UpdateTeamReq
-	15,  // 75: team.TeamService.ListTeam:input_type -> team.ListTeamReq
-	19,  // 76: team.TeamService.GetTeam:input_type -> team.GetTeamReq
-	22,  // 77: team.TeamService.AddLogo:input_type -> team.AddLogoReq
-	24,  // 78: team.TeamService.RemoveLogo:input_type -> team.RemoveLgoReq
-	26,  // 79: team.TeamService.GetLogoPresignedUrl:input_type -> team.GetPresignedUrlReq
-	29,  // 80: team.PlayerService.AddNewPlayer:input_type -> team.AddPlayerReq
-	31,  // 81: team.PlayerService.UpdatePlayerDetails:input_type -> team.UpdatePlayerRequest
-	43,  // 82: team.PlayerService.ListPlayers:input_type -> team.ListPlayersReq
-	34,  // 83: team.PlayerService.GetPlayer:input_type -> team.GetPlayerReq
-	37,  // 84: team.PlayerService.UpdatePlayerImage:input_type -> team.UpdatePlayerImageReq
-	39,  // 85: team.PlayerService.GetPlayerPresignedUrl:input_type -> team.GetPlayerPresignedUrlReq
-	41,  // 86: team.PlayerService.RemovePlayerImage:input_type -> team.RemovePlayerImageReq
-	45,  // 87: team.PlayerService.PlayerProfile:input_type -> team.PlayerProfileReq
-	47,  // 88: team.PlayerService.GetMyTeams:input_type -> team.GetMyTeamsReq
-	49,  // 89: team.TeamPlayerService.GetTeamPlayer:input_type -> team.GetTeamPlayerReq
-	51,  // 90: team.TeamPlayerService.ReleasePlayer:input_type -> team.ReleasePlayerReq
-	54,  // 91: team.TeamPlayerService.ListTeamPlayer:input_type -> team.ListTeamPlayerReq
-	56,  // 92: team.TeamPlayerService.SetCaptain:input_type -> team.SetCaptainReq
-	58,  // 93: team.TeamPlayerService.SetViceCaptain:input_type -> team.SetViceCaptainReq
-	59,  // 94: team.PlayerInviteService.SendPlayerInvitation:input_type -> team.SendPlayerInviteReq
-	61,  // 95: team.PlayerInviteService.TeamInviteList:input_type -> team.TeamInviteListReq
-	63,  // 96: team.PlayerInviteService.AcceptPlayerInvite:input_type -> team.AcceptPlayerInviteReq
-	65,  // 97: team.PlayerInviteService.RejectPlayerInvite:input_type -> team.RejectPlayerInviteReq
-	67,  // 98: team.PlayerInviteService.PlayerTeamInvites:input_type -> team.PlayerTeamInvitesReq
-	69,  // 99: team.PlayerInviteService.CancelTeamInvites:input_type -> team.CancelTeamInviteReq
-	71,  // 100: team.StaffService.AddStaff:input_type -> team.AddStaffReq
-	94,  // 101: team.StaffService.JoinStaff:input_type -> team.JoinStaffReq
-	82,  // 102: team.StaffService.GetStaff:input_type -> team.GetStaffReq
-	74,  // 103: team.StaffService.UpdateStaffImage:input_type -> team.UpdateStaffImageReq
-	76,  // 104: team.StaffService.GetStaffImageUrl:input_type -> team.GetStaffImageUrlReq
-	78,  // 105: team.StaffService.RemoveStaffImage:input_type -> team.RemoveStaffImageReq
-	80,  // 106: team.StaffService.UpdateStaff:input_type -> team.UpdateStaffReq
-	84,  // 107: team.StaffService.ListTeamStaff:input_type -> team.ListTeamStaffReq
-	88,  // 108: team.StaffService.ReleaseStaff:input_type -> team.ReleaseStaffReq
-	90,  // 109: team.StaffService.TransferOwnership:input_type -> team.TransferOwnershipReq
-	92,  // 110: team.StaffService.GetStaffProfile:input_type -> team.GetStaffProfileReq
-	12,  // 111: team.TeamService.CreateTeam:output_type -> team.CreateTeamRes
-	14,  // 112: team.TeamService.UpdateTeam:output_type -> team.UpdateTeamRes
-	18,  // 113: team.TeamService.ListTeam:output_type -> team.ListTeamRes
-	20,  // 114: team.TeamService.GetTeam:output_type -> team.GetTeamRes
-	23,  // 115: team.TeamService.AddLogo:output_type -> team.AddLogoRes
-	25,  // 116: team.TeamService.RemoveLogo:output_type -> team.RemoveLogoRes
-	27,  // 117: team.TeamService.GetLogoPresignedUrl:output_type -> team.GetPresignedUrlRes
-	30,  // 118: team.PlayerService.AddNewPlayer:output_type -> team.AddPlayerRes
-	32,  // 119: team.PlayerService.UpdatePlayerDetails:output_type -> team.UpdatePlayersResponse
-	44,  // 120: team.PlayerService.ListPlayers:output_type -> team.ListPlayerRes
-	35,  // 121: team.PlayerService.GetPlayer:output_type -> team.GetPlayerRes
-	38,  // 122: team.PlayerService.UpdatePlayerImage:output_type -> team.UpdatePlayerImageRes
-	40,  // 123: team.PlayerService.GetPlayerPresignedUrl:output_type -> team.GetPlayerPresignedUrlRes
-	42,  // 124: team.PlayerService.RemovePlayerImage:output_type -> team.RemovePlayerImageRes
-	46,  // 125: team.PlayerService.PlayerProfile:output_type -> team.PlayerProfileRes
-	48,  // 126: team.PlayerService.GetMyTeams:output_type -> team.GetMyTeamsRes
-	50,  // 127: team.TeamPlayerService.GetTeamPlayer:output_type -> team.GetTeamPlayerRes
-	52,  // 128: team.TeamPlayerService.ReleasePlayer:output_type -> team.ReleasePlayerRes
-	53,  // 129: team.TeamPlayerService.ListTeamPlayer:output_type -> team.ListTeamPlayerRes
-	55,  // 130: team.TeamPlayerService.SetCaptain:output_type -> team.SetCaptainRes
-	57,  // 131: team.TeamPlayerService.SetViceCaptain:output_type -> team.SetViceCaptainRes
-	60,  // 132: team.PlayerInviteService.SendPlayerInvitation:output_type -> team.SendPlayerInviteRes
-	62,  // 133: team.PlayerInviteService.TeamInviteList:output_type -> team.TeamInviteListRes
-	64,  // 134: team.PlayerInviteService.AcceptPlayerInvite:output_type -> team.AcceptPlayerInviteRes
-	66,  // 135: team.PlayerInviteService.RejectPlayerInvite:output_type -> team.RejectPlayerInviteRes
-	68,  // 136: team.PlayerInviteService.PlayerTeamInvites:output_type -> team.PlayerTeamInvitesRes
-	70,  // 137: team.PlayerInviteService.CancelTeamInvites:output_type -> team.CancelTeamInviteRes
-	72,  // 138: team.StaffService.AddStaff:output_type -> team.AddStaffRes
-	95,  // 139: team.StaffService.JoinStaff:output_type -> team.JoinStaffRes
-	83,  // 140: team.StaffService.GetStaff:output_type -> team.GetStaffRes
-	75,  // 141: team.StaffService.UpdateStaffImage:output_type -> team.UpdateStaffImageRes
-	77,  // 142: team.StaffService.GetStaffImageUrl:output_type -> team.GetStaffImageUrlRes
-	79,  // 143: team.StaffService.RemoveStaffImage:output_type -> team.RemoveStaffImageRes
-	81,  // 144: team.StaffService.UpdateStaff:output_type -> team.UpdateStaffRes
-	87,  // 145: team.StaffService.ListTeamStaff:output_type -> team.ListTeamStaffRes
-	89,  // 146: team.StaffService.ReleaseStaff:output_type -> team.ReleaseStaffRes
-	91,  // 147: team.StaffService.TransferOwnership:output_type -> team.TransferOwnershipRes
-	93,  // 148: team.StaffService.GetStaffProfile:output_type -> team.GetStaffProfileRes
-	111, // [111:149] is the sub-list for method output_type
-	73,  // [73:111] is the sub-list for method input_type
-	73,  // [73:73] is the sub-list for extension type_name
-	73,  // [73:73] is the sub-list for extension extendee
-	0,   // [0:73] is the sub-list for field type_name
+	108, // 29: team.MyTeam.joined_at:type_name -> google.protobuf.Timestamp
+	48,  // 30: team.GetMyTeamsResponse.teams:type_name -> team.MyTeam
+	110, // 31: team.GetMyTeamsResponse.pagination:type_name -> common.v1.PaginationMetadata
+	108, // 32: team.ReleasePlayerRes.released_at:type_name -> google.protobuf.Timestamp
+	108, // 33: team.ReleasePlayerRes.joined_at:type_name -> google.protobuf.Timestamp
+	33,  // 34: team.ListTeamPlayerRes.paginate:type_name -> team.PaginationDetails
+	99,  // 35: team.ListTeamPlayerRes.players:type_name -> team.ListTeamPlayerRes.PlayerList
+	2,   // 36: team.ListTeamPlayerReq.position:type_name -> team.PlayerPosition
+	1,   // 37: team.ListTeamPlayerReq.player_status:type_name -> team.PlayerStatus
+	108, // 38: team.SendPlayerInviteRes.created_at:type_name -> google.protobuf.Timestamp
+	108, // 39: team.SendPlayerInviteRes.expirest_at:type_name -> google.protobuf.Timestamp
+	4,   // 40: team.TeamInviteListReq.status:type_name -> team.PlayerInvitationStatus
+	100, // 41: team.TeamInviteListRes.paginate:type_name -> team.TeamInviteListRes.Paginate
+	102, // 42: team.TeamInviteListRes.invitation_details:type_name -> team.TeamInviteListRes.InvitationDetails
+	108, // 43: team.AcceptPlayerInviteRes.responded_at:type_name -> google.protobuf.Timestamp
+	108, // 44: team.RejectPlayerInviteRes.responded_at:type_name -> google.protobuf.Timestamp
+	103, // 45: team.PlayerTeamInvitesRes.invite_details:type_name -> team.PlayerTeamInvitesRes.InviteDetails
+	108, // 46: team.CancelTeamInviteRes.responded_at:type_name -> google.protobuf.Timestamp
+	6,   // 47: team.AddStaffReq.role:type_name -> team.StaffRole
+	5,   // 48: team.AddStaffReq.designation:type_name -> team.StaffDesignation
+	74,  // 49: team.UpdateStaffImageReq.meta:type_name -> team.StaffImageMeta
+	6,   // 50: team.UpdateStaffReq.role:type_name -> team.StaffRole
+	5,   // 51: team.UpdateStaffReq.designation:type_name -> team.StaffDesignation
+	108, // 52: team.UpdateStaffRes.date_of_birth:type_name -> google.protobuf.Timestamp
+	108, // 53: team.UpdateStaffRes.created_at:type_name -> google.protobuf.Timestamp
+	108, // 54: team.UpdateStaffRes.updated_at:type_name -> google.protobuf.Timestamp
+	108, // 55: team.GetStaffRes.created_at:type_name -> google.protobuf.Timestamp
+	6,   // 56: team.ListTeamStaffReq.role:type_name -> team.StaffRole
+	5,   // 57: team.ListTeamStaffReq.designation:type_name -> team.StaffDesignation
+	86,  // 58: team.ListTeamStaffRes.staff_detail:type_name -> team.StaffDetailResponse
+	87,  // 59: team.ListTeamStaffRes.pagination:type_name -> team.StaffPaginationDetails
+	104, // 60: team.GetStaffProfileRes.team:type_name -> team.GetStaffProfileRes.TeamDetails
+	105, // 61: team.GetStaffProfileRes.staff:type_name -> team.GetStaffProfileRes.StaffDetails
+	106, // 62: team.JoinStaffRes.staff:type_name -> team.JoinStaffRes.StaffDetails
+	107, // 63: team.JoinStaffRes.user:type_name -> team.JoinStaffRes.UserResponse
+	108, // 64: team.AddPlayerRes.UserDetails.access_token_expiry:type_name -> google.protobuf.Timestamp
+	108, // 65: team.AddPlayerRes.UserDetails.refresh_token_expiry:type_name -> google.protobuf.Timestamp
+	101, // 66: team.TeamInviteListRes.InvitationDetails.player:type_name -> team.TeamInviteListRes.PlayerDetail
+	108, // 67: team.TeamInviteListRes.InvitationDetails.created_at:type_name -> google.protobuf.Timestamp
+	108, // 68: team.TeamInviteListRes.InvitationDetails.expires_at:type_name -> google.protobuf.Timestamp
+	108, // 69: team.TeamInviteListRes.InvitationDetails.responded_at:type_name -> google.protobuf.Timestamp
+	108, // 70: team.PlayerTeamInvitesRes.InviteDetails.created_at:type_name -> google.protobuf.Timestamp
+	108, // 71: team.GetStaffProfileRes.StaffDetails.created_at:type_name -> google.protobuf.Timestamp
+	108, // 72: team.JoinStaffRes.StaffDetails.created_at:type_name -> google.protobuf.Timestamp
+	108, // 73: team.JoinStaffRes.UserResponse.access_token_expiry:type_name -> google.protobuf.Timestamp
+	108, // 74: team.JoinStaffRes.UserResponse.refresh_token_expiry:type_name -> google.protobuf.Timestamp
+	8,   // 75: team.TeamService.CreateTeam:input_type -> team.CreateTeamReq
+	13,  // 76: team.TeamService.UpdateTeam:input_type -> team.UpdateTeamReq
+	15,  // 77: team.TeamService.ListTeam:input_type -> team.ListTeamReq
+	19,  // 78: team.TeamService.GetTeam:input_type -> team.GetTeamReq
+	22,  // 79: team.TeamService.AddLogo:input_type -> team.AddLogoReq
+	24,  // 80: team.TeamService.RemoveLogo:input_type -> team.RemoveLgoReq
+	26,  // 81: team.TeamService.GetLogoPresignedUrl:input_type -> team.GetPresignedUrlReq
+	29,  // 82: team.PlayerService.AddNewPlayer:input_type -> team.AddPlayerReq
+	31,  // 83: team.PlayerService.UpdatePlayerDetails:input_type -> team.UpdatePlayerRequest
+	43,  // 84: team.PlayerService.ListPlayers:input_type -> team.ListPlayersReq
+	34,  // 85: team.PlayerService.GetPlayer:input_type -> team.GetPlayerReq
+	37,  // 86: team.PlayerService.UpdatePlayerImage:input_type -> team.UpdatePlayerImageReq
+	39,  // 87: team.PlayerService.GetPlayerPresignedUrl:input_type -> team.GetPlayerPresignedUrlReq
+	41,  // 88: team.PlayerService.RemovePlayerImage:input_type -> team.RemovePlayerImageReq
+	45,  // 89: team.PlayerService.PlayerProfile:input_type -> team.PlayerProfileReq
+	47,  // 90: team.PlayerService.GetMyTeams:input_type -> team.GetMyTeamsRequest
+	50,  // 91: team.TeamPlayerService.GetTeamPlayer:input_type -> team.GetTeamPlayerReq
+	52,  // 92: team.TeamPlayerService.ReleasePlayer:input_type -> team.ReleasePlayerReq
+	55,  // 93: team.TeamPlayerService.ListTeamPlayer:input_type -> team.ListTeamPlayerReq
+	57,  // 94: team.TeamPlayerService.SetCaptain:input_type -> team.SetCaptainReq
+	59,  // 95: team.TeamPlayerService.SetViceCaptain:input_type -> team.SetViceCaptainReq
+	60,  // 96: team.PlayerInviteService.SendPlayerInvitation:input_type -> team.SendPlayerInviteReq
+	62,  // 97: team.PlayerInviteService.TeamInviteList:input_type -> team.TeamInviteListReq
+	64,  // 98: team.PlayerInviteService.AcceptPlayerInvite:input_type -> team.AcceptPlayerInviteReq
+	66,  // 99: team.PlayerInviteService.RejectPlayerInvite:input_type -> team.RejectPlayerInviteReq
+	68,  // 100: team.PlayerInviteService.PlayerTeamInvites:input_type -> team.PlayerTeamInvitesReq
+	70,  // 101: team.PlayerInviteService.CancelTeamInvites:input_type -> team.CancelTeamInviteReq
+	72,  // 102: team.StaffService.AddStaff:input_type -> team.AddStaffReq
+	95,  // 103: team.StaffService.JoinStaff:input_type -> team.JoinStaffReq
+	83,  // 104: team.StaffService.GetStaff:input_type -> team.GetStaffReq
+	75,  // 105: team.StaffService.UpdateStaffImage:input_type -> team.UpdateStaffImageReq
+	77,  // 106: team.StaffService.GetStaffImageUrl:input_type -> team.GetStaffImageUrlReq
+	79,  // 107: team.StaffService.RemoveStaffImage:input_type -> team.RemoveStaffImageReq
+	81,  // 108: team.StaffService.UpdateStaff:input_type -> team.UpdateStaffReq
+	85,  // 109: team.StaffService.ListTeamStaff:input_type -> team.ListTeamStaffReq
+	89,  // 110: team.StaffService.ReleaseStaff:input_type -> team.ReleaseStaffReq
+	91,  // 111: team.StaffService.TransferOwnership:input_type -> team.TransferOwnershipReq
+	93,  // 112: team.StaffService.GetStaffProfile:input_type -> team.GetStaffProfileReq
+	12,  // 113: team.TeamService.CreateTeam:output_type -> team.CreateTeamRes
+	14,  // 114: team.TeamService.UpdateTeam:output_type -> team.UpdateTeamRes
+	18,  // 115: team.TeamService.ListTeam:output_type -> team.ListTeamRes
+	20,  // 116: team.TeamService.GetTeam:output_type -> team.GetTeamRes
+	23,  // 117: team.TeamService.AddLogo:output_type -> team.AddLogoRes
+	25,  // 118: team.TeamService.RemoveLogo:output_type -> team.RemoveLogoRes
+	27,  // 119: team.TeamService.GetLogoPresignedUrl:output_type -> team.GetPresignedUrlRes
+	30,  // 120: team.PlayerService.AddNewPlayer:output_type -> team.AddPlayerRes
+	32,  // 121: team.PlayerService.UpdatePlayerDetails:output_type -> team.UpdatePlayersResponse
+	44,  // 122: team.PlayerService.ListPlayers:output_type -> team.ListPlayerRes
+	35,  // 123: team.PlayerService.GetPlayer:output_type -> team.GetPlayerRes
+	38,  // 124: team.PlayerService.UpdatePlayerImage:output_type -> team.UpdatePlayerImageRes
+	40,  // 125: team.PlayerService.GetPlayerPresignedUrl:output_type -> team.GetPlayerPresignedUrlRes
+	42,  // 126: team.PlayerService.RemovePlayerImage:output_type -> team.RemovePlayerImageRes
+	46,  // 127: team.PlayerService.PlayerProfile:output_type -> team.PlayerProfileRes
+	49,  // 128: team.PlayerService.GetMyTeams:output_type -> team.GetMyTeamsResponse
+	51,  // 129: team.TeamPlayerService.GetTeamPlayer:output_type -> team.GetTeamPlayerRes
+	53,  // 130: team.TeamPlayerService.ReleasePlayer:output_type -> team.ReleasePlayerRes
+	54,  // 131: team.TeamPlayerService.ListTeamPlayer:output_type -> team.ListTeamPlayerRes
+	56,  // 132: team.TeamPlayerService.SetCaptain:output_type -> team.SetCaptainRes
+	58,  // 133: team.TeamPlayerService.SetViceCaptain:output_type -> team.SetViceCaptainRes
+	61,  // 134: team.PlayerInviteService.SendPlayerInvitation:output_type -> team.SendPlayerInviteRes
+	63,  // 135: team.PlayerInviteService.TeamInviteList:output_type -> team.TeamInviteListRes
+	65,  // 136: team.PlayerInviteService.AcceptPlayerInvite:output_type -> team.AcceptPlayerInviteRes
+	67,  // 137: team.PlayerInviteService.RejectPlayerInvite:output_type -> team.RejectPlayerInviteRes
+	69,  // 138: team.PlayerInviteService.PlayerTeamInvites:output_type -> team.PlayerTeamInvitesRes
+	71,  // 139: team.PlayerInviteService.CancelTeamInvites:output_type -> team.CancelTeamInviteRes
+	73,  // 140: team.StaffService.AddStaff:output_type -> team.AddStaffRes
+	96,  // 141: team.StaffService.JoinStaff:output_type -> team.JoinStaffRes
+	84,  // 142: team.StaffService.GetStaff:output_type -> team.GetStaffRes
+	76,  // 143: team.StaffService.UpdateStaffImage:output_type -> team.UpdateStaffImageRes
+	78,  // 144: team.StaffService.GetStaffImageUrl:output_type -> team.GetStaffImageUrlRes
+	80,  // 145: team.StaffService.RemoveStaffImage:output_type -> team.RemoveStaffImageRes
+	82,  // 146: team.StaffService.UpdateStaff:output_type -> team.UpdateStaffRes
+	88,  // 147: team.StaffService.ListTeamStaff:output_type -> team.ListTeamStaffRes
+	90,  // 148: team.StaffService.ReleaseStaff:output_type -> team.ReleaseStaffRes
+	92,  // 149: team.StaffService.TransferOwnership:output_type -> team.TransferOwnershipRes
+	94,  // 150: team.StaffService.GetStaffProfile:output_type -> team.GetStaffProfileRes
+	113, // [113:151] is the sub-list for method output_type
+	75,  // [75:113] is the sub-list for method input_type
+	75,  // [75:75] is the sub-list for extension type_name
+	75,  // [75:75] is the sub-list for extension extendee
+	0,   // [0:75] is the sub-list for field type_name
 }
 
 func init() { file_team_v1_team_service_proto_init() }
@@ -8521,16 +8620,17 @@ func file_team_v1_team_service_proto_init() {
 		(*UpdatePlayerImageReq_Chunks)(nil),
 	}
 	file_team_v1_team_service_proto_msgTypes[36].OneofWrappers = []any{}
-	file_team_v1_team_service_proto_msgTypes[47].OneofWrappers = []any{}
-	file_team_v1_team_service_proto_msgTypes[52].OneofWrappers = []any{}
-	file_team_v1_team_service_proto_msgTypes[54].OneofWrappers = []any{}
-	file_team_v1_team_service_proto_msgTypes[64].OneofWrappers = []any{}
-	file_team_v1_team_service_proto_msgTypes[67].OneofWrappers = []any{
+	file_team_v1_team_service_proto_msgTypes[41].OneofWrappers = []any{}
+	file_team_v1_team_service_proto_msgTypes[48].OneofWrappers = []any{}
+	file_team_v1_team_service_proto_msgTypes[53].OneofWrappers = []any{}
+	file_team_v1_team_service_proto_msgTypes[55].OneofWrappers = []any{}
+	file_team_v1_team_service_proto_msgTypes[65].OneofWrappers = []any{}
+	file_team_v1_team_service_proto_msgTypes[68].OneofWrappers = []any{
 		(*UpdateStaffImageReq_Meta)(nil),
 		(*UpdateStaffImageReq_Chunks)(nil),
 	}
-	file_team_v1_team_service_proto_msgTypes[73].OneofWrappers = []any{}
-	file_team_v1_team_service_proto_msgTypes[76].OneofWrappers = []any{}
+	file_team_v1_team_service_proto_msgTypes[74].OneofWrappers = []any{}
+	file_team_v1_team_service_proto_msgTypes[77].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{

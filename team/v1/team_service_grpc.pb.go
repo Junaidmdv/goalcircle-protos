@@ -366,7 +366,7 @@ type PlayerServiceClient interface {
 	GetPlayerPresignedUrl(ctx context.Context, in *GetPlayerPresignedUrlReq, opts ...grpc.CallOption) (*GetPlayerPresignedUrlRes, error)
 	RemovePlayerImage(ctx context.Context, in *RemovePlayerImageReq, opts ...grpc.CallOption) (*RemovePlayerImageRes, error)
 	PlayerProfile(ctx context.Context, in *PlayerProfileReq, opts ...grpc.CallOption) (*PlayerProfileRes, error)
-	GetMyTeams(ctx context.Context, in *GetMyTeamsReq, opts ...grpc.CallOption) (*GetMyTeamsRes, error)
+	GetMyTeams(ctx context.Context, in *GetMyTeamsRequest, opts ...grpc.CallOption) (*GetMyTeamsResponse, error)
 }
 
 type playerServiceClient struct {
@@ -463,9 +463,9 @@ func (c *playerServiceClient) PlayerProfile(ctx context.Context, in *PlayerProfi
 	return out, nil
 }
 
-func (c *playerServiceClient) GetMyTeams(ctx context.Context, in *GetMyTeamsReq, opts ...grpc.CallOption) (*GetMyTeamsRes, error) {
+func (c *playerServiceClient) GetMyTeams(ctx context.Context, in *GetMyTeamsRequest, opts ...grpc.CallOption) (*GetMyTeamsResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(GetMyTeamsRes)
+	out := new(GetMyTeamsResponse)
 	err := c.cc.Invoke(ctx, PlayerService_GetMyTeams_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
@@ -485,7 +485,7 @@ type PlayerServiceServer interface {
 	GetPlayerPresignedUrl(context.Context, *GetPlayerPresignedUrlReq) (*GetPlayerPresignedUrlRes, error)
 	RemovePlayerImage(context.Context, *RemovePlayerImageReq) (*RemovePlayerImageRes, error)
 	PlayerProfile(context.Context, *PlayerProfileReq) (*PlayerProfileRes, error)
-	GetMyTeams(context.Context, *GetMyTeamsReq) (*GetMyTeamsRes, error)
+	GetMyTeams(context.Context, *GetMyTeamsRequest) (*GetMyTeamsResponse, error)
 	mustEmbedUnimplementedPlayerServiceServer()
 }
 
@@ -520,7 +520,7 @@ func (UnimplementedPlayerServiceServer) RemovePlayerImage(context.Context, *Remo
 func (UnimplementedPlayerServiceServer) PlayerProfile(context.Context, *PlayerProfileReq) (*PlayerProfileRes, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method PlayerProfile not implemented")
 }
-func (UnimplementedPlayerServiceServer) GetMyTeams(context.Context, *GetMyTeamsReq) (*GetMyTeamsRes, error) {
+func (UnimplementedPlayerServiceServer) GetMyTeams(context.Context, *GetMyTeamsRequest) (*GetMyTeamsResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method GetMyTeams not implemented")
 }
 func (UnimplementedPlayerServiceServer) mustEmbedUnimplementedPlayerServiceServer() {}
@@ -667,7 +667,7 @@ func _PlayerService_PlayerProfile_Handler(srv interface{}, ctx context.Context, 
 }
 
 func _PlayerService_GetMyTeams_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(GetMyTeamsReq)
+	in := new(GetMyTeamsRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
@@ -679,7 +679,7 @@ func _PlayerService_GetMyTeams_Handler(srv interface{}, ctx context.Context, dec
 		FullMethod: PlayerService_GetMyTeams_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(PlayerServiceServer).GetMyTeams(ctx, req.(*GetMyTeamsReq))
+		return srv.(PlayerServiceServer).GetMyTeams(ctx, req.(*GetMyTeamsRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
