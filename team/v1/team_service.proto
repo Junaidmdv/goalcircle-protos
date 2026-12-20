@@ -253,8 +253,9 @@ message PlayerDetails{
   float height=6;
   float weight=7;
   string user_id=8; 
-  string city=9;
-  string refresh_token=10;
+  string city=9; 
+  string state=10;
+  string refresh_token=11;
 }
 
 

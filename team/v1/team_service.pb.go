@@ -1910,7 +1910,8 @@ type PlayerDetails struct {
 	Weight        float32                `protobuf:"fixed32,7,opt,name=weight,proto3" json:"weight,omitempty"`
 	UserId        string                 `protobuf:"bytes,8,opt,name=user_id,json=userId,proto3" json:"user_id,omitempty"`
 	City          string                 `protobuf:"bytes,9,opt,name=city,proto3" json:"city,omitempty"`
-	RefreshToken  string                 `protobuf:"bytes,10,opt,name=refresh_token,json=refreshToken,proto3" json:"refresh_token,omitempty"`
+	State         string                 `protobuf:"bytes,10,opt,name=state,proto3" json:"state,omitempty"`
+	RefreshToken  string                 `protobuf:"bytes,11,opt,name=refresh_token,json=refreshToken,proto3" json:"refresh_token,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -2004,6 +2005,13 @@ func (x *PlayerDetails) GetUserId() string {
 func (x *PlayerDetails) GetCity() string {
 	if x != nil {
 		return x.City
+	}
+	return ""
+}
+
+func (x *PlayerDetails) GetState() string {
+	if x != nil {
+		return x.State
 	}
 	return ""
 }
@@ -7717,7 +7725,7 @@ const file_team_service_proto_rawDesc = "" +
 	"\ateam_id\x18\x01 \x01(\tR\x06teamId\"R\n" +
 	"\x12GetPresignedUrlRes\x12\x17\n" +
 	"\ateam_id\x18\x01 \x01(\tR\x06teamId\x12#\n" +
-	"\rpresigned_url\x18\x02 \x01(\tR\fpresignedUrl\"\xea\x02\n" +
+	"\rpresigned_url\x18\x02 \x01(\tR\fpresignedUrl\"\x80\x03\n" +
 	"\rPlayerDetails\x12\x1b\n" +
 	"\tfull_name\x18\x01 \x01(\tR\bfullName\x12,\n" +
 	"\x03dob\x18\x02 \x01(\v2\x1a.google.protobuf.TimestampR\x03dob\x12 \n" +
@@ -7727,9 +7735,10 @@ const file_team_service_proto_rawDesc = "" +
 	"\x06height\x18\x06 \x01(\x02R\x06height\x12\x16\n" +
 	"\x06weight\x18\a \x01(\x02R\x06weight\x12\x17\n" +
 	"\auser_id\x18\b \x01(\tR\x06userId\x12\x12\n" +
-	"\x04city\x18\t \x01(\tR\x04city\x12#\n" +
-	"\rrefresh_token\x18\n" +
-	" \x01(\tR\frefreshToken\"\x88\x01\n" +
+	"\x04city\x18\t \x01(\tR\x04city\x12\x14\n" +
+	"\x05state\x18\n" +
+	" \x01(\tR\x05state\x12#\n" +
+	"\rrefresh_token\x18\v \x01(\tR\frefreshToken\"\x88\x01\n" +
 	"\fAddPlayerReq\x12<\n" +
 	"\x0eplayer_details\x18\x01 \x01(\v2\x13.team.PlayerDetailsH\x00R\rplayerDetails\x120\n" +
 	"\x13player_image_chunks\x18\x02 \x01(\fH\x00R\x11playerImageChunksB\b\n" +
