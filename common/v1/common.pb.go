@@ -21,9 +21,55 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
+type WarningCode int32
+
+const (
+	WarningCode_UNKNOWN             WarningCode = 0
+	WarningCode_FAILED_UPLOAD_IMAGE WarningCode = 1
+)
+
+// Enum value maps for WarningCode.
+var (
+	WarningCode_name = map[int32]string{
+		0: "UNKNOWN",
+		1: "FAILED_UPLOAD_IMAGE",
+	}
+	WarningCode_value = map[string]int32{
+		"UNKNOWN":             0,
+		"FAILED_UPLOAD_IMAGE": 1,
+	}
+)
+
+func (x WarningCode) Enum() *WarningCode {
+	p := new(WarningCode)
+	*p = x
+	return p
+}
+
+func (x WarningCode) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (WarningCode) Descriptor() protoreflect.EnumDescriptor {
+	return file_common_v1_common_proto_enumTypes[0].Descriptor()
+}
+
+func (WarningCode) Type() protoreflect.EnumType {
+	return &file_common_v1_common_proto_enumTypes[0]
+}
+
+func (x WarningCode) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use WarningCode.Descriptor instead.
+func (WarningCode) EnumDescriptor() ([]byte, []int) {
+	return file_common_v1_common_proto_rawDescGZIP(), []int{0}
+}
+
 type Warning struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	Code          string                 `protobuf:"bytes,1,opt,name=code,proto3" json:"code,omitempty"`
+	Code          WarningCode            `protobuf:"varint,1,opt,name=code,proto3,enum=common.v1.WarningCode" json:"code,omitempty"`
 	Message       string                 `protobuf:"bytes,2,opt,name=message,proto3" json:"message,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -59,11 +105,11 @@ func (*Warning) Descriptor() ([]byte, []int) {
 	return file_common_v1_common_proto_rawDescGZIP(), []int{0}
 }
 
-func (x *Warning) GetCode() string {
+func (x *Warning) GetCode() WarningCode {
 	if x != nil {
 		return x.Code
 	}
-	return ""
+	return WarningCode_UNKNOWN
 }
 
 func (x *Warning) GetMessage() string {
@@ -197,9 +243,9 @@ var File_common_v1_common_proto protoreflect.FileDescriptor
 
 const file_common_v1_common_proto_rawDesc = "" +
 	"\n" +
-	"\x16common/v1/common.proto\x12\tcommon.v1\"7\n" +
-	"\aWarning\x12\x12\n" +
-	"\x04code\x18\x01 \x01(\tR\x04code\x12\x18\n" +
+	"\x16common/v1/common.proto\x12\tcommon.v1\"O\n" +
+	"\aWarning\x12*\n" +
+	"\x04code\x18\x01 \x01(\x0e2\x16.common.v1.WarningCodeR\x04code\x12\x18\n" +
 	"\amessage\x18\x02 \x01(\tR\amessage\"=\n" +
 	"\n" +
 	"Pagination\x12\x12\n" +
@@ -211,7 +257,10 @@ const file_common_v1_common_proto_rawDesc = "" +
 	"\vtotal_items\x18\x03 \x01(\x03R\n" +
 	"totalItems\x12\x1f\n" +
 	"\vtotal_pages\x18\x04 \x01(\x05R\n" +
-	"totalPagesB;Z9github.com/Junaidmdv/goalcircle-protos/common/v1;commonv1b\x06proto3"
+	"totalPages*3\n" +
+	"\vWarningCode\x12\v\n" +
+	"\aUNKNOWN\x10\x00\x12\x17\n" +
+	"\x13FAILED_UPLOAD_IMAGE\x10\x01B;Z9github.com/Junaidmdv/goalcircle-protos/common/v1;commonv1b\x06proto3"
 
 var (
 	file_common_v1_common_proto_rawDescOnce sync.Once
@@ -225,18 +274,21 @@ func file_common_v1_common_proto_rawDescGZIP() []byte {
 	return file_common_v1_common_proto_rawDescData
 }
 
+var file_common_v1_common_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
 var file_common_v1_common_proto_msgTypes = make([]protoimpl.MessageInfo, 3)
 var file_common_v1_common_proto_goTypes = []any{
-	(*Warning)(nil),            // 0: common.v1.Warning
-	(*Pagination)(nil),         // 1: common.v1.Pagination
-	(*PaginationMetadata)(nil), // 2: common.v1.PaginationMetadata
+	(WarningCode)(0),           // 0: common.v1.WarningCode
+	(*Warning)(nil),            // 1: common.v1.Warning
+	(*Pagination)(nil),         // 2: common.v1.Pagination
+	(*PaginationMetadata)(nil), // 3: common.v1.PaginationMetadata
 }
 var file_common_v1_common_proto_depIdxs = []int32{
-	0, // [0:0] is the sub-list for method output_type
-	0, // [0:0] is the sub-list for method input_type
-	0, // [0:0] is the sub-list for extension type_name
-	0, // [0:0] is the sub-list for extension extendee
-	0, // [0:0] is the sub-list for field type_name
+	0, // 0: common.v1.Warning.code:type_name -> common.v1.WarningCode
+	1, // [1:1] is the sub-list for method output_type
+	1, // [1:1] is the sub-list for method input_type
+	1, // [1:1] is the sub-list for extension type_name
+	1, // [1:1] is the sub-list for extension extendee
+	0, // [0:1] is the sub-list for field type_name
 }
 
 func init() { file_common_v1_common_proto_init() }
@@ -249,13 +301,14 @@ func file_common_v1_common_proto_init() {
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_common_v1_common_proto_rawDesc), len(file_common_v1_common_proto_rawDesc)),
-			NumEnums:      0,
+			NumEnums:      1,
 			NumMessages:   3,
 			NumExtensions: 0,
 			NumServices:   0,
 		},
 		GoTypes:           file_common_v1_common_proto_goTypes,
 		DependencyIndexes: file_common_v1_common_proto_depIdxs,
+		EnumInfos:         file_common_v1_common_proto_enumTypes,
 		MessageInfos:      file_common_v1_common_proto_msgTypes,
 	}.Build()
 	File_common_v1_common_proto = out.File
