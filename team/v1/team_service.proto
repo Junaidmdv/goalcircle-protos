@@ -314,7 +314,8 @@ message UpdatePlayersResponse {
    float height=8;
    float weight=9;  
    string code=10; 
-   string player_id=11;
+   string player_id=11; 
+   int32 age=12;
 }
 
 message PlayerList{

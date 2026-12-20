@@ -2261,6 +2261,7 @@ type UpdatePlayersResponse struct {
 	Weight        float32                `protobuf:"fixed32,9,opt,name=weight,proto3" json:"weight,omitempty"`
 	Code          string                 `protobuf:"bytes,10,opt,name=code,proto3" json:"code,omitempty"`
 	PlayerId      string                 `protobuf:"bytes,11,opt,name=player_id,json=playerId,proto3" json:"player_id,omitempty"`
+	Age           int32                  `protobuf:"varint,12,opt,name=age,proto3" json:"age,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -2363,6 +2364,13 @@ func (x *UpdatePlayersResponse) GetPlayerId() string {
 		return x.PlayerId
 	}
 	return ""
+}
+
+func (x *UpdatePlayersResponse) GetAge() int32 {
+	if x != nil {
+		return x.Age
+	}
+	return 0
 }
 
 type PlayerList struct {
@@ -7662,7 +7670,7 @@ const file_team_service_proto_rawDesc = "" +
 	"\f_nationalityB\x11\n" +
 	"\x0f_preferred_footB\t\n" +
 	"\a_heightB\t\n" +
-	"\a_weight\"\xd3\x02\n" +
+	"\a_weight\"\xe5\x02\n" +
 	"\x15UpdatePlayersResponse\x12\x17\n" +
 	"\auser_id\x18\x01 \x01(\tR\x06userId\x12\x1b\n" +
 	"\tfull_name\x18\x02 \x01(\tR\bfullName\x12>\n" +
@@ -7674,7 +7682,8 @@ const file_team_service_proto_rawDesc = "" +
 	"\x06weight\x18\t \x01(\x02R\x06weight\x12\x12\n" +
 	"\x04code\x18\n" +
 	" \x01(\tR\x04code\x12\x1b\n" +
-	"\tplayer_id\x18\v \x01(\tR\bplayerId\"\xca\x01\n" +
+	"\tplayer_id\x18\v \x01(\tR\bplayerId\x12\x10\n" +
+	"\x03age\x18\f \x01(\x05R\x03age\"\xca\x01\n" +
 	"\n" +
 	"PlayerList\x12\x1b\n" +
 	"\tplayer_id\x18\x01 \x01(\tR\bplayerId\x12$\n" +
