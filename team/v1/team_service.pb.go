@@ -485,7 +485,7 @@ type CreateTeamReq struct {
 	Email         string                 `protobuf:"bytes,6,opt,name=email,proto3" json:"email,omitempty"`
 	UserId        string                 `protobuf:"bytes,7,opt,name=user_id,json=userId,proto3" json:"user_id,omitempty"`
 	OwnerName     string                 `protobuf:"bytes,8,opt,name=owner_name,json=ownerName,proto3" json:"owner_name,omitempty"`
-	State         string                 `protobuf:"bytes,9,opt,name=state,proto3" json:"state,omitempty"`
+	StateCode     string                 `protobuf:"bytes,9,opt,name=state_code,json=stateCode,proto3" json:"state_code,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -576,9 +576,9 @@ func (x *CreateTeamReq) GetOwnerName() string {
 	return ""
 }
 
-func (x *CreateTeamReq) GetState() string {
+func (x *CreateTeamReq) GetStateCode() string {
 	if x != nil {
-		return x.State
+		return x.StateCode
 	}
 	return ""
 }
@@ -7634,7 +7634,7 @@ const file_team_v1_team_service_proto_rawDesc = "" +
 	"\x1ateam/v1/team_service.proto\x12\x04team\x1a\x16common/v1/common.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"H\n" +
 	"\x10TeamOwnerDetails\x12\x17\n" +
 	"\auser_id\x18\x01 \x01(\tR\x06userId\x12\x1b\n" +
-	"\tfull_name\x18\x02 \x01(\tR\bfullName\"\x83\x02\n" +
+	"\tfull_name\x18\x02 \x01(\tR\bfullName\"\x8c\x02\n" +
 	"\rCreateTeamReq\x12\x12\n" +
 	"\x04name\x18\x01 \x01(\tR\x04name\x12\x12\n" +
 	"\x04city\x18\x02 \x01(\tR\x04city\x12 \n" +
@@ -7645,8 +7645,9 @@ const file_team_v1_team_service_proto_rawDesc = "" +
 	"\x05email\x18\x06 \x01(\tR\x05email\x12\x17\n" +
 	"\auser_id\x18\a \x01(\tR\x06userId\x12\x1d\n" +
 	"\n" +
-	"owner_name\x18\b \x01(\tR\townerName\x12\x14\n" +
-	"\x05state\x18\t \x01(\tR\x05state\"\xb9\x02\n" +
+	"owner_name\x18\b \x01(\tR\townerName\x12\x1d\n" +
+	"\n" +
+	"state_code\x18\t \x01(\tR\tstateCode\"\xb9\x02\n" +
 	"\aUserRes\x12\x1d\n" +
 	"\n" +
 	"session_id\x18\x01 \x01(\tR\tsessionId\x12\x17\n" +

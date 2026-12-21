@@ -27,7 +27,7 @@ message CreateTeamReq{
     string email=6;
     string user_id=7; 
     string owner_name=8;  
-    string state=9;
+    string state_code=9;
 }
 
 
