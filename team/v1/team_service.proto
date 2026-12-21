@@ -97,46 +97,63 @@ message UpdateTeamRes{
  
 
 
-enum TeamStatus {
-  TEAM_STATUS_UNSPECIFIED = 0;
-  TEAM_STATUS_ACTIVE = 1;
-  TEAM_STATUS_INACTIVE = 2;
-  TEAM_STATUS_SUSPENDED = 3;
-  TEAM_STATUS_ARCHIVED = 4;
+// enum TeamStatus {
+//   TEAM_STATUS_UNSPECIFIED = 0;
+//   TEAM_STATUS_ACTIVE = 1;
+//   TEAM_STATUS_INACTIVE = 2;
+//   TEAM_STATUS_SUSPENDED = 3;
+//   TEAM_STATUS_ARCHIVED = 4;
+// }
+
+
+
+
+
+
+
+
+
+enum TeamSortBy {
+  TEAM_SORT_BY_UNSPECIFIED = 0;
+  TEAM_SORT_BY_NEWEST = 1;
+  TEAM_SORT_BY_NAME_ASC = 2;
+  TEAM_SORT_BY_NAME_DESC = 3;
+}
+
+message ListTeamsReq {
+  int32 page = 1;
+  int32 page_size = 2;
+  string search = 3;
+  string city = 4;
+  TeamSortBy sort_by = 5;
+}
+
+message TeamListItem {
+  string team_id = 1;
+  string team_name = 2;
+  string short_name = 3;
+  string logo_url = 4;
+  string city = 5;
+  optional string manager_name = 6;
+}
+
+message Pagination {
+  int32 page = 1;
+  int32 page_size = 2;
+  int64 total_items = 3;
+  int32 total_pages = 4;
+  bool has_next = 5;
+  bool has_previous = 6;
+}
+
+message ListTeamsRes {
+  repeated TeamListItem teams = 1;
+  Pagination pagination = 2;
 }
 
 
-message ListTeamReq{
-   int32  page=1; 
-   int32 limit=2; 
-   string city=3;
-   TeamStatus team_status=4;
-   string search=5;
-}
 
 
-message TeamDetails{
-   string team_id=1; 
-   string name=2;  
-   string city=3;  
-   string team_code=4;  
-   TeamStatus team_status=5;
-} 
-
-
-message  PaginateTeam {
-   int32 total_page=1; 
-   int32 page=2; 
-   int32 limit=3;  
-   int64 total_item=4;
-}
-
-
-
-message ListTeamRes{
-  repeated TeamDetails team_details = 1; 
-  PaginateTeam pagination=2;
-}
 
 
 message GetTeamReq{
@@ -210,7 +227,7 @@ message GetPresignedUrlRes{
 service TeamService {
    rpc CreateTeam(CreateTeamReq)returns (CreateTeamRes); 
    rpc UpdateTeam(UpdateTeamReq)returns(UpdateTeamRes);  
-   rpc ListTeam(ListTeamReq)returns(ListTeamRes); 
+   rpc ListTeam(ListTeamsReq)returns(ListTeamsRes); 
    rpc GetTeam(GetTeamReq)returns(GetTeamRes); 
    rpc AddLogo(stream AddLogoReq)returns(AddLogoRes); 
    rpc RemoveLogo(RemoveLgoReq)returns(RemoveLogoRes); 

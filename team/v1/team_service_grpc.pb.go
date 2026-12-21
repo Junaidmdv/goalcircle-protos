@@ -34,7 +34,7 @@ const (
 type TeamServiceClient interface {
 	CreateTeam(ctx context.Context, in *CreateTeamReq, opts ...grpc.CallOption) (*CreateTeamRes, error)
 	UpdateTeam(ctx context.Context, in *UpdateTeamReq, opts ...grpc.CallOption) (*UpdateTeamRes, error)
-	ListTeam(ctx context.Context, in *ListTeamReq, opts ...grpc.CallOption) (*ListTeamRes, error)
+	ListTeam(ctx context.Context, in *ListTeamsReq, opts ...grpc.CallOption) (*ListTeamsRes, error)
 	GetTeam(ctx context.Context, in *GetTeamReq, opts ...grpc.CallOption) (*GetTeamRes, error)
 	AddLogo(ctx context.Context, opts ...grpc.CallOption) (grpc.ClientStreamingClient[AddLogoReq, AddLogoRes], error)
 	RemoveLogo(ctx context.Context, in *RemoveLgoReq, opts ...grpc.CallOption) (*RemoveLogoRes, error)
@@ -69,9 +69,9 @@ func (c *teamServiceClient) UpdateTeam(ctx context.Context, in *UpdateTeamReq, o
 	return out, nil
 }
 
-func (c *teamServiceClient) ListTeam(ctx context.Context, in *ListTeamReq, opts ...grpc.CallOption) (*ListTeamRes, error) {
+func (c *teamServiceClient) ListTeam(ctx context.Context, in *ListTeamsReq, opts ...grpc.CallOption) (*ListTeamsRes, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(ListTeamRes)
+	out := new(ListTeamsRes)
 	err := c.cc.Invoke(ctx, TeamService_ListTeam_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
@@ -128,7 +128,7 @@ func (c *teamServiceClient) GetLogoPresignedUrl(ctx context.Context, in *GetPres
 type TeamServiceServer interface {
 	CreateTeam(context.Context, *CreateTeamReq) (*CreateTeamRes, error)
 	UpdateTeam(context.Context, *UpdateTeamReq) (*UpdateTeamRes, error)
-	ListTeam(context.Context, *ListTeamReq) (*ListTeamRes, error)
+	ListTeam(context.Context, *ListTeamsReq) (*ListTeamsRes, error)
 	GetTeam(context.Context, *GetTeamReq) (*GetTeamRes, error)
 	AddLogo(grpc.ClientStreamingServer[AddLogoReq, AddLogoRes]) error
 	RemoveLogo(context.Context, *RemoveLgoReq) (*RemoveLogoRes, error)
@@ -149,7 +149,7 @@ func (UnimplementedTeamServiceServer) CreateTeam(context.Context, *CreateTeamReq
 func (UnimplementedTeamServiceServer) UpdateTeam(context.Context, *UpdateTeamReq) (*UpdateTeamRes, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method UpdateTeam not implemented")
 }
-func (UnimplementedTeamServiceServer) ListTeam(context.Context, *ListTeamReq) (*ListTeamRes, error) {
+func (UnimplementedTeamServiceServer) ListTeam(context.Context, *ListTeamsReq) (*ListTeamsRes, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method ListTeam not implemented")
 }
 func (UnimplementedTeamServiceServer) GetTeam(context.Context, *GetTeamReq) (*GetTeamRes, error) {
@@ -222,7 +222,7 @@ func _TeamService_UpdateTeam_Handler(srv interface{}, ctx context.Context, dec f
 }
 
 func _TeamService_ListTeam_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(ListTeamReq)
+	in := new(ListTeamsReq)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
@@ -234,7 +234,7 @@ func _TeamService_ListTeam_Handler(srv interface{}, ctx context.Context, dec fun
 		FullMethod: TeamService_ListTeam_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(TeamServiceServer).ListTeam(ctx, req.(*ListTeamReq))
+		return srv.(TeamServiceServer).ListTeam(ctx, req.(*ListTeamsReq))
 	}
 	return interceptor(ctx, in, info, handler)
 }

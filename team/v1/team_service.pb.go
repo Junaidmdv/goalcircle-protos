@@ -23,58 +23,55 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
-type TeamStatus int32
+type TeamSortBy int32
 
 const (
-	TeamStatus_TEAM_STATUS_UNSPECIFIED TeamStatus = 0
-	TeamStatus_TEAM_STATUS_ACTIVE      TeamStatus = 1
-	TeamStatus_TEAM_STATUS_INACTIVE    TeamStatus = 2
-	TeamStatus_TEAM_STATUS_SUSPENDED   TeamStatus = 3
-	TeamStatus_TEAM_STATUS_ARCHIVED    TeamStatus = 4
+	TeamSortBy_TEAM_SORT_BY_UNSPECIFIED TeamSortBy = 0
+	TeamSortBy_TEAM_SORT_BY_NEWEST      TeamSortBy = 1
+	TeamSortBy_TEAM_SORT_BY_NAME_ASC    TeamSortBy = 2
+	TeamSortBy_TEAM_SORT_BY_NAME_DESC   TeamSortBy = 3
 )
 
-// Enum value maps for TeamStatus.
+// Enum value maps for TeamSortBy.
 var (
-	TeamStatus_name = map[int32]string{
-		0: "TEAM_STATUS_UNSPECIFIED",
-		1: "TEAM_STATUS_ACTIVE",
-		2: "TEAM_STATUS_INACTIVE",
-		3: "TEAM_STATUS_SUSPENDED",
-		4: "TEAM_STATUS_ARCHIVED",
+	TeamSortBy_name = map[int32]string{
+		0: "TEAM_SORT_BY_UNSPECIFIED",
+		1: "TEAM_SORT_BY_NEWEST",
+		2: "TEAM_SORT_BY_NAME_ASC",
+		3: "TEAM_SORT_BY_NAME_DESC",
 	}
-	TeamStatus_value = map[string]int32{
-		"TEAM_STATUS_UNSPECIFIED": 0,
-		"TEAM_STATUS_ACTIVE":      1,
-		"TEAM_STATUS_INACTIVE":    2,
-		"TEAM_STATUS_SUSPENDED":   3,
-		"TEAM_STATUS_ARCHIVED":    4,
+	TeamSortBy_value = map[string]int32{
+		"TEAM_SORT_BY_UNSPECIFIED": 0,
+		"TEAM_SORT_BY_NEWEST":      1,
+		"TEAM_SORT_BY_NAME_ASC":    2,
+		"TEAM_SORT_BY_NAME_DESC":   3,
 	}
 )
 
-func (x TeamStatus) Enum() *TeamStatus {
-	p := new(TeamStatus)
+func (x TeamSortBy) Enum() *TeamSortBy {
+	p := new(TeamSortBy)
 	*p = x
 	return p
 }
 
-func (x TeamStatus) String() string {
+func (x TeamSortBy) String() string {
 	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
 }
 
-func (TeamStatus) Descriptor() protoreflect.EnumDescriptor {
+func (TeamSortBy) Descriptor() protoreflect.EnumDescriptor {
 	return file_team_v1_team_service_proto_enumTypes[0].Descriptor()
 }
 
-func (TeamStatus) Type() protoreflect.EnumType {
+func (TeamSortBy) Type() protoreflect.EnumType {
 	return &file_team_v1_team_service_proto_enumTypes[0]
 }
 
-func (x TeamStatus) Number() protoreflect.EnumNumber {
+func (x TeamSortBy) Number() protoreflect.EnumNumber {
 	return protoreflect.EnumNumber(x)
 }
 
-// Deprecated: Use TeamStatus.Descriptor instead.
-func (TeamStatus) EnumDescriptor() ([]byte, []int) {
+// Deprecated: Use TeamSortBy.Descriptor instead.
+func (TeamSortBy) EnumDescriptor() ([]byte, []int) {
 	return file_team_v1_team_service_proto_rawDescGZIP(), []int{0}
 }
 
@@ -1082,31 +1079,31 @@ func (x *UpdateTeamRes) GetShortName() string {
 	return ""
 }
 
-type ListTeamReq struct {
+type ListTeamsReq struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Page          int32                  `protobuf:"varint,1,opt,name=page,proto3" json:"page,omitempty"`
-	Limit         int32                  `protobuf:"varint,2,opt,name=limit,proto3" json:"limit,omitempty"`
-	City          string                 `protobuf:"bytes,3,opt,name=city,proto3" json:"city,omitempty"`
-	TeamStatus    TeamStatus             `protobuf:"varint,4,opt,name=team_status,json=teamStatus,proto3,enum=team.TeamStatus" json:"team_status,omitempty"`
-	Search        string                 `protobuf:"bytes,5,opt,name=search,proto3" json:"search,omitempty"`
+	PageSize      int32                  `protobuf:"varint,2,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
+	Search        string                 `protobuf:"bytes,3,opt,name=search,proto3" json:"search,omitempty"`
+	City          string                 `protobuf:"bytes,4,opt,name=city,proto3" json:"city,omitempty"`
+	SortBy        TeamSortBy             `protobuf:"varint,5,opt,name=sort_by,json=sortBy,proto3,enum=team.TeamSortBy" json:"sort_by,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *ListTeamReq) Reset() {
-	*x = ListTeamReq{}
+func (x *ListTeamsReq) Reset() {
+	*x = ListTeamsReq{}
 	mi := &file_team_v1_team_service_proto_msgTypes[8]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *ListTeamReq) String() string {
+func (x *ListTeamsReq) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*ListTeamReq) ProtoMessage() {}
+func (*ListTeamsReq) ProtoMessage() {}
 
-func (x *ListTeamReq) ProtoReflect() protoreflect.Message {
+func (x *ListTeamsReq) ProtoReflect() protoreflect.Message {
 	mi := &file_team_v1_team_service_proto_msgTypes[8]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
@@ -1118,146 +1115,156 @@ func (x *ListTeamReq) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use ListTeamReq.ProtoReflect.Descriptor instead.
-func (*ListTeamReq) Descriptor() ([]byte, []int) {
+// Deprecated: Use ListTeamsReq.ProtoReflect.Descriptor instead.
+func (*ListTeamsReq) Descriptor() ([]byte, []int) {
 	return file_team_v1_team_service_proto_rawDescGZIP(), []int{8}
 }
 
-func (x *ListTeamReq) GetPage() int32 {
+func (x *ListTeamsReq) GetPage() int32 {
 	if x != nil {
 		return x.Page
 	}
 	return 0
 }
 
-func (x *ListTeamReq) GetLimit() int32 {
+func (x *ListTeamsReq) GetPageSize() int32 {
 	if x != nil {
-		return x.Limit
+		return x.PageSize
 	}
 	return 0
 }
 
-func (x *ListTeamReq) GetCity() string {
-	if x != nil {
-		return x.City
-	}
-	return ""
-}
-
-func (x *ListTeamReq) GetTeamStatus() TeamStatus {
-	if x != nil {
-		return x.TeamStatus
-	}
-	return TeamStatus_TEAM_STATUS_UNSPECIFIED
-}
-
-func (x *ListTeamReq) GetSearch() string {
+func (x *ListTeamsReq) GetSearch() string {
 	if x != nil {
 		return x.Search
 	}
 	return ""
 }
 
-type TeamDetails struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	TeamId        string                 `protobuf:"bytes,1,opt,name=team_id,json=teamId,proto3" json:"team_id,omitempty"`
-	Name          string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
-	City          string                 `protobuf:"bytes,3,opt,name=city,proto3" json:"city,omitempty"`
-	TeamCode      string                 `protobuf:"bytes,4,opt,name=team_code,json=teamCode,proto3" json:"team_code,omitempty"`
-	TeamStatus    TeamStatus             `protobuf:"varint,5,opt,name=team_status,json=teamStatus,proto3,enum=team.TeamStatus" json:"team_status,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *TeamDetails) Reset() {
-	*x = TeamDetails{}
-	mi := &file_team_v1_team_service_proto_msgTypes[9]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *TeamDetails) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*TeamDetails) ProtoMessage() {}
-
-func (x *TeamDetails) ProtoReflect() protoreflect.Message {
-	mi := &file_team_v1_team_service_proto_msgTypes[9]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use TeamDetails.ProtoReflect.Descriptor instead.
-func (*TeamDetails) Descriptor() ([]byte, []int) {
-	return file_team_v1_team_service_proto_rawDescGZIP(), []int{9}
-}
-
-func (x *TeamDetails) GetTeamId() string {
-	if x != nil {
-		return x.TeamId
-	}
-	return ""
-}
-
-func (x *TeamDetails) GetName() string {
-	if x != nil {
-		return x.Name
-	}
-	return ""
-}
-
-func (x *TeamDetails) GetCity() string {
+func (x *ListTeamsReq) GetCity() string {
 	if x != nil {
 		return x.City
 	}
 	return ""
 }
 
-func (x *TeamDetails) GetTeamCode() string {
+func (x *ListTeamsReq) GetSortBy() TeamSortBy {
 	if x != nil {
-		return x.TeamCode
+		return x.SortBy
 	}
-	return ""
+	return TeamSortBy_TEAM_SORT_BY_UNSPECIFIED
 }
 
-func (x *TeamDetails) GetTeamStatus() TeamStatus {
-	if x != nil {
-		return x.TeamStatus
-	}
-	return TeamStatus_TEAM_STATUS_UNSPECIFIED
-}
-
-type PaginateTeam struct {
+type TeamListItem struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	TotalPage     int32                  `protobuf:"varint,1,opt,name=total_page,json=totalPage,proto3" json:"total_page,omitempty"`
-	Page          int32                  `protobuf:"varint,2,opt,name=page,proto3" json:"page,omitempty"`
-	Limit         int32                  `protobuf:"varint,3,opt,name=limit,proto3" json:"limit,omitempty"`
-	TotalItem     int64                  `protobuf:"varint,4,opt,name=total_item,json=totalItem,proto3" json:"total_item,omitempty"`
+	TeamId        string                 `protobuf:"bytes,1,opt,name=team_id,json=teamId,proto3" json:"team_id,omitempty"`
+	TeamName      string                 `protobuf:"bytes,2,opt,name=team_name,json=teamName,proto3" json:"team_name,omitempty"`
+	ShortName     string                 `protobuf:"bytes,3,opt,name=short_name,json=shortName,proto3" json:"short_name,omitempty"`
+	LogoUrl       string                 `protobuf:"bytes,4,opt,name=logo_url,json=logoUrl,proto3" json:"logo_url,omitempty"`
+	City          string                 `protobuf:"bytes,5,opt,name=city,proto3" json:"city,omitempty"`
+	ManagerName   *string                `protobuf:"bytes,6,opt,name=manager_name,json=managerName,proto3,oneof" json:"manager_name,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *PaginateTeam) Reset() {
-	*x = PaginateTeam{}
+func (x *TeamListItem) Reset() {
+	*x = TeamListItem{}
+	mi := &file_team_v1_team_service_proto_msgTypes[9]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *TeamListItem) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*TeamListItem) ProtoMessage() {}
+
+func (x *TeamListItem) ProtoReflect() protoreflect.Message {
+	mi := &file_team_v1_team_service_proto_msgTypes[9]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use TeamListItem.ProtoReflect.Descriptor instead.
+func (*TeamListItem) Descriptor() ([]byte, []int) {
+	return file_team_v1_team_service_proto_rawDescGZIP(), []int{9}
+}
+
+func (x *TeamListItem) GetTeamId() string {
+	if x != nil {
+		return x.TeamId
+	}
+	return ""
+}
+
+func (x *TeamListItem) GetTeamName() string {
+	if x != nil {
+		return x.TeamName
+	}
+	return ""
+}
+
+func (x *TeamListItem) GetShortName() string {
+	if x != nil {
+		return x.ShortName
+	}
+	return ""
+}
+
+func (x *TeamListItem) GetLogoUrl() string {
+	if x != nil {
+		return x.LogoUrl
+	}
+	return ""
+}
+
+func (x *TeamListItem) GetCity() string {
+	if x != nil {
+		return x.City
+	}
+	return ""
+}
+
+func (x *TeamListItem) GetManagerName() string {
+	if x != nil && x.ManagerName != nil {
+		return *x.ManagerName
+	}
+	return ""
+}
+
+type Pagination struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Page          int32                  `protobuf:"varint,1,opt,name=page,proto3" json:"page,omitempty"`
+	PageSize      int32                  `protobuf:"varint,2,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
+	TotalItems    int64                  `protobuf:"varint,3,opt,name=total_items,json=totalItems,proto3" json:"total_items,omitempty"`
+	TotalPages    int32                  `protobuf:"varint,4,opt,name=total_pages,json=totalPages,proto3" json:"total_pages,omitempty"`
+	HasNext       bool                   `protobuf:"varint,5,opt,name=has_next,json=hasNext,proto3" json:"has_next,omitempty"`
+	HasPrevious   bool                   `protobuf:"varint,6,opt,name=has_previous,json=hasPrevious,proto3" json:"has_previous,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *Pagination) Reset() {
+	*x = Pagination{}
 	mi := &file_team_v1_team_service_proto_msgTypes[10]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *PaginateTeam) String() string {
+func (x *Pagination) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*PaginateTeam) ProtoMessage() {}
+func (*Pagination) ProtoMessage() {}
 
-func (x *PaginateTeam) ProtoReflect() protoreflect.Message {
+func (x *Pagination) ProtoReflect() protoreflect.Message {
 	mi := &file_team_v1_team_service_proto_msgTypes[10]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
@@ -1269,61 +1276,75 @@ func (x *PaginateTeam) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use PaginateTeam.ProtoReflect.Descriptor instead.
-func (*PaginateTeam) Descriptor() ([]byte, []int) {
+// Deprecated: Use Pagination.ProtoReflect.Descriptor instead.
+func (*Pagination) Descriptor() ([]byte, []int) {
 	return file_team_v1_team_service_proto_rawDescGZIP(), []int{10}
 }
 
-func (x *PaginateTeam) GetTotalPage() int32 {
-	if x != nil {
-		return x.TotalPage
-	}
-	return 0
-}
-
-func (x *PaginateTeam) GetPage() int32 {
+func (x *Pagination) GetPage() int32 {
 	if x != nil {
 		return x.Page
 	}
 	return 0
 }
 
-func (x *PaginateTeam) GetLimit() int32 {
+func (x *Pagination) GetPageSize() int32 {
 	if x != nil {
-		return x.Limit
+		return x.PageSize
 	}
 	return 0
 }
 
-func (x *PaginateTeam) GetTotalItem() int64 {
+func (x *Pagination) GetTotalItems() int64 {
 	if x != nil {
-		return x.TotalItem
+		return x.TotalItems
 	}
 	return 0
 }
 
-type ListTeamRes struct {
+func (x *Pagination) GetTotalPages() int32 {
+	if x != nil {
+		return x.TotalPages
+	}
+	return 0
+}
+
+func (x *Pagination) GetHasNext() bool {
+	if x != nil {
+		return x.HasNext
+	}
+	return false
+}
+
+func (x *Pagination) GetHasPrevious() bool {
+	if x != nil {
+		return x.HasPrevious
+	}
+	return false
+}
+
+type ListTeamsRes struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	TeamDetails   []*TeamDetails         `protobuf:"bytes,1,rep,name=team_details,json=teamDetails,proto3" json:"team_details,omitempty"`
-	Pagination    *PaginateTeam          `protobuf:"bytes,2,opt,name=pagination,proto3" json:"pagination,omitempty"`
+	Teams         []*TeamListItem        `protobuf:"bytes,1,rep,name=teams,proto3" json:"teams,omitempty"`
+	Pagination    *Pagination            `protobuf:"bytes,2,opt,name=pagination,proto3" json:"pagination,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *ListTeamRes) Reset() {
-	*x = ListTeamRes{}
+func (x *ListTeamsRes) Reset() {
+	*x = ListTeamsRes{}
 	mi := &file_team_v1_team_service_proto_msgTypes[11]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *ListTeamRes) String() string {
+func (x *ListTeamsRes) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*ListTeamRes) ProtoMessage() {}
+func (*ListTeamsRes) ProtoMessage() {}
 
-func (x *ListTeamRes) ProtoReflect() protoreflect.Message {
+func (x *ListTeamsRes) ProtoReflect() protoreflect.Message {
 	mi := &file_team_v1_team_service_proto_msgTypes[11]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
@@ -1335,19 +1356,19 @@ func (x *ListTeamRes) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use ListTeamRes.ProtoReflect.Descriptor instead.
-func (*ListTeamRes) Descriptor() ([]byte, []int) {
+// Deprecated: Use ListTeamsRes.ProtoReflect.Descriptor instead.
+func (*ListTeamsRes) Descriptor() ([]byte, []int) {
 	return file_team_v1_team_service_proto_rawDescGZIP(), []int{11}
 }
 
-func (x *ListTeamRes) GetTeamDetails() []*TeamDetails {
+func (x *ListTeamsRes) GetTeams() []*TeamListItem {
 	if x != nil {
-		return x.TeamDetails
+		return x.Teams
 	}
 	return nil
 }
 
-func (x *ListTeamRes) GetPagination() *PaginateTeam {
+func (x *ListTeamsRes) GetPagination() *Pagination {
 	if x != nil {
 		return x.Pagination
 	}
@@ -7679,31 +7700,35 @@ const file_team_v1_team_service_proto_rawDesc = "" +
 	"\vdescription\x18\x04 \x01(\tR\vdescription\x12\x1d\n" +
 	"\n" +
 	"short_name\x18\x05 \x01(\tR\tshortName\"\x96\x01\n" +
-	"\vListTeamReq\x12\x12\n" +
-	"\x04page\x18\x01 \x01(\x05R\x04page\x12\x14\n" +
-	"\x05limit\x18\x02 \x01(\x05R\x05limit\x12\x12\n" +
-	"\x04city\x18\x03 \x01(\tR\x04city\x121\n" +
-	"\vteam_status\x18\x04 \x01(\x0e2\x10.team.TeamStatusR\n" +
-	"teamStatus\x12\x16\n" +
-	"\x06search\x18\x05 \x01(\tR\x06search\"\x9e\x01\n" +
-	"\vTeamDetails\x12\x17\n" +
-	"\ateam_id\x18\x01 \x01(\tR\x06teamId\x12\x12\n" +
-	"\x04name\x18\x02 \x01(\tR\x04name\x12\x12\n" +
-	"\x04city\x18\x03 \x01(\tR\x04city\x12\x1b\n" +
-	"\tteam_code\x18\x04 \x01(\tR\bteamCode\x121\n" +
-	"\vteam_status\x18\x05 \x01(\x0e2\x10.team.TeamStatusR\n" +
-	"teamStatus\"v\n" +
-	"\fPaginateTeam\x12\x1d\n" +
+	"\fListTeamsReq\x12\x12\n" +
+	"\x04page\x18\x01 \x01(\x05R\x04page\x12\x1b\n" +
+	"\tpage_size\x18\x02 \x01(\x05R\bpageSize\x12\x16\n" +
+	"\x06search\x18\x03 \x01(\tR\x06search\x12\x12\n" +
+	"\x04city\x18\x04 \x01(\tR\x04city\x12)\n" +
+	"\asort_by\x18\x05 \x01(\x0e2\x10.team.TeamSortByR\x06sortBy\"\xcb\x01\n" +
+	"\fTeamListItem\x12\x17\n" +
+	"\ateam_id\x18\x01 \x01(\tR\x06teamId\x12\x1b\n" +
+	"\tteam_name\x18\x02 \x01(\tR\bteamName\x12\x1d\n" +
 	"\n" +
-	"total_page\x18\x01 \x01(\x05R\ttotalPage\x12\x12\n" +
-	"\x04page\x18\x02 \x01(\x05R\x04page\x12\x14\n" +
-	"\x05limit\x18\x03 \x01(\x05R\x05limit\x12\x1d\n" +
+	"short_name\x18\x03 \x01(\tR\tshortName\x12\x19\n" +
+	"\blogo_url\x18\x04 \x01(\tR\alogoUrl\x12\x12\n" +
+	"\x04city\x18\x05 \x01(\tR\x04city\x12&\n" +
+	"\fmanager_name\x18\x06 \x01(\tH\x00R\vmanagerName\x88\x01\x01B\x0f\n" +
+	"\r_manager_name\"\xbd\x01\n" +
 	"\n" +
-	"total_item\x18\x04 \x01(\x03R\ttotalItem\"w\n" +
-	"\vListTeamRes\x124\n" +
-	"\fteam_details\x18\x01 \x03(\v2\x11.team.TeamDetailsR\vteamDetails\x122\n" +
+	"Pagination\x12\x12\n" +
+	"\x04page\x18\x01 \x01(\x05R\x04page\x12\x1b\n" +
+	"\tpage_size\x18\x02 \x01(\x05R\bpageSize\x12\x1f\n" +
+	"\vtotal_items\x18\x03 \x01(\x03R\n" +
+	"totalItems\x12\x1f\n" +
+	"\vtotal_pages\x18\x04 \x01(\x05R\n" +
+	"totalPages\x12\x19\n" +
+	"\bhas_next\x18\x05 \x01(\bR\ahasNext\x12!\n" +
+	"\fhas_previous\x18\x06 \x01(\bR\vhasPrevious\"j\n" +
+	"\fListTeamsRes\x12(\n" +
+	"\x05teams\x18\x01 \x03(\v2\x12.team.TeamListItemR\x05teams\x120\n" +
 	"\n" +
-	"pagination\x18\x02 \x01(\v2\x12.team.PaginateTeamR\n" +
+	"pagination\x18\x02 \x01(\v2\x10.team.PaginationR\n" +
 	"pagination\"%\n" +
 	"\n" +
 	"GetTeamReq\x12\x17\n" +
@@ -8240,14 +8265,13 @@ const file_team_v1_team_service_proto_rawDesc = "" +
 	"\faccess_token\x18\x04 \x01(\tR\vaccessToken\x12J\n" +
 	"\x13access_token_expiry\x18\x05 \x01(\v2\x1a.google.protobuf.TimestampR\x11accessTokenExpiry\x12#\n" +
 	"\rrefresh_token\x18\x06 \x01(\tR\frefreshToken\x12L\n" +
-	"\x14refresh_token_expiry\x18\a \x01(\v2\x1a.google.protobuf.TimestampR\x12refreshTokenExpiry*\x90\x01\n" +
+	"\x14refresh_token_expiry\x18\a \x01(\v2\x1a.google.protobuf.TimestampR\x12refreshTokenExpiry*z\n" +
 	"\n" +
-	"TeamStatus\x12\x1b\n" +
-	"\x17TEAM_STATUS_UNSPECIFIED\x10\x00\x12\x16\n" +
-	"\x12TEAM_STATUS_ACTIVE\x10\x01\x12\x18\n" +
-	"\x14TEAM_STATUS_INACTIVE\x10\x02\x12\x19\n" +
-	"\x15TEAM_STATUS_SUSPENDED\x10\x03\x12\x18\n" +
-	"\x14TEAM_STATUS_ARCHIVED\x10\x04*\x98\x01\n" +
+	"TeamSortBy\x12\x1c\n" +
+	"\x18TEAM_SORT_BY_UNSPECIFIED\x10\x00\x12\x17\n" +
+	"\x13TEAM_SORT_BY_NEWEST\x10\x01\x12\x19\n" +
+	"\x15TEAM_SORT_BY_NAME_ASC\x10\x02\x12\x1a\n" +
+	"\x16TEAM_SORT_BY_NAME_DESC\x10\x03*\x98\x01\n" +
 	"\fPlayerStatus\x12\x1d\n" +
 	"\x19PLAYER_STATUS_UNSPECIFIED\x10\x00\x12\x18\n" +
 	"\x14PLAYER_STATUS_ACTIVE\x10\x01\x12\x1a\n" +
@@ -8290,13 +8314,13 @@ const file_team_v1_team_service_proto_rawDesc = "" +
 	"\x15STAFF_ROLE_MANAGEMENT\x10\x01\x12\x14\n" +
 	"\x10STAFF_ROLE_COACH\x10\x02\x12\x16\n" +
 	"\x12STAFF_ROLE_MEDICAL\x10\x03\x12\x14\n" +
-	"\x10STAFF_ROLE_OTHER\x10\x042\x91\x03\n" +
+	"\x10STAFF_ROLE_OTHER\x10\x042\x93\x03\n" +
 	"\vTeamService\x126\n" +
 	"\n" +
 	"CreateTeam\x12\x13.team.CreateTeamReq\x1a\x13.team.CreateTeamRes\x126\n" +
 	"\n" +
-	"UpdateTeam\x12\x13.team.UpdateTeamReq\x1a\x13.team.UpdateTeamRes\x120\n" +
-	"\bListTeam\x12\x11.team.ListTeamReq\x1a\x11.team.ListTeamRes\x12-\n" +
+	"UpdateTeam\x12\x13.team.UpdateTeamReq\x1a\x13.team.UpdateTeamRes\x122\n" +
+	"\bListTeam\x12\x12.team.ListTeamsReq\x1a\x12.team.ListTeamsRes\x12-\n" +
 	"\aGetTeam\x12\x10.team.GetTeamReq\x1a\x10.team.GetTeamRes\x12/\n" +
 	"\aAddLogo\x12\x10.team.AddLogoReq\x1a\x10.team.AddLogoRes(\x01\x125\n" +
 	"\n" +
@@ -8355,7 +8379,7 @@ func file_team_v1_team_service_proto_rawDescGZIP() []byte {
 var file_team_v1_team_service_proto_enumTypes = make([]protoimpl.EnumInfo, 7)
 var file_team_v1_team_service_proto_msgTypes = make([]protoimpl.MessageInfo, 101)
 var file_team_v1_team_service_proto_goTypes = []any{
-	(TeamStatus)(0),                             // 0: team.TeamStatus
+	(TeamSortBy)(0),                             // 0: team.TeamSortBy
 	(PlayerStatus)(0),                           // 1: team.PlayerStatus
 	(PlayerPosition)(0),                         // 2: team.PlayerPosition
 	(PreferredFoot)(0),                          // 3: team.PreferredFoot
@@ -8370,10 +8394,10 @@ var file_team_v1_team_service_proto_goTypes = []any{
 	(*CreateTeamRes)(nil),                       // 12: team.CreateTeamRes
 	(*UpdateTeamReq)(nil),                       // 13: team.UpdateTeamReq
 	(*UpdateTeamRes)(nil),                       // 14: team.UpdateTeamRes
-	(*ListTeamReq)(nil),                         // 15: team.ListTeamReq
-	(*TeamDetails)(nil),                         // 16: team.TeamDetails
-	(*PaginateTeam)(nil),                        // 17: team.PaginateTeam
-	(*ListTeamRes)(nil),                         // 18: team.ListTeamRes
+	(*ListTeamsReq)(nil),                        // 15: team.ListTeamsReq
+	(*TeamListItem)(nil),                        // 16: team.TeamListItem
+	(*Pagination)(nil),                          // 17: team.Pagination
+	(*ListTeamsRes)(nil),                        // 18: team.ListTeamsRes
 	(*GetTeamReq)(nil),                          // 19: team.GetTeamReq
 	(*GetTeamRes)(nil),                          // 20: team.GetTeamRes
 	(*TeamLogoMetaData)(nil),                    // 21: team.TeamLogoMetaData
@@ -8473,157 +8497,156 @@ var file_team_v1_team_service_proto_depIdxs = []int32{
 	9,   // 2: team.CreateTeamRes.user:type_name -> team.UserRes
 	10,  // 3: team.CreateTeamRes.team_details:type_name -> team.TeamDetailsRes
 	11,  // 4: team.CreateTeamRes.team_owner:type_name -> team.TeamMemberDetails
-	0,   // 5: team.ListTeamReq.team_status:type_name -> team.TeamStatus
-	0,   // 6: team.TeamDetails.team_status:type_name -> team.TeamStatus
-	16,  // 7: team.ListTeamRes.team_details:type_name -> team.TeamDetails
-	17,  // 8: team.ListTeamRes.pagination:type_name -> team.PaginateTeam
-	108, // 9: team.GetTeamRes.created_at:type_name -> google.protobuf.Timestamp
-	21,  // 10: team.AddLogoReq.meta_data:type_name -> team.TeamLogoMetaData
-	108, // 11: team.PlayerDetails.dob:type_name -> google.protobuf.Timestamp
-	2,   // 12: team.PlayerDetails.position:type_name -> team.PlayerPosition
-	3,   // 13: team.PlayerDetails.prefered_foot:type_name -> team.PreferredFoot
-	28,  // 14: team.AddPlayerReq.player_details:type_name -> team.PlayerDetails
-	97,  // 15: team.AddPlayerRes.user_details:type_name -> team.AddPlayerRes.UserDetails
-	109, // 16: team.AddPlayerRes.warnings:type_name -> common.v1.Warning
-	108, // 17: team.UpdatePlayerRequest.date_of_birth:type_name -> google.protobuf.Timestamp
-	2,   // 18: team.UpdatePlayerRequest.position:type_name -> team.PlayerPosition
-	3,   // 19: team.UpdatePlayerRequest.preferred_foot:type_name -> team.PreferredFoot
-	108, // 20: team.UpdatePlayersResponse.date_of_birth:type_name -> google.protobuf.Timestamp
-	108, // 21: team.GetPlayerRes.date_of_birth:type_name -> google.protobuf.Timestamp
-	108, // 22: team.GetPlayerRes.created_at:type_name -> google.protobuf.Timestamp
-	36,  // 23: team.UpdatePlayerImageReq.meta:type_name -> team.UpdatePlayerImageMeta
-	2,   // 24: team.ListPlayersReq.position:type_name -> team.PlayerPosition
-	33,  // 25: team.ListPlayerRes.pagination_details:type_name -> team.PaginationDetails
-	98,  // 26: team.ListPlayerRes.player_details:type_name -> team.ListPlayerRes.PlayerDetails
-	108, // 27: team.PlayerProfileRes.date_of_birth:type_name -> google.protobuf.Timestamp
-	108, // 28: team.PlayerProfileRes.created_at:type_name -> google.protobuf.Timestamp
-	108, // 29: team.MyTeam.joined_at:type_name -> google.protobuf.Timestamp
-	48,  // 30: team.GetMyTeamsResponse.teams:type_name -> team.MyTeam
-	110, // 31: team.GetMyTeamsResponse.pagination:type_name -> common.v1.PaginationMetadata
-	108, // 32: team.ReleasePlayerRes.released_at:type_name -> google.protobuf.Timestamp
-	108, // 33: team.ReleasePlayerRes.joined_at:type_name -> google.protobuf.Timestamp
-	33,  // 34: team.ListTeamPlayerRes.paginate:type_name -> team.PaginationDetails
-	99,  // 35: team.ListTeamPlayerRes.players:type_name -> team.ListTeamPlayerRes.PlayerList
-	2,   // 36: team.ListTeamPlayerReq.position:type_name -> team.PlayerPosition
-	1,   // 37: team.ListTeamPlayerReq.player_status:type_name -> team.PlayerStatus
-	108, // 38: team.SendPlayerInviteRes.created_at:type_name -> google.protobuf.Timestamp
-	108, // 39: team.SendPlayerInviteRes.expirest_at:type_name -> google.protobuf.Timestamp
-	4,   // 40: team.TeamInviteListReq.status:type_name -> team.PlayerInvitationStatus
-	100, // 41: team.TeamInviteListRes.paginate:type_name -> team.TeamInviteListRes.Paginate
-	102, // 42: team.TeamInviteListRes.invitation_details:type_name -> team.TeamInviteListRes.InvitationDetails
-	108, // 43: team.AcceptPlayerInviteRes.responded_at:type_name -> google.protobuf.Timestamp
-	108, // 44: team.RejectPlayerInviteRes.responded_at:type_name -> google.protobuf.Timestamp
-	103, // 45: team.PlayerTeamInvitesRes.invite_details:type_name -> team.PlayerTeamInvitesRes.InviteDetails
-	108, // 46: team.CancelTeamInviteRes.responded_at:type_name -> google.protobuf.Timestamp
-	6,   // 47: team.AddStaffReq.role:type_name -> team.StaffRole
-	5,   // 48: team.AddStaffReq.designation:type_name -> team.StaffDesignation
-	74,  // 49: team.UpdateStaffImageReq.meta:type_name -> team.StaffImageMeta
-	6,   // 50: team.UpdateStaffReq.role:type_name -> team.StaffRole
-	5,   // 51: team.UpdateStaffReq.designation:type_name -> team.StaffDesignation
-	108, // 52: team.UpdateStaffRes.date_of_birth:type_name -> google.protobuf.Timestamp
-	108, // 53: team.UpdateStaffRes.created_at:type_name -> google.protobuf.Timestamp
-	108, // 54: team.UpdateStaffRes.updated_at:type_name -> google.protobuf.Timestamp
-	108, // 55: team.GetStaffRes.created_at:type_name -> google.protobuf.Timestamp
-	6,   // 56: team.ListTeamStaffReq.role:type_name -> team.StaffRole
-	5,   // 57: team.ListTeamStaffReq.designation:type_name -> team.StaffDesignation
-	86,  // 58: team.ListTeamStaffRes.staff_detail:type_name -> team.StaffDetailResponse
-	87,  // 59: team.ListTeamStaffRes.pagination:type_name -> team.StaffPaginationDetails
-	104, // 60: team.GetStaffProfileRes.team:type_name -> team.GetStaffProfileRes.TeamDetails
-	105, // 61: team.GetStaffProfileRes.staff:type_name -> team.GetStaffProfileRes.StaffDetails
-	106, // 62: team.JoinStaffRes.staff:type_name -> team.JoinStaffRes.StaffDetails
-	107, // 63: team.JoinStaffRes.user:type_name -> team.JoinStaffRes.UserResponse
-	108, // 64: team.AddPlayerRes.UserDetails.access_token_expiry:type_name -> google.protobuf.Timestamp
-	108, // 65: team.AddPlayerRes.UserDetails.refresh_token_expiry:type_name -> google.protobuf.Timestamp
-	101, // 66: team.TeamInviteListRes.InvitationDetails.player:type_name -> team.TeamInviteListRes.PlayerDetail
-	108, // 67: team.TeamInviteListRes.InvitationDetails.created_at:type_name -> google.protobuf.Timestamp
-	108, // 68: team.TeamInviteListRes.InvitationDetails.expires_at:type_name -> google.protobuf.Timestamp
-	108, // 69: team.TeamInviteListRes.InvitationDetails.responded_at:type_name -> google.protobuf.Timestamp
-	108, // 70: team.PlayerTeamInvitesRes.InviteDetails.created_at:type_name -> google.protobuf.Timestamp
-	108, // 71: team.GetStaffProfileRes.StaffDetails.created_at:type_name -> google.protobuf.Timestamp
-	108, // 72: team.JoinStaffRes.StaffDetails.created_at:type_name -> google.protobuf.Timestamp
-	108, // 73: team.JoinStaffRes.UserResponse.access_token_expiry:type_name -> google.protobuf.Timestamp
-	108, // 74: team.JoinStaffRes.UserResponse.refresh_token_expiry:type_name -> google.protobuf.Timestamp
-	8,   // 75: team.TeamService.CreateTeam:input_type -> team.CreateTeamReq
-	13,  // 76: team.TeamService.UpdateTeam:input_type -> team.UpdateTeamReq
-	15,  // 77: team.TeamService.ListTeam:input_type -> team.ListTeamReq
-	19,  // 78: team.TeamService.GetTeam:input_type -> team.GetTeamReq
-	22,  // 79: team.TeamService.AddLogo:input_type -> team.AddLogoReq
-	24,  // 80: team.TeamService.RemoveLogo:input_type -> team.RemoveLgoReq
-	26,  // 81: team.TeamService.GetLogoPresignedUrl:input_type -> team.GetPresignedUrlReq
-	29,  // 82: team.PlayerService.AddNewPlayer:input_type -> team.AddPlayerReq
-	31,  // 83: team.PlayerService.UpdatePlayerDetails:input_type -> team.UpdatePlayerRequest
-	43,  // 84: team.PlayerService.ListPlayers:input_type -> team.ListPlayersReq
-	34,  // 85: team.PlayerService.GetPlayer:input_type -> team.GetPlayerReq
-	37,  // 86: team.PlayerService.UpdatePlayerImage:input_type -> team.UpdatePlayerImageReq
-	39,  // 87: team.PlayerService.GetPlayerPresignedUrl:input_type -> team.GetPlayerPresignedUrlReq
-	41,  // 88: team.PlayerService.RemovePlayerImage:input_type -> team.RemovePlayerImageReq
-	45,  // 89: team.PlayerService.PlayerProfile:input_type -> team.PlayerProfileReq
-	47,  // 90: team.PlayerService.GetMyTeams:input_type -> team.GetMyTeamsRequest
-	50,  // 91: team.TeamPlayerService.GetTeamPlayer:input_type -> team.GetTeamPlayerReq
-	52,  // 92: team.TeamPlayerService.ReleasePlayer:input_type -> team.ReleasePlayerReq
-	55,  // 93: team.TeamPlayerService.ListTeamPlayer:input_type -> team.ListTeamPlayerReq
-	57,  // 94: team.TeamPlayerService.SetCaptain:input_type -> team.SetCaptainReq
-	59,  // 95: team.TeamPlayerService.SetViceCaptain:input_type -> team.SetViceCaptainReq
-	60,  // 96: team.PlayerInviteService.SendPlayerInvitation:input_type -> team.SendPlayerInviteReq
-	62,  // 97: team.PlayerInviteService.TeamInviteList:input_type -> team.TeamInviteListReq
-	64,  // 98: team.PlayerInviteService.AcceptPlayerInvite:input_type -> team.AcceptPlayerInviteReq
-	66,  // 99: team.PlayerInviteService.RejectPlayerInvite:input_type -> team.RejectPlayerInviteReq
-	68,  // 100: team.PlayerInviteService.PlayerTeamInvites:input_type -> team.PlayerTeamInvitesReq
-	70,  // 101: team.PlayerInviteService.CancelTeamInvites:input_type -> team.CancelTeamInviteReq
-	72,  // 102: team.StaffService.AddStaff:input_type -> team.AddStaffReq
-	95,  // 103: team.StaffService.JoinStaff:input_type -> team.JoinStaffReq
-	83,  // 104: team.StaffService.GetStaff:input_type -> team.GetStaffReq
-	75,  // 105: team.StaffService.UpdateStaffImage:input_type -> team.UpdateStaffImageReq
-	77,  // 106: team.StaffService.GetStaffImageUrl:input_type -> team.GetStaffImageUrlReq
-	79,  // 107: team.StaffService.RemoveStaffImage:input_type -> team.RemoveStaffImageReq
-	81,  // 108: team.StaffService.UpdateStaff:input_type -> team.UpdateStaffReq
-	85,  // 109: team.StaffService.ListTeamStaff:input_type -> team.ListTeamStaffReq
-	89,  // 110: team.StaffService.ReleaseStaff:input_type -> team.ReleaseStaffReq
-	91,  // 111: team.StaffService.TransferOwnership:input_type -> team.TransferOwnershipReq
-	93,  // 112: team.StaffService.GetStaffProfile:input_type -> team.GetStaffProfileReq
-	12,  // 113: team.TeamService.CreateTeam:output_type -> team.CreateTeamRes
-	14,  // 114: team.TeamService.UpdateTeam:output_type -> team.UpdateTeamRes
-	18,  // 115: team.TeamService.ListTeam:output_type -> team.ListTeamRes
-	20,  // 116: team.TeamService.GetTeam:output_type -> team.GetTeamRes
-	23,  // 117: team.TeamService.AddLogo:output_type -> team.AddLogoRes
-	25,  // 118: team.TeamService.RemoveLogo:output_type -> team.RemoveLogoRes
-	27,  // 119: team.TeamService.GetLogoPresignedUrl:output_type -> team.GetPresignedUrlRes
-	30,  // 120: team.PlayerService.AddNewPlayer:output_type -> team.AddPlayerRes
-	32,  // 121: team.PlayerService.UpdatePlayerDetails:output_type -> team.UpdatePlayersResponse
-	44,  // 122: team.PlayerService.ListPlayers:output_type -> team.ListPlayerRes
-	35,  // 123: team.PlayerService.GetPlayer:output_type -> team.GetPlayerRes
-	38,  // 124: team.PlayerService.UpdatePlayerImage:output_type -> team.UpdatePlayerImageRes
-	40,  // 125: team.PlayerService.GetPlayerPresignedUrl:output_type -> team.GetPlayerPresignedUrlRes
-	42,  // 126: team.PlayerService.RemovePlayerImage:output_type -> team.RemovePlayerImageRes
-	46,  // 127: team.PlayerService.PlayerProfile:output_type -> team.PlayerProfileRes
-	49,  // 128: team.PlayerService.GetMyTeams:output_type -> team.GetMyTeamsResponse
-	51,  // 129: team.TeamPlayerService.GetTeamPlayer:output_type -> team.GetTeamPlayerRes
-	53,  // 130: team.TeamPlayerService.ReleasePlayer:output_type -> team.ReleasePlayerRes
-	54,  // 131: team.TeamPlayerService.ListTeamPlayer:output_type -> team.ListTeamPlayerRes
-	56,  // 132: team.TeamPlayerService.SetCaptain:output_type -> team.SetCaptainRes
-	58,  // 133: team.TeamPlayerService.SetViceCaptain:output_type -> team.SetViceCaptainRes
-	61,  // 134: team.PlayerInviteService.SendPlayerInvitation:output_type -> team.SendPlayerInviteRes
-	63,  // 135: team.PlayerInviteService.TeamInviteList:output_type -> team.TeamInviteListRes
-	65,  // 136: team.PlayerInviteService.AcceptPlayerInvite:output_type -> team.AcceptPlayerInviteRes
-	67,  // 137: team.PlayerInviteService.RejectPlayerInvite:output_type -> team.RejectPlayerInviteRes
-	69,  // 138: team.PlayerInviteService.PlayerTeamInvites:output_type -> team.PlayerTeamInvitesRes
-	71,  // 139: team.PlayerInviteService.CancelTeamInvites:output_type -> team.CancelTeamInviteRes
-	73,  // 140: team.StaffService.AddStaff:output_type -> team.AddStaffRes
-	96,  // 141: team.StaffService.JoinStaff:output_type -> team.JoinStaffRes
-	84,  // 142: team.StaffService.GetStaff:output_type -> team.GetStaffRes
-	76,  // 143: team.StaffService.UpdateStaffImage:output_type -> team.UpdateStaffImageRes
-	78,  // 144: team.StaffService.GetStaffImageUrl:output_type -> team.GetStaffImageUrlRes
-	80,  // 145: team.StaffService.RemoveStaffImage:output_type -> team.RemoveStaffImageRes
-	82,  // 146: team.StaffService.UpdateStaff:output_type -> team.UpdateStaffRes
-	88,  // 147: team.StaffService.ListTeamStaff:output_type -> team.ListTeamStaffRes
-	90,  // 148: team.StaffService.ReleaseStaff:output_type -> team.ReleaseStaffRes
-	92,  // 149: team.StaffService.TransferOwnership:output_type -> team.TransferOwnershipRes
-	94,  // 150: team.StaffService.GetStaffProfile:output_type -> team.GetStaffProfileRes
-	113, // [113:151] is the sub-list for method output_type
-	75,  // [75:113] is the sub-list for method input_type
-	75,  // [75:75] is the sub-list for extension type_name
-	75,  // [75:75] is the sub-list for extension extendee
-	0,   // [0:75] is the sub-list for field type_name
+	0,   // 5: team.ListTeamsReq.sort_by:type_name -> team.TeamSortBy
+	16,  // 6: team.ListTeamsRes.teams:type_name -> team.TeamListItem
+	17,  // 7: team.ListTeamsRes.pagination:type_name -> team.Pagination
+	108, // 8: team.GetTeamRes.created_at:type_name -> google.protobuf.Timestamp
+	21,  // 9: team.AddLogoReq.meta_data:type_name -> team.TeamLogoMetaData
+	108, // 10: team.PlayerDetails.dob:type_name -> google.protobuf.Timestamp
+	2,   // 11: team.PlayerDetails.position:type_name -> team.PlayerPosition
+	3,   // 12: team.PlayerDetails.prefered_foot:type_name -> team.PreferredFoot
+	28,  // 13: team.AddPlayerReq.player_details:type_name -> team.PlayerDetails
+	97,  // 14: team.AddPlayerRes.user_details:type_name -> team.AddPlayerRes.UserDetails
+	109, // 15: team.AddPlayerRes.warnings:type_name -> common.v1.Warning
+	108, // 16: team.UpdatePlayerRequest.date_of_birth:type_name -> google.protobuf.Timestamp
+	2,   // 17: team.UpdatePlayerRequest.position:type_name -> team.PlayerPosition
+	3,   // 18: team.UpdatePlayerRequest.preferred_foot:type_name -> team.PreferredFoot
+	108, // 19: team.UpdatePlayersResponse.date_of_birth:type_name -> google.protobuf.Timestamp
+	108, // 20: team.GetPlayerRes.date_of_birth:type_name -> google.protobuf.Timestamp
+	108, // 21: team.GetPlayerRes.created_at:type_name -> google.protobuf.Timestamp
+	36,  // 22: team.UpdatePlayerImageReq.meta:type_name -> team.UpdatePlayerImageMeta
+	2,   // 23: team.ListPlayersReq.position:type_name -> team.PlayerPosition
+	33,  // 24: team.ListPlayerRes.pagination_details:type_name -> team.PaginationDetails
+	98,  // 25: team.ListPlayerRes.player_details:type_name -> team.ListPlayerRes.PlayerDetails
+	108, // 26: team.PlayerProfileRes.date_of_birth:type_name -> google.protobuf.Timestamp
+	108, // 27: team.PlayerProfileRes.created_at:type_name -> google.protobuf.Timestamp
+	108, // 28: team.MyTeam.joined_at:type_name -> google.protobuf.Timestamp
+	48,  // 29: team.GetMyTeamsResponse.teams:type_name -> team.MyTeam
+	110, // 30: team.GetMyTeamsResponse.pagination:type_name -> common.v1.PaginationMetadata
+	108, // 31: team.ReleasePlayerRes.released_at:type_name -> google.protobuf.Timestamp
+	108, // 32: team.ReleasePlayerRes.joined_at:type_name -> google.protobuf.Timestamp
+	33,  // 33: team.ListTeamPlayerRes.paginate:type_name -> team.PaginationDetails
+	99,  // 34: team.ListTeamPlayerRes.players:type_name -> team.ListTeamPlayerRes.PlayerList
+	2,   // 35: team.ListTeamPlayerReq.position:type_name -> team.PlayerPosition
+	1,   // 36: team.ListTeamPlayerReq.player_status:type_name -> team.PlayerStatus
+	108, // 37: team.SendPlayerInviteRes.created_at:type_name -> google.protobuf.Timestamp
+	108, // 38: team.SendPlayerInviteRes.expirest_at:type_name -> google.protobuf.Timestamp
+	4,   // 39: team.TeamInviteListReq.status:type_name -> team.PlayerInvitationStatus
+	100, // 40: team.TeamInviteListRes.paginate:type_name -> team.TeamInviteListRes.Paginate
+	102, // 41: team.TeamInviteListRes.invitation_details:type_name -> team.TeamInviteListRes.InvitationDetails
+	108, // 42: team.AcceptPlayerInviteRes.responded_at:type_name -> google.protobuf.Timestamp
+	108, // 43: team.RejectPlayerInviteRes.responded_at:type_name -> google.protobuf.Timestamp
+	103, // 44: team.PlayerTeamInvitesRes.invite_details:type_name -> team.PlayerTeamInvitesRes.InviteDetails
+	108, // 45: team.CancelTeamInviteRes.responded_at:type_name -> google.protobuf.Timestamp
+	6,   // 46: team.AddStaffReq.role:type_name -> team.StaffRole
+	5,   // 47: team.AddStaffReq.designation:type_name -> team.StaffDesignation
+	74,  // 48: team.UpdateStaffImageReq.meta:type_name -> team.StaffImageMeta
+	6,   // 49: team.UpdateStaffReq.role:type_name -> team.StaffRole
+	5,   // 50: team.UpdateStaffReq.designation:type_name -> team.StaffDesignation
+	108, // 51: team.UpdateStaffRes.date_of_birth:type_name -> google.protobuf.Timestamp
+	108, // 52: team.UpdateStaffRes.created_at:type_name -> google.protobuf.Timestamp
+	108, // 53: team.UpdateStaffRes.updated_at:type_name -> google.protobuf.Timestamp
+	108, // 54: team.GetStaffRes.created_at:type_name -> google.protobuf.Timestamp
+	6,   // 55: team.ListTeamStaffReq.role:type_name -> team.StaffRole
+	5,   // 56: team.ListTeamStaffReq.designation:type_name -> team.StaffDesignation
+	86,  // 57: team.ListTeamStaffRes.staff_detail:type_name -> team.StaffDetailResponse
+	87,  // 58: team.ListTeamStaffRes.pagination:type_name -> team.StaffPaginationDetails
+	104, // 59: team.GetStaffProfileRes.team:type_name -> team.GetStaffProfileRes.TeamDetails
+	105, // 60: team.GetStaffProfileRes.staff:type_name -> team.GetStaffProfileRes.StaffDetails
+	106, // 61: team.JoinStaffRes.staff:type_name -> team.JoinStaffRes.StaffDetails
+	107, // 62: team.JoinStaffRes.user:type_name -> team.JoinStaffRes.UserResponse
+	108, // 63: team.AddPlayerRes.UserDetails.access_token_expiry:type_name -> google.protobuf.Timestamp
+	108, // 64: team.AddPlayerRes.UserDetails.refresh_token_expiry:type_name -> google.protobuf.Timestamp
+	101, // 65: team.TeamInviteListRes.InvitationDetails.player:type_name -> team.TeamInviteListRes.PlayerDetail
+	108, // 66: team.TeamInviteListRes.InvitationDetails.created_at:type_name -> google.protobuf.Timestamp
+	108, // 67: team.TeamInviteListRes.InvitationDetails.expires_at:type_name -> google.protobuf.Timestamp
+	108, // 68: team.TeamInviteListRes.InvitationDetails.responded_at:type_name -> google.protobuf.Timestamp
+	108, // 69: team.PlayerTeamInvitesRes.InviteDetails.created_at:type_name -> google.protobuf.Timestamp
+	108, // 70: team.GetStaffProfileRes.StaffDetails.created_at:type_name -> google.protobuf.Timestamp
+	108, // 71: team.JoinStaffRes.StaffDetails.created_at:type_name -> google.protobuf.Timestamp
+	108, // 72: team.JoinStaffRes.UserResponse.access_token_expiry:type_name -> google.protobuf.Timestamp
+	108, // 73: team.JoinStaffRes.UserResponse.refresh_token_expiry:type_name -> google.protobuf.Timestamp
+	8,   // 74: team.TeamService.CreateTeam:input_type -> team.CreateTeamReq
+	13,  // 75: team.TeamService.UpdateTeam:input_type -> team.UpdateTeamReq
+	15,  // 76: team.TeamService.ListTeam:input_type -> team.ListTeamsReq
+	19,  // 77: team.TeamService.GetTeam:input_type -> team.GetTeamReq
+	22,  // 78: team.TeamService.AddLogo:input_type -> team.AddLogoReq
+	24,  // 79: team.TeamService.RemoveLogo:input_type -> team.RemoveLgoReq
+	26,  // 80: team.TeamService.GetLogoPresignedUrl:input_type -> team.GetPresignedUrlReq
+	29,  // 81: team.PlayerService.AddNewPlayer:input_type -> team.AddPlayerReq
+	31,  // 82: team.PlayerService.UpdatePlayerDetails:input_type -> team.UpdatePlayerRequest
+	43,  // 83: team.PlayerService.ListPlayers:input_type -> team.ListPlayersReq
+	34,  // 84: team.PlayerService.GetPlayer:input_type -> team.GetPlayerReq
+	37,  // 85: team.PlayerService.UpdatePlayerImage:input_type -> team.UpdatePlayerImageReq
+	39,  // 86: team.PlayerService.GetPlayerPresignedUrl:input_type -> team.GetPlayerPresignedUrlReq
+	41,  // 87: team.PlayerService.RemovePlayerImage:input_type -> team.RemovePlayerImageReq
+	45,  // 88: team.PlayerService.PlayerProfile:input_type -> team.PlayerProfileReq
+	47,  // 89: team.PlayerService.GetMyTeams:input_type -> team.GetMyTeamsRequest
+	50,  // 90: team.TeamPlayerService.GetTeamPlayer:input_type -> team.GetTeamPlayerReq
+	52,  // 91: team.TeamPlayerService.ReleasePlayer:input_type -> team.ReleasePlayerReq
+	55,  // 92: team.TeamPlayerService.ListTeamPlayer:input_type -> team.ListTeamPlayerReq
+	57,  // 93: team.TeamPlayerService.SetCaptain:input_type -> team.SetCaptainReq
+	59,  // 94: team.TeamPlayerService.SetViceCaptain:input_type -> team.SetViceCaptainReq
+	60,  // 95: team.PlayerInviteService.SendPlayerInvitation:input_type -> team.SendPlayerInviteReq
+	62,  // 96: team.PlayerInviteService.TeamInviteList:input_type -> team.TeamInviteListReq
+	64,  // 97: team.PlayerInviteService.AcceptPlayerInvite:input_type -> team.AcceptPlayerInviteReq
+	66,  // 98: team.PlayerInviteService.RejectPlayerInvite:input_type -> team.RejectPlayerInviteReq
+	68,  // 99: team.PlayerInviteService.PlayerTeamInvites:input_type -> team.PlayerTeamInvitesReq
+	70,  // 100: team.PlayerInviteService.CancelTeamInvites:input_type -> team.CancelTeamInviteReq
+	72,  // 101: team.StaffService.AddStaff:input_type -> team.AddStaffReq
+	95,  // 102: team.StaffService.JoinStaff:input_type -> team.JoinStaffReq
+	83,  // 103: team.StaffService.GetStaff:input_type -> team.GetStaffReq
+	75,  // 104: team.StaffService.UpdateStaffImage:input_type -> team.UpdateStaffImageReq
+	77,  // 105: team.StaffService.GetStaffImageUrl:input_type -> team.GetStaffImageUrlReq
+	79,  // 106: team.StaffService.RemoveStaffImage:input_type -> team.RemoveStaffImageReq
+	81,  // 107: team.StaffService.UpdateStaff:input_type -> team.UpdateStaffReq
+	85,  // 108: team.StaffService.ListTeamStaff:input_type -> team.ListTeamStaffReq
+	89,  // 109: team.StaffService.ReleaseStaff:input_type -> team.ReleaseStaffReq
+	91,  // 110: team.StaffService.TransferOwnership:input_type -> team.TransferOwnershipReq
+	93,  // 111: team.StaffService.GetStaffProfile:input_type -> team.GetStaffProfileReq
+	12,  // 112: team.TeamService.CreateTeam:output_type -> team.CreateTeamRes
+	14,  // 113: team.TeamService.UpdateTeam:output_type -> team.UpdateTeamRes
+	18,  // 114: team.TeamService.ListTeam:output_type -> team.ListTeamsRes
+	20,  // 115: team.TeamService.GetTeam:output_type -> team.GetTeamRes
+	23,  // 116: team.TeamService.AddLogo:output_type -> team.AddLogoRes
+	25,  // 117: team.TeamService.RemoveLogo:output_type -> team.RemoveLogoRes
+	27,  // 118: team.TeamService.GetLogoPresignedUrl:output_type -> team.GetPresignedUrlRes
+	30,  // 119: team.PlayerService.AddNewPlayer:output_type -> team.AddPlayerRes
+	32,  // 120: team.PlayerService.UpdatePlayerDetails:output_type -> team.UpdatePlayersResponse
+	44,  // 121: team.PlayerService.ListPlayers:output_type -> team.ListPlayerRes
+	35,  // 122: team.PlayerService.GetPlayer:output_type -> team.GetPlayerRes
+	38,  // 123: team.PlayerService.UpdatePlayerImage:output_type -> team.UpdatePlayerImageRes
+	40,  // 124: team.PlayerService.GetPlayerPresignedUrl:output_type -> team.GetPlayerPresignedUrlRes
+	42,  // 125: team.PlayerService.RemovePlayerImage:output_type -> team.RemovePlayerImageRes
+	46,  // 126: team.PlayerService.PlayerProfile:output_type -> team.PlayerProfileRes
+	49,  // 127: team.PlayerService.GetMyTeams:output_type -> team.GetMyTeamsResponse
+	51,  // 128: team.TeamPlayerService.GetTeamPlayer:output_type -> team.GetTeamPlayerRes
+	53,  // 129: team.TeamPlayerService.ReleasePlayer:output_type -> team.ReleasePlayerRes
+	54,  // 130: team.TeamPlayerService.ListTeamPlayer:output_type -> team.ListTeamPlayerRes
+	56,  // 131: team.TeamPlayerService.SetCaptain:output_type -> team.SetCaptainRes
+	58,  // 132: team.TeamPlayerService.SetViceCaptain:output_type -> team.SetViceCaptainRes
+	61,  // 133: team.PlayerInviteService.SendPlayerInvitation:output_type -> team.SendPlayerInviteRes
+	63,  // 134: team.PlayerInviteService.TeamInviteList:output_type -> team.TeamInviteListRes
+	65,  // 135: team.PlayerInviteService.AcceptPlayerInvite:output_type -> team.AcceptPlayerInviteRes
+	67,  // 136: team.PlayerInviteService.RejectPlayerInvite:output_type -> team.RejectPlayerInviteRes
+	69,  // 137: team.PlayerInviteService.PlayerTeamInvites:output_type -> team.PlayerTeamInvitesRes
+	71,  // 138: team.PlayerInviteService.CancelTeamInvites:output_type -> team.CancelTeamInviteRes
+	73,  // 139: team.StaffService.AddStaff:output_type -> team.AddStaffRes
+	96,  // 140: team.StaffService.JoinStaff:output_type -> team.JoinStaffRes
+	84,  // 141: team.StaffService.GetStaff:output_type -> team.GetStaffRes
+	76,  // 142: team.StaffService.UpdateStaffImage:output_type -> team.UpdateStaffImageRes
+	78,  // 143: team.StaffService.GetStaffImageUrl:output_type -> team.GetStaffImageUrlRes
+	80,  // 144: team.StaffService.RemoveStaffImage:output_type -> team.RemoveStaffImageRes
+	82,  // 145: team.StaffService.UpdateStaff:output_type -> team.UpdateStaffRes
+	88,  // 146: team.StaffService.ListTeamStaff:output_type -> team.ListTeamStaffRes
+	90,  // 147: team.StaffService.ReleaseStaff:output_type -> team.ReleaseStaffRes
+	92,  // 148: team.StaffService.TransferOwnership:output_type -> team.TransferOwnershipRes
+	94,  // 149: team.StaffService.GetStaffProfile:output_type -> team.GetStaffProfileRes
+	112, // [112:150] is the sub-list for method output_type
+	74,  // [74:112] is the sub-list for method input_type
+	74,  // [74:74] is the sub-list for extension type_name
+	74,  // [74:74] is the sub-list for extension extendee
+	0,   // [0:74] is the sub-list for field type_name
 }
 
 func init() { file_team_v1_team_service_proto_init() }
@@ -8632,6 +8655,7 @@ func file_team_v1_team_service_proto_init() {
 		return
 	}
 	file_team_v1_team_service_proto_msgTypes[6].OneofWrappers = []any{}
+	file_team_v1_team_service_proto_msgTypes[9].OneofWrappers = []any{}
 	file_team_v1_team_service_proto_msgTypes[15].OneofWrappers = []any{
 		(*AddLogoReq_MetaData)(nil),
 		(*AddLogoReq_Chunk)(nil),
