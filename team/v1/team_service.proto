@@ -75,7 +75,8 @@ message UpdateTeamReq{
   optional string description = 5; 
   optional string short_name=6; 
   optional string email=7;  
-  optional string phone_number=8;
+  optional string phone_number=8; 
+  optional string state=9;
 }
 
 

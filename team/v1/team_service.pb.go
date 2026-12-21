@@ -908,6 +908,7 @@ type UpdateTeamReq struct {
 	ShortName     *string                `protobuf:"bytes,6,opt,name=short_name,json=shortName,proto3,oneof" json:"short_name,omitempty"`
 	Email         *string                `protobuf:"bytes,7,opt,name=email,proto3,oneof" json:"email,omitempty"`
 	PhoneNumber   *string                `protobuf:"bytes,8,opt,name=phone_number,json=phoneNumber,proto3,oneof" json:"phone_number,omitempty"`
+	State         *string                `protobuf:"bytes,9,opt,name=state,proto3,oneof" json:"state,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -994,6 +995,13 @@ func (x *UpdateTeamReq) GetEmail() string {
 func (x *UpdateTeamReq) GetPhoneNumber() string {
 	if x != nil && x.PhoneNumber != nil {
 		return *x.PhoneNumber
+	}
+	return ""
+}
+
+func (x *UpdateTeamReq) GetState() string {
+	if x != nil && x.State != nil {
+		return *x.State
 	}
 	return ""
 }
@@ -7645,7 +7653,7 @@ const file_team_v1_team_service_proto_rawDesc = "" +
 	"\x04user\x18\x01 \x01(\v2\r.team.UserResR\x04user\x127\n" +
 	"\fteam_details\x18\x02 \x01(\v2\x14.team.TeamDetailsResR\vteamDetails\x126\n" +
 	"\n" +
-	"team_owner\x18\x03 \x01(\v2\x17.team.TeamMemberDetailsR\tteamOwner\"\xcd\x02\n" +
+	"team_owner\x18\x03 \x01(\v2\x17.team.TeamMemberDetailsR\tteamOwner\"\xf2\x02\n" +
 	"\rUpdateTeamReq\x12\x17\n" +
 	"\auser_id\x18\x01 \x01(\tR\x06userId\x12\x17\n" +
 	"\ateam_id\x18\x02 \x01(\tR\x06teamId\x12\x17\n" +
@@ -7655,13 +7663,15 @@ const file_team_v1_team_service_proto_rawDesc = "" +
 	"\n" +
 	"short_name\x18\x06 \x01(\tH\x03R\tshortName\x88\x01\x01\x12\x19\n" +
 	"\x05email\x18\a \x01(\tH\x04R\x05email\x88\x01\x01\x12&\n" +
-	"\fphone_number\x18\b \x01(\tH\x05R\vphoneNumber\x88\x01\x01B\a\n" +
+	"\fphone_number\x18\b \x01(\tH\x05R\vphoneNumber\x88\x01\x01\x12\x19\n" +
+	"\x05state\x18\t \x01(\tH\x06R\x05state\x88\x01\x01B\a\n" +
 	"\x05_nameB\a\n" +
 	"\x05_cityB\x0e\n" +
 	"\f_descriptionB\r\n" +
 	"\v_short_nameB\b\n" +
 	"\x06_emailB\x0f\n" +
-	"\r_phone_number\"\x91\x01\n" +
+	"\r_phone_numberB\b\n" +
+	"\x06_state\"\x91\x01\n" +
 	"\rUpdateTeamRes\x12\x17\n" +
 	"\ateam_id\x18\x01 \x01(\tR\x06teamId\x12\x12\n" +
 	"\x04name\x18\x02 \x01(\tR\x04name\x12\x12\n" +
