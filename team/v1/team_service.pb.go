@@ -4238,14 +4238,13 @@ func (x *SetViceCaptainReq) GetPlayerId() string {
 }
 
 type SendPlayerInviteReq struct {
-	state            protoimpl.MessageState `protogen:"open.v1"`
-	SenderUserId     string                 `protobuf:"bytes,1,opt,name=sender_user_id,json=senderUserId,proto3" json:"sender_user_id,omitempty"`
-	PlayerId         string                 `protobuf:"bytes,2,opt,name=player_id,json=playerId,proto3" json:"player_id,omitempty"`
-	TeamId           string                 `protobuf:"bytes,3,opt,name=team_id,json=teamId,proto3" json:"team_id,omitempty"`
-	OfferedJerseyNum *int32                 `protobuf:"varint,4,opt,name=offered_jersey_num,json=offeredJerseyNum,proto3,oneof" json:"offered_jersey_num,omitempty"`
-	Message          *string                `protobuf:"bytes,5,opt,name=message,proto3,oneof" json:"message,omitempty"`
-	unknownFields    protoimpl.UnknownFields
-	sizeCache        protoimpl.SizeCache
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	SenderUserId  string                 `protobuf:"bytes,1,opt,name=sender_user_id,json=senderUserId,proto3" json:"sender_user_id,omitempty"`
+	PlayerId      string                 `protobuf:"bytes,2,opt,name=player_id,json=playerId,proto3" json:"player_id,omitempty"`
+	TeamId        string                 `protobuf:"bytes,3,opt,name=team_id,json=teamId,proto3" json:"team_id,omitempty"`
+	Message       *string                `protobuf:"bytes,4,opt,name=message,proto3,oneof" json:"message,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *SendPlayerInviteReq) Reset() {
@@ -4297,13 +4296,6 @@ func (x *SendPlayerInviteReq) GetTeamId() string {
 		return x.TeamId
 	}
 	return ""
-}
-
-func (x *SendPlayerInviteReq) GetOfferedJerseyNum() int32 {
-	if x != nil && x.OfferedJerseyNum != nil {
-		return *x.OfferedJerseyNum
-	}
-	return 0
 }
 
 func (x *SendPlayerInviteReq) GetMessage() string {
@@ -7056,7 +7048,6 @@ type TeamInviteListRes_InvitationDetails struct {
 	InviteID      string                          `protobuf:"bytes,1,opt,name=InviteID,proto3" json:"InviteID,omitempty"`
 	InvitedBy     string                          `protobuf:"bytes,2,opt,name=InvitedBy,proto3" json:"InvitedBy,omitempty"`
 	Player        *TeamInviteListRes_PlayerDetail `protobuf:"bytes,3,opt,name=player,proto3" json:"player,omitempty"`
-	JerseyNumber  int32                           `protobuf:"varint,4,opt,name=jersey_number,json=jerseyNumber,proto3" json:"jersey_number,omitempty"`
 	Status        string                          `protobuf:"bytes,5,opt,name=status,proto3" json:"status,omitempty"`
 	InviteMessage string                          `protobuf:"bytes,6,opt,name=invite_message,json=inviteMessage,proto3" json:"invite_message,omitempty"`
 	RejectReason  string                          `protobuf:"bytes,7,opt,name=reject_reason,json=rejectReason,proto3" json:"reject_reason,omitempty"`
@@ -7118,13 +7109,6 @@ func (x *TeamInviteListRes_InvitationDetails) GetPlayer() *TeamInviteListRes_Pla
 	return nil
 }
 
-func (x *TeamInviteListRes_InvitationDetails) GetJerseyNumber() int32 {
-	if x != nil {
-		return x.JerseyNumber
-	}
-	return 0
-}
-
 func (x *TeamInviteListRes_InvitationDetails) GetStatus() string {
 	if x != nil {
 		return x.Status
@@ -7168,15 +7152,14 @@ func (x *TeamInviteListRes_InvitationDetails) GetRespondedAt() *timestamppb.Time
 }
 
 type PlayerTeamInvitesRes_InviteDetails struct {
-	state                protoimpl.MessageState `protogen:"open.v1"`
-	InviteId             string                 `protobuf:"bytes,1,opt,name=invite_id,json=inviteId,proto3" json:"invite_id,omitempty"`
-	InvitedByUser        string                 `protobuf:"bytes,2,opt,name=invited_by_user,json=invitedByUser,proto3" json:"invited_by_user,omitempty"`
-	TeamId               string                 `protobuf:"bytes,3,opt,name=team_id,json=teamId,proto3" json:"team_id,omitempty"`
-	OfferredJerseyNumber int32                  `protobuf:"varint,4,opt,name=offerred_jersey_number,json=offerredJerseyNumber,proto3" json:"offerred_jersey_number,omitempty"`
-	Message              string                 `protobuf:"bytes,5,opt,name=message,proto3" json:"message,omitempty"`
-	CreatedAt            *timestamppb.Timestamp `protobuf:"bytes,6,opt,name=created_at,json=createdAt,proto3" json:"created_at,omitempty"`
-	unknownFields        protoimpl.UnknownFields
-	sizeCache            protoimpl.SizeCache
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	InviteId      string                 `protobuf:"bytes,1,opt,name=invite_id,json=inviteId,proto3" json:"invite_id,omitempty"`
+	InvitedByUser string                 `protobuf:"bytes,2,opt,name=invited_by_user,json=invitedByUser,proto3" json:"invited_by_user,omitempty"`
+	TeamId        string                 `protobuf:"bytes,3,opt,name=team_id,json=teamId,proto3" json:"team_id,omitempty"`
+	Message       string                 `protobuf:"bytes,5,opt,name=message,proto3" json:"message,omitempty"`
+	CreatedAt     *timestamppb.Timestamp `protobuf:"bytes,6,opt,name=created_at,json=createdAt,proto3" json:"created_at,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *PlayerTeamInvitesRes_InviteDetails) Reset() {
@@ -7228,13 +7211,6 @@ func (x *PlayerTeamInvitesRes_InviteDetails) GetTeamId() string {
 		return x.TeamId
 	}
 	return ""
-}
-
-func (x *PlayerTeamInvitesRes_InviteDetails) GetOfferredJerseyNumber() int32 {
-	if x != nil {
-		return x.OfferredJerseyNumber
-	}
-	return 0
 }
 
 func (x *PlayerTeamInvitesRes_InviteDetails) GetMessage() string {
@@ -7993,14 +7969,12 @@ const file_team_v1_team_service_proto_rawDesc = "" +
 	"\x11SetViceCaptainReq\x12\x17\n" +
 	"\auser_id\x18\x01 \x01(\tR\x06userId\x12\x17\n" +
 	"\ateam_id\x18\x02 \x01(\tR\x06teamId\x12\x1b\n" +
-	"\tplayer_id\x18\x03 \x01(\tR\bplayerId\"\xe6\x01\n" +
+	"\tplayer_id\x18\x03 \x01(\tR\bplayerId\"\x9c\x01\n" +
 	"\x13SendPlayerInviteReq\x12$\n" +
 	"\x0esender_user_id\x18\x01 \x01(\tR\fsenderUserId\x12\x1b\n" +
 	"\tplayer_id\x18\x02 \x01(\tR\bplayerId\x12\x17\n" +
-	"\ateam_id\x18\x03 \x01(\tR\x06teamId\x121\n" +
-	"\x12offered_jersey_num\x18\x04 \x01(\x05H\x00R\x10offeredJerseyNum\x88\x01\x01\x12\x1d\n" +
-	"\amessage\x18\x05 \x01(\tH\x01R\amessage\x88\x01\x01B\x15\n" +
-	"\x13_offered_jersey_numB\n" +
+	"\ateam_id\x18\x03 \x01(\tR\x06teamId\x12\x1d\n" +
+	"\amessage\x18\x04 \x01(\tH\x00R\amessage\x88\x01\x01B\n" +
 	"\n" +
 	"\b_message\"\xc2\x01\n" +
 	"\x13SendPlayerInviteRes\x12\x1b\n" +
@@ -8016,7 +7990,7 @@ const file_team_v1_team_service_proto_rawDesc = "" +
 	"\x05limit\x18\x03 \x01(\x05R\x05limit\x124\n" +
 	"\x06status\x18\x04 \x01(\x0e2\x1c.team.PlayerInvitationStatusR\x06status\x12\x1b\n" +
 	"\x06search\x18\x05 \x01(\tH\x00R\x06search\x88\x01\x01B\t\n" +
-	"\a_search\"\x80\a\n" +
+	"\a_search\"\xdb\x06\n" +
 	"\x11TeamInviteListRes\x12<\n" +
 	"\bpaginate\x18\x01 \x01(\v2 .team.TeamInviteListRes.PaginateR\bpaginate\x12X\n" +
 	"\x12invitation_details\x18\x02 \x03(\v2).team.TeamInviteListRes.InvitationDetailsR\x11invitationDetails\x1ai\n" +
@@ -8031,12 +8005,11 @@ const file_team_v1_team_service_proto_rawDesc = "" +
 	"\auser_id\x18\x02 \x01(\tR\x06userId\x12\x1a\n" +
 	"\bposition\x18\x05 \x01(\tR\bposition\x12%\n" +
 	"\x0epreferred_foot\x18\x06 \x01(\tR\rpreferredFoot\x12\x12\n" +
-	"\x04Code\x18\a \x01(\tR\x04Code\x1a\xc9\x03\n" +
+	"\x04Code\x18\a \x01(\tR\x04Code\x1a\xa4\x03\n" +
 	"\x11InvitationDetails\x12\x1a\n" +
 	"\bInviteID\x18\x01 \x01(\tR\bInviteID\x12\x1c\n" +
 	"\tInvitedBy\x18\x02 \x01(\tR\tInvitedBy\x12<\n" +
-	"\x06player\x18\x03 \x01(\v2$.team.TeamInviteListRes.PlayerDetailR\x06player\x12#\n" +
-	"\rjersey_number\x18\x04 \x01(\x05R\fjerseyNumber\x12\x16\n" +
+	"\x06player\x18\x03 \x01(\v2$.team.TeamInviteListRes.PlayerDetailR\x06player\x12\x16\n" +
 	"\x06status\x18\x05 \x01(\tR\x06status\x12%\n" +
 	"\x0einvite_message\x18\x06 \x01(\tR\rinviteMessage\x12#\n" +
 	"\rreject_reason\x18\a \x01(\tR\frejectReason\x129\n" +
@@ -8063,15 +8036,14 @@ const file_team_v1_team_service_proto_rawDesc = "" +
 	"invited_id\x18\x01 \x01(\tR\tinvitedId\x12=\n" +
 	"\fresponded_at\x18\x02 \x01(\v2\x1a.google.protobuf.TimestampR\vrespondedAt\"/\n" +
 	"\x14PlayerTeamInvitesReq\x12\x17\n" +
-	"\auser_id\x18\x01 \x01(\tR\x06userId\"\xfb\x02\n" +
+	"\auser_id\x18\x01 \x01(\tR\x06userId\"\xc5\x02\n" +
 	"\x14PlayerTeamInvitesRes\x12\x17\n" +
 	"\auser_id\x18\x01 \x01(\tR\x06userId\x12O\n" +
-	"\x0einvite_details\x18\x02 \x03(\v2(.team.PlayerTeamInvitesRes.InviteDetailsR\rinviteDetails\x1a\xf8\x01\n" +
+	"\x0einvite_details\x18\x02 \x03(\v2(.team.PlayerTeamInvitesRes.InviteDetailsR\rinviteDetails\x1a\xc2\x01\n" +
 	"\rInviteDetails\x12\x1b\n" +
 	"\tinvite_id\x18\x01 \x01(\tR\binviteId\x12&\n" +
 	"\x0finvited_by_user\x18\x02 \x01(\tR\rinvitedByUser\x12\x17\n" +
-	"\ateam_id\x18\x03 \x01(\tR\x06teamId\x124\n" +
-	"\x16offerred_jersey_number\x18\x04 \x01(\x05R\x14offerredJerseyNumber\x12\x18\n" +
+	"\ateam_id\x18\x03 \x01(\tR\x06teamId\x12\x18\n" +
 	"\amessage\x18\x05 \x01(\tR\amessage\x129\n" +
 	"\n" +
 	"created_at\x18\x06 \x01(\v2\x1a.google.protobuf.TimestampR\tcreatedAt\"d\n" +

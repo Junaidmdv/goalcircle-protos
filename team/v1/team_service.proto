@@ -594,8 +594,7 @@ message SendPlayerInviteReq{
    string sender_user_id=1; 
    string player_id=2; 
    string team_id=3;  
-   optional int32 offered_jersey_num=4;  
-   optional string message=5; 
+   optional string message=4; 
 
 }
 
@@ -636,7 +635,6 @@ message TeamInviteListRes{
      string InviteID =1; 
      string InvitedBy=2; 
      PlayerDetail player=3; 
-     int32 jersey_number=4; 
      string status=5; 
      string invite_message=6; 
      string reject_reason=7; 
@@ -688,8 +686,7 @@ message PlayerTeamInvitesRes{
    message  InviteDetails {
      string invite_id=1;  
      string invited_by_user=2;  
-     string team_id=3; 
-     int32 offerred_jersey_number=4;  
+     string team_id=3;   
      string message=5; 
      google.protobuf.Timestamp created_at = 6;
    }
