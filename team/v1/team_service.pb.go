@@ -682,7 +682,7 @@ type TeamDetailsRes struct {
 	ShortName     string                 `protobuf:"bytes,3,opt,name=short_name,json=shortName,proto3" json:"short_name,omitempty"`
 	City          string                 `protobuf:"bytes,4,opt,name=city,proto3" json:"city,omitempty"`
 	TeamCode      string                 `protobuf:"bytes,5,opt,name=team_code,json=teamCode,proto3" json:"team_code,omitempty"`
-	State         string                 `protobuf:"bytes,6,opt,name=state,proto3" json:"state,omitempty"`
+	StateCode     string                 `protobuf:"bytes,6,opt,name=state_code,json=stateCode,proto3" json:"state_code,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -752,9 +752,9 @@ func (x *TeamDetailsRes) GetTeamCode() string {
 	return ""
 }
 
-func (x *TeamDetailsRes) GetState() string {
+func (x *TeamDetailsRes) GetStateCode() string {
 	if x != nil {
-		return x.State
+		return x.StateCode
 	}
 	return ""
 }
@@ -1430,7 +1430,6 @@ type GetTeamRes struct {
 	Email         string                 `protobuf:"bytes,7,opt,name=email,proto3" json:"email,omitempty"`
 	PhoneNum      string                 `protobuf:"bytes,8,opt,name=phone_num,json=phoneNum,proto3" json:"phone_num,omitempty"`
 	TeamStatus    string                 `protobuf:"bytes,9,opt,name=team_status,json=teamStatus,proto3" json:"team_status,omitempty"`
-	PlayerCount   int32                  `protobuf:"varint,10,opt,name=player_count,json=playerCount,proto3" json:"player_count,omitempty"`
 	CaptionId     string                 `protobuf:"bytes,11,opt,name=caption_id,json=captionId,proto3" json:"caption_id,omitempty"`
 	ViceCaptionId string                 `protobuf:"bytes,12,opt,name=vice_caption_id,json=viceCaptionId,proto3" json:"vice_caption_id,omitempty"`
 	Description   string                 `protobuf:"bytes,13,opt,name=description,proto3" json:"description,omitempty"`
@@ -1530,13 +1529,6 @@ func (x *GetTeamRes) GetTeamStatus() string {
 		return x.TeamStatus
 	}
 	return ""
-}
-
-func (x *GetTeamRes) GetPlayerCount() int32 {
-	if x != nil {
-		return x.PlayerCount
-	}
-	return 0
 }
 
 func (x *GetTeamRes) GetCaptionId() string {
@@ -7656,15 +7648,16 @@ const file_team_v1_team_service_proto_rawDesc = "" +
 	"\faccess_token\x18\x04 \x01(\tR\vaccessToken\x12J\n" +
 	"\x13access_token_expiry\x18\x05 \x01(\v2\x1a.google.protobuf.TimestampR\x11accessTokenExpiry\x12#\n" +
 	"\rrefresh_token\x18\x06 \x01(\tR\frefreshToken\x12L\n" +
-	"\x14refresh_token_expiry\x18\a \x01(\v2\x1a.google.protobuf.TimestampR\x12refreshTokenExpiry\"\x9a\x01\n" +
+	"\x14refresh_token_expiry\x18\a \x01(\v2\x1a.google.protobuf.TimestampR\x12refreshTokenExpiry\"\xa3\x01\n" +
 	"\x0eTeamDetailsRes\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
 	"\x04name\x18\x02 \x01(\tR\x04name\x12\x1d\n" +
 	"\n" +
 	"short_name\x18\x03 \x01(\tR\tshortName\x12\x12\n" +
 	"\x04city\x18\x04 \x01(\tR\x04city\x12\x1b\n" +
-	"\tteam_code\x18\x05 \x01(\tR\bteamCode\x12\x14\n" +
-	"\x05state\x18\x06 \x01(\tR\x05state\"\xa7\x01\n" +
+	"\tteam_code\x18\x05 \x01(\tR\bteamCode\x12\x1d\n" +
+	"\n" +
+	"state_code\x18\x06 \x01(\tR\tstateCode\"\xa7\x01\n" +
 	"\x11TeamMemberDetails\x12\x19\n" +
 	"\bstaff_id\x18\x01 \x01(\tR\astaffId\x12$\n" +
 	"\x0eteam_member_id\x18\x02 \x01(\tR\fteamMemberId\x12\x1b\n" +
@@ -7733,7 +7726,7 @@ const file_team_v1_team_service_proto_rawDesc = "" +
 	"pagination\"%\n" +
 	"\n" +
 	"GetTeamReq\x12\x17\n" +
-	"\ateam_id\x18\x01 \x01(\tR\x06teamId\"\xba\x03\n" +
+	"\ateam_id\x18\x01 \x01(\tR\x06teamId\"\x97\x03\n" +
 	"\n" +
 	"GetTeamRes\x12\x17\n" +
 	"\ateam_id\x18\x01 \x01(\tR\x06teamId\x12\x12\n" +
@@ -7746,9 +7739,7 @@ const file_team_v1_team_service_proto_rawDesc = "" +
 	"\x05email\x18\a \x01(\tR\x05email\x12\x1b\n" +
 	"\tphone_num\x18\b \x01(\tR\bphoneNum\x12\x1f\n" +
 	"\vteam_status\x18\t \x01(\tR\n" +
-	"teamStatus\x12!\n" +
-	"\fplayer_count\x18\n" +
-	" \x01(\x05R\vplayerCount\x12\x1d\n" +
+	"teamStatus\x12\x1d\n" +
 	"\n" +
 	"caption_id\x18\v \x01(\tR\tcaptionId\x12&\n" +
 	"\x0fvice_caption_id\x18\f \x01(\tR\rviceCaptionId\x12 \n" +
