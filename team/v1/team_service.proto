@@ -26,7 +26,8 @@ message CreateTeamReq{
     string contact_num=5;  
     string email=6;
     string user_id=7; 
-    string owner_name=8; 
+    string owner_name=8;  
+    string state=9;
 }
 
 
@@ -46,7 +47,8 @@ message TeamDetailsRes{
   string name=2; 
   string short_name=3;  
   string city=4; 
-  string team_code=5;
+  string team_code=5; 
+  string state=6;
 } 
 
 message TeamMemberDetails{
@@ -146,7 +148,8 @@ message GetTeamRes{
    string team_id=1; 
    string name=2;  
    string short_name=3;  
-   string city=4;  
+   string city=4;   
+   string state=5;
    string team_code=6;  
    string email=7; 
    string phone_num=8; 
@@ -454,8 +457,7 @@ message MyTeam {
   string manager_name = 6;
   string membership_status = 7;
   google.protobuf.Timestamp joined_at = 8;
-  bool is_captain = 9;
-  bool is_vice_captain = 10;
+  string role=9;
 }
 message GetMyTeamsResponse {
   repeated MyTeam teams = 1;

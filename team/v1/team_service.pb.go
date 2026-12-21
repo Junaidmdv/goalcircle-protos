@@ -488,6 +488,7 @@ type CreateTeamReq struct {
 	Email         string                 `protobuf:"bytes,6,opt,name=email,proto3" json:"email,omitempty"`
 	UserId        string                 `protobuf:"bytes,7,opt,name=user_id,json=userId,proto3" json:"user_id,omitempty"`
 	OwnerName     string                 `protobuf:"bytes,8,opt,name=owner_name,json=ownerName,proto3" json:"owner_name,omitempty"`
+	State         string                 `protobuf:"bytes,9,opt,name=state,proto3" json:"state,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -574,6 +575,13 @@ func (x *CreateTeamReq) GetUserId() string {
 func (x *CreateTeamReq) GetOwnerName() string {
 	if x != nil {
 		return x.OwnerName
+	}
+	return ""
+}
+
+func (x *CreateTeamReq) GetState() string {
+	if x != nil {
+		return x.State
 	}
 	return ""
 }
@@ -677,6 +685,7 @@ type TeamDetailsRes struct {
 	ShortName     string                 `protobuf:"bytes,3,opt,name=short_name,json=shortName,proto3" json:"short_name,omitempty"`
 	City          string                 `protobuf:"bytes,4,opt,name=city,proto3" json:"city,omitempty"`
 	TeamCode      string                 `protobuf:"bytes,5,opt,name=team_code,json=teamCode,proto3" json:"team_code,omitempty"`
+	State         string                 `protobuf:"bytes,6,opt,name=state,proto3" json:"state,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -742,6 +751,13 @@ func (x *TeamDetailsRes) GetCity() string {
 func (x *TeamDetailsRes) GetTeamCode() string {
 	if x != nil {
 		return x.TeamCode
+	}
+	return ""
+}
+
+func (x *TeamDetailsRes) GetState() string {
+	if x != nil {
+		return x.State
 	}
 	return ""
 }
@@ -1380,6 +1396,7 @@ type GetTeamRes struct {
 	Name          string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
 	ShortName     string                 `protobuf:"bytes,3,opt,name=short_name,json=shortName,proto3" json:"short_name,omitempty"`
 	City          string                 `protobuf:"bytes,4,opt,name=city,proto3" json:"city,omitempty"`
+	State         string                 `protobuf:"bytes,5,opt,name=state,proto3" json:"state,omitempty"`
 	TeamCode      string                 `protobuf:"bytes,6,opt,name=team_code,json=teamCode,proto3" json:"team_code,omitempty"`
 	Email         string                 `protobuf:"bytes,7,opt,name=email,proto3" json:"email,omitempty"`
 	PhoneNum      string                 `protobuf:"bytes,8,opt,name=phone_num,json=phoneNum,proto3" json:"phone_num,omitempty"`
@@ -1447,6 +1464,13 @@ func (x *GetTeamRes) GetShortName() string {
 func (x *GetTeamRes) GetCity() string {
 	if x != nil {
 		return x.City
+	}
+	return ""
+}
+
+func (x *GetTeamRes) GetState() string {
+	if x != nil {
+		return x.State
 	}
 	return ""
 }
@@ -3450,8 +3474,7 @@ type MyTeam struct {
 	ManagerName      string                 `protobuf:"bytes,6,opt,name=manager_name,json=managerName,proto3" json:"manager_name,omitempty"`
 	MembershipStatus string                 `protobuf:"bytes,7,opt,name=membership_status,json=membershipStatus,proto3" json:"membership_status,omitempty"`
 	JoinedAt         *timestamppb.Timestamp `protobuf:"bytes,8,opt,name=joined_at,json=joinedAt,proto3" json:"joined_at,omitempty"`
-	IsCaptain        bool                   `protobuf:"varint,9,opt,name=is_captain,json=isCaptain,proto3" json:"is_captain,omitempty"`
-	IsViceCaptain    bool                   `protobuf:"varint,10,opt,name=is_vice_captain,json=isViceCaptain,proto3" json:"is_vice_captain,omitempty"`
+	Role             string                 `protobuf:"bytes,9,opt,name=role,proto3" json:"role,omitempty"`
 	unknownFields    protoimpl.UnknownFields
 	sizeCache        protoimpl.SizeCache
 }
@@ -3542,18 +3565,11 @@ func (x *MyTeam) GetJoinedAt() *timestamppb.Timestamp {
 	return nil
 }
 
-func (x *MyTeam) GetIsCaptain() bool {
+func (x *MyTeam) GetRole() string {
 	if x != nil {
-		return x.IsCaptain
+		return x.Role
 	}
-	return false
-}
-
-func (x *MyTeam) GetIsViceCaptain() bool {
-	if x != nil {
-		return x.IsViceCaptain
-	}
-	return false
+	return ""
 }
 
 type GetMyTeamsResponse struct {
@@ -7589,7 +7605,7 @@ const file_team_v1_team_service_proto_rawDesc = "" +
 	"\x1ateam/v1/team_service.proto\x12\x04team\x1a\x16common/v1/common.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"H\n" +
 	"\x10TeamOwnerDetails\x12\x17\n" +
 	"\auser_id\x18\x01 \x01(\tR\x06userId\x12\x1b\n" +
-	"\tfull_name\x18\x02 \x01(\tR\bfullName\"\xed\x01\n" +
+	"\tfull_name\x18\x02 \x01(\tR\bfullName\"\x83\x02\n" +
 	"\rCreateTeamReq\x12\x12\n" +
 	"\x04name\x18\x01 \x01(\tR\x04name\x12\x12\n" +
 	"\x04city\x18\x02 \x01(\tR\x04city\x12 \n" +
@@ -7600,7 +7616,8 @@ const file_team_v1_team_service_proto_rawDesc = "" +
 	"\x05email\x18\x06 \x01(\tR\x05email\x12\x17\n" +
 	"\auser_id\x18\a \x01(\tR\x06userId\x12\x1d\n" +
 	"\n" +
-	"owner_name\x18\b \x01(\tR\townerName\"\xb9\x02\n" +
+	"owner_name\x18\b \x01(\tR\townerName\x12\x14\n" +
+	"\x05state\x18\t \x01(\tR\x05state\"\xb9\x02\n" +
 	"\aUserRes\x12\x1d\n" +
 	"\n" +
 	"session_id\x18\x01 \x01(\tR\tsessionId\x12\x17\n" +
@@ -7609,14 +7626,15 @@ const file_team_v1_team_service_proto_rawDesc = "" +
 	"\faccess_token\x18\x04 \x01(\tR\vaccessToken\x12J\n" +
 	"\x13access_token_expiry\x18\x05 \x01(\v2\x1a.google.protobuf.TimestampR\x11accessTokenExpiry\x12#\n" +
 	"\rrefresh_token\x18\x06 \x01(\tR\frefreshToken\x12L\n" +
-	"\x14refresh_token_expiry\x18\a \x01(\v2\x1a.google.protobuf.TimestampR\x12refreshTokenExpiry\"\x84\x01\n" +
+	"\x14refresh_token_expiry\x18\a \x01(\v2\x1a.google.protobuf.TimestampR\x12refreshTokenExpiry\"\x9a\x01\n" +
 	"\x0eTeamDetailsRes\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
 	"\x04name\x18\x02 \x01(\tR\x04name\x12\x1d\n" +
 	"\n" +
 	"short_name\x18\x03 \x01(\tR\tshortName\x12\x12\n" +
 	"\x04city\x18\x04 \x01(\tR\x04city\x12\x1b\n" +
-	"\tteam_code\x18\x05 \x01(\tR\bteamCode\"\xa7\x01\n" +
+	"\tteam_code\x18\x05 \x01(\tR\bteamCode\x12\x14\n" +
+	"\x05state\x18\x06 \x01(\tR\x05state\"\xa7\x01\n" +
 	"\x11TeamMemberDetails\x12\x19\n" +
 	"\bstaff_id\x18\x01 \x01(\tR\astaffId\x12$\n" +
 	"\x0eteam_member_id\x18\x02 \x01(\tR\fteamMemberId\x12\x1b\n" +
@@ -7679,14 +7697,15 @@ const file_team_v1_team_service_proto_rawDesc = "" +
 	"pagination\"%\n" +
 	"\n" +
 	"GetTeamReq\x12\x17\n" +
-	"\ateam_id\x18\x01 \x01(\tR\x06teamId\"\xa4\x03\n" +
+	"\ateam_id\x18\x01 \x01(\tR\x06teamId\"\xba\x03\n" +
 	"\n" +
 	"GetTeamRes\x12\x17\n" +
 	"\ateam_id\x18\x01 \x01(\tR\x06teamId\x12\x12\n" +
 	"\x04name\x18\x02 \x01(\tR\x04name\x12\x1d\n" +
 	"\n" +
 	"short_name\x18\x03 \x01(\tR\tshortName\x12\x12\n" +
-	"\x04city\x18\x04 \x01(\tR\x04city\x12\x1b\n" +
+	"\x04city\x18\x04 \x01(\tR\x04city\x12\x14\n" +
+	"\x05state\x18\x05 \x01(\tR\x05state\x12\x1b\n" +
 	"\tteam_code\x18\x06 \x01(\tR\bteamCode\x12\x14\n" +
 	"\x05email\x18\a \x01(\tR\x05email\x12\x1b\n" +
 	"\tphone_num\x18\b \x01(\tR\bphoneNum\x12\x1f\n" +
@@ -7878,7 +7897,7 @@ const file_team_v1_team_service_proto_rawDesc = "" +
 	"\x11GetMyTeamsRequest\x12\x17\n" +
 	"\auser_id\x18\x01 \x01(\tR\x06userId\x12\x12\n" +
 	"\x04page\x18\x02 \x01(\x05R\x04page\x12\x1b\n" +
-	"\tpage_size\x18\x03 \x01(\x05R\bpageSize\"\xee\x02\n" +
+	"\tpage_size\x18\x03 \x01(\x05R\bpageSize\"\xbb\x02\n" +
 	"\x06MyTeam\x12\x17\n" +
 	"\ateam_id\x18\x01 \x01(\tR\x06teamId\x12\x1b\n" +
 	"\tteam_name\x18\x02 \x01(\tR\bteamName\x12\x1d\n" +
@@ -7888,11 +7907,8 @@ const file_team_v1_team_service_proto_rawDesc = "" +
 	"\blogo_url\x18\x05 \x01(\tH\x00R\alogoUrl\x88\x01\x01\x12!\n" +
 	"\fmanager_name\x18\x06 \x01(\tR\vmanagerName\x12+\n" +
 	"\x11membership_status\x18\a \x01(\tR\x10membershipStatus\x127\n" +
-	"\tjoined_at\x18\b \x01(\v2\x1a.google.protobuf.TimestampR\bjoinedAt\x12\x1d\n" +
-	"\n" +
-	"is_captain\x18\t \x01(\bR\tisCaptain\x12&\n" +
-	"\x0fis_vice_captain\x18\n" +
-	" \x01(\bR\risViceCaptainB\v\n" +
+	"\tjoined_at\x18\b \x01(\v2\x1a.google.protobuf.TimestampR\bjoinedAt\x12\x12\n" +
+	"\x04role\x18\t \x01(\tR\x04roleB\v\n" +
 	"\t_logo_url\"w\n" +
 	"\x12GetMyTeamsResponse\x12\"\n" +
 	"\x05teams\x18\x01 \x03(\v2\f.team.MyTeamR\x05teams\x12=\n" +
