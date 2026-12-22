@@ -683,18 +683,25 @@ message PlayerTeamInvitesReq{
    string user_id=1;
 } 
 
+
+
+
+
+message ReceivedInvitationItem {
+  string invitation_id = 1;
+  string team_id = 2;
+  string team_name = 3;
+  string short_name = 4;
+  string team_logo = 5;
+  string city = 6;
+  string invitemessage= 7;
+  google.protobuf.Timestamp invited_at = 8;
+  google.protobuf.Timestamp expires_at = 9;
+}
+
 message PlayerTeamInvitesRes{  
-   message  InviteDetails {
-     string invite_id=1;  
-     string invited_by_user=2;  
-     string team_id=3;   
-     string message=5; 
-     google.protobuf.Timestamp created_at = 6;
-   }
    string user_id=1;  
-   repeated PlayerTeamInvitesRes.InviteDetails invite_details=2;
-
-
+   repeated ReceivedInvitationItem invitation=2; 
 }
 
 
