@@ -138,6 +138,7 @@ const (
 	PlayerPosition_PLAYER_POSITION_DEFENDER    PlayerPosition = 2
 	PlayerPosition_PLAYER_POSITION_MIDFIELDER  PlayerPosition = 3
 	PlayerPosition_PLAYER_POSITION_FORWARD     PlayerPosition = 4
+	PlayerPosition_PLAYER_POSITION_INVALID     PlayerPosition = 5
 )
 
 // Enum value maps for PlayerPosition.
@@ -148,6 +149,7 @@ var (
 		2: "PLAYER_POSITION_DEFENDER",
 		3: "PLAYER_POSITION_MIDFIELDER",
 		4: "PLAYER_POSITION_FORWARD",
+		5: "PLAYER_POSITION_INVALID",
 	}
 	PlayerPosition_value = map[string]int32{
 		"PLAYER_POSITION_UNSPECIFIED": 0,
@@ -155,6 +157,7 @@ var (
 		"PLAYER_POSITION_DEFENDER":    2,
 		"PLAYER_POSITION_MIDFIELDER":  3,
 		"PLAYER_POSITION_FORWARD":     4,
+		"PLAYER_POSITION_INVALID":     5,
 	}
 )
 
@@ -192,6 +195,7 @@ const (
 	PreferredFoot_PREFERRED_FOOT_LEFT        PreferredFoot = 1
 	PreferredFoot_PREFERRED_FOOT_RIGHT       PreferredFoot = 2
 	PreferredFoot_PREFERRED_FOOT_BOTH        PreferredFoot = 3
+	PreferredFoot_PREFERED_FOOT_INVALID      PreferredFoot = 4
 )
 
 // Enum value maps for PreferredFoot.
@@ -201,12 +205,14 @@ var (
 		1: "PREFERRED_FOOT_LEFT",
 		2: "PREFERRED_FOOT_RIGHT",
 		3: "PREFERRED_FOOT_BOTH",
+		4: "PREFERED_FOOT_INVALID",
 	}
 	PreferredFoot_value = map[string]int32{
 		"PREFERRED_FOOT_UNSPECIFIED": 0,
 		"PREFERRED_FOOT_LEFT":        1,
 		"PREFERRED_FOOT_RIGHT":       2,
 		"PREFERRED_FOOT_BOTH":        3,
+		"PREFERED_FOOT_INVALID":      4,
 	}
 )
 
@@ -8421,18 +8427,20 @@ const file_team_v1_team_service_proto_rawDesc = "" +
 	"\x14PLAYER_STATUS_ACTIVE\x10\x01\x12\x1a\n" +
 	"\x16PLAYER_STATUS_INACTIVE\x10\x02\x12\x1b\n" +
 	"\x17PLAYER_STATUS_SUSPENDED\x10\x03\x12\x16\n" +
-	"\x12PLAYER_STATUS_LEFT\x10\x04*\xac\x01\n" +
+	"\x12PLAYER_STATUS_LEFT\x10\x04*\xc9\x01\n" +
 	"\x0ePlayerPosition\x12\x1f\n" +
 	"\x1bPLAYER_POSITION_UNSPECIFIED\x10\x00\x12\x1e\n" +
 	"\x1aPLAYER_POSITION_GOALKEEPER\x10\x01\x12\x1c\n" +
 	"\x18PLAYER_POSITION_DEFENDER\x10\x02\x12\x1e\n" +
 	"\x1aPLAYER_POSITION_MIDFIELDER\x10\x03\x12\x1b\n" +
-	"\x17PLAYER_POSITION_FORWARD\x10\x04*{\n" +
+	"\x17PLAYER_POSITION_FORWARD\x10\x04\x12\x1b\n" +
+	"\x17PLAYER_POSITION_INVALID\x10\x05*\x96\x01\n" +
 	"\rPreferredFoot\x12\x1e\n" +
 	"\x1aPREFERRED_FOOT_UNSPECIFIED\x10\x00\x12\x17\n" +
 	"\x13PREFERRED_FOOT_LEFT\x10\x01\x12\x18\n" +
 	"\x14PREFERRED_FOOT_RIGHT\x10\x02\x12\x17\n" +
-	"\x13PREFERRED_FOOT_BOTH\x10\x03*\xaa\x02\n" +
+	"\x13PREFERRED_FOOT_BOTH\x10\x03\x12\x19\n" +
+	"\x15PREFERED_FOOT_INVALID\x10\x04*\xaa\x02\n" +
 	"\x16PlayerInvitationStatus\x12(\n" +
 	"$PLAYER_INVITATION_STATUS_UNSPECIFIED\x10\x00\x12$\n" +
 	" PLAYER_INVITATION_STATUS_PENDING\x10\x01\x12%\n" +
