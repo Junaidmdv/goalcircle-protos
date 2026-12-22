@@ -566,7 +566,18 @@ message SetViceCaptainReq{
    string player_id=3;
 } 
 
+message AssignJerseyNumberReq {
+  string user_id = 1;
+  string team_id = 2;
+  string player_id = 3;
+  int32 jersey_number = 4;
+}
 
+message AssignJerseyNumberRes {
+  string team_id = 1;
+  string player_id = 2;
+  int32 jersey_number = 3;
+}
 
 
 
@@ -576,6 +587,7 @@ service  TeamPlayerService {
   rpc ListTeamPlayer(ListTeamPlayerReq)returns(ListTeamPlayerRes); 
   rpc SetCaptain(SetCaptainReq)returns(SetCaptainRes); 
   rpc SetViceCaptain(SetViceCaptainReq)returns(SetViceCaptainRes); 
+  rpc AssignJerseyNumber(AssignJerseyNumberReq)returns(AssignJerseyNumberRes);
 
 }
 
@@ -682,8 +694,6 @@ message RejectPlayerInviteRes{
 message PlayerTeamInvitesReq{
    string user_id=1;
 } 
-
-
 
 
 
