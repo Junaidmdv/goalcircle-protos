@@ -1,0 +1,71 @@
+syntax = "proto3"; 
+
+
+package tournament; 
+
+option go_package = "github.com/Junaidmdv/goalcircle-protos/tournament/v1;tournamentv1"; 
+
+
+enum FileType {
+    FILE_TYPE_UNSPECIFIED = 0;
+    FILE_TYPE_TOURNAMENT_LOGO = 1;
+    FILE_TYPE_TOURNAMENT_COVER = 2;
+    FILE_TYPE_INVALID = 3;
+    FILE_TYPE_SPONSOR_LOGO = 4;
+    FILE_TYPE_TOURNAMENT_DOCUMENT = 5;
+}
+
+message UploadFileRequest {
+    string user_id = 1;
+    FileType file_type = 2;
+    string file_name = 3;
+    string content_type = 4;
+    bytes data = 5;
+}
+
+message UploadFileResponse {
+    string file_key = 1;
+    string file_url = 2;
+    optional int32 expires_in = 3;
+}
+
+service UploadService {
+    rpc UploadFile(UploadFileRequest) returns (UploadFileResponse);
+}
+
+
+
+
+message BasicInfo {
+   string name=1; 
+   string logo=2;  
+   string cover_image=3; 
+   string description=4; 
+   string category=5; 
+   string age_group=6; 
+   string gender=7;
+}
+
+message ContactDetails{
+    string organiser_name=1; 
+    string email=2;  
+    string phone_number=3;  
+    string website=4; 
+}
+
+message AddBasicInfoRequest {
+   string user_id=1; 
+   BasicInfo basic_info = 2; 
+   ContactDetails contact_details = 3; 
+   bool is_draft=4; 
+}
+ 
+message AddBasicInfoResponse {
+  string tournamen_id=1; 
+  string current_step=2; 
+  bool is_draft=3; 
+}
+
+service TournamentCreationService {
+  
+}
